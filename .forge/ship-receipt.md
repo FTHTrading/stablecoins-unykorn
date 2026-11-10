@@ -8,6 +8,7 @@ Status: **DEPLOYED 2026-11-10** on Kevan's go in chat ("awesome can you deploy t
 | 36bdcb58-2b6d-4091-ac27-f2f39ff0225e | 2026-11-10 ~05:42 | All fixes | Site, Lab, /api/regulation OK; XRPL reads unavailable on the edge (cluster quota) — shown as "unavailable", not 0 |
 | f71dd1d4-433f-4949-9d41-c28f5fa7cce4 | 2026-11-10 ~05:51 | Ripple s1/s2 + QuickNode first | 8/8 confirmed; obligations null (s1/s2 omit `validated`) |
 | 4449efc2-ae61-46ee-85f7-b2b45d59e5d1 | 2026-11-10 ~05:55 | Accept validated-ledger hash answers | **8/8 confirmed, 50,010 AET, unykorn.org, 1 NFT, supply 50,010, bytecode 8,535/2,143/3,592 B** (two reads 25 s apart); browser: /proof 8/8, / four live numbers + market $293.8B / 84.0%, site.js?v=20261110a |
+| 2eee452e-4f01-44ce-989e-dac0d242dfda | 2026-11-10 ~06:20 | Insights (5 articles, hub, homepage, sitemap, SEO/JSON-LD), UnyKorn systems band + verified listings. Go: "Publish now" | 5 articles 200 with Article+Breadcrumb JSON-LD and og-card; hub title; sitemap +5; homepage Organization JSON-LD; band renders 6 systems + 5 badges in browser; /proof still 8/8, 50,010 AET |
 
 Root cause found on the edge (probe with `wrangler dev --remote`): xrpl.ws, xrplcluster.com and xrpl.link share a per-IP hourly quota that Cloudflare's shared egress exhausts ("units quota 500000 per 3600s"); that is also why the old site showed 0/8.
 
