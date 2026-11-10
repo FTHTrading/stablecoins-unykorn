@@ -212,3 +212,17 @@ html,body{overflow-x:clip}
 .live-unavailable{color:var(--warn);font-style:italic}
 .live-stale{text-decoration:underline dotted;text-underline-offset:3px}
 .tag.na{background:var(--surface-2);color:var(--ink-2);border:1px dashed var(--line)}
+/* UnyKorn systems band (site.js) — follows the theme variables of the glass footer */
+footer.site .sys-band{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+footer.site .sys-band h4{margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+footer.site .sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+footer.site a.sys-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--surface,transparent)}
+footer.site a.sys-item b{color:var(--ink);font-size:14px}
+footer.site a.sys-item span{color:var(--ink-2);font-size:12px;line-height:1.35}
+footer.site a.sys-item:hover,footer.site a.sys-item.current{border-color:var(--accent)}
+footer.site a.sys-item.current{box-shadow:inset 3px 0 0 var(--accent)}
+footer.site .sys-listed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+footer.site .sys-k{color:var(--ink-2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+footer.site a.sys-badge{display:inline-flex;align-items:center;font:600 11.5px/1 var(--mono,monospace);padding:6px 10px;border-radius:999px;color:#fff;background:var(--b,#334155);text-decoration:none}
+footer.site a.sys-badge:hover{filter:brightness(1.12)}
+footer.site .sys-note{color:var(--ink-2);font-size:11px;margin-left:4px}
