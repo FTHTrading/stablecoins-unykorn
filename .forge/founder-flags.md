@@ -39,5 +39,8 @@ FORGE classes this content claims=REGULATED. `public/data/regulation.json` (8 re
 
 ## RESOLVED
 
+### F-4 — Deploy go and the REGISTRY KV id
+Resolution 2026-11-10 (Kevan, in chat): "awesome can you deploy to main siter". KV id `b217d06368b149ceaa469d9e1f034190` read from live version dbaab501 with `wrangler versions view`; deployed 4449efc2. See ship-receipt.md.
+
 ### F-1 — Approve the site-wide sweep
 Resolution 2026-11-10 (Kevan, in chat): "i approve proceed". Applied `node scripts/sitewide-sweep.mjs --apply`: 124 replacements, identical to the dry run (`docs/sweep-dry-run.md`).

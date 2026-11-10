@@ -64,7 +64,7 @@ Perspective: a bank, issuer, auditor or integrator who receives this repository 
 ### 6. Operations
 | | Gap | Why | Add |
 |---|---|---|---|
-| 🔴 | Deploy depends on one expired local login | Nobody else can ship or roll back | Scoped Cloudflare API token in CI secrets; deploy job gated on manual approval |
+| 🟠 | Deploy depends on one person's local Cloudflare login (worked on 2026-11-10 after refresh) | Nobody else can ship or roll back | Scoped Cloudflare API token in CI secrets; deploy job gated on manual approval |
 | 🟠 | No monitoring or alerting | An RPC outage or 0/8 regression goes unnoticed | Uptime + `/api/proof` summary probe with alerts; DORA metrics |
 | 🟠 | No runbooks | Incident response is ad hoc | Runbooks: RPC outage, wrong data on /proof, key compromise, rollback |
 | 🟡 | No API versioning or OpenAPI spec | Integrators need a stable contract | `/api/v1/*`, `openapi.yaml` |

@@ -1,7 +1,7 @@
 # UnyKorn Stablecoins
 
 ![visibility](https://img.shields.io/badge/visibility-PRIVATE-critical)
-![status](https://img.shields.io/badge/production-NOT%20DEPLOYED%20(fixes%20pending)-orange)
+![status](https://img.shields.io/badge/production-LIVE%20(4449efc2)-brightgreen)
 ![node tests](https://img.shields.io/badge/node%20tests-68%2F68-brightgreen)
 ![foundry tests](https://img.shields.io/badge/foundry%20tests-58%2F58-brightgreen)
 ![audit](https://img.shields.io/badge/external%20audit-NONE-red)
@@ -36,13 +36,13 @@ Source for **stablecoins.unykorn.ai**: a multi-chain stablecoin reference hub, l
 
 | Area | Status | Notes |
 |---|---|---|
-| Live proof layer (`/api/proof`, `/api/pilot`) | 🟢 **TESTED** | Multi-node fallback; failures show "unavailable", never 0. Reads 8/8 locally. |
+| Live proof layer (`/api/proof`, `/api/pilot`) | 🟢 **REAL** | Live since 2026-11-10: 8/8 confirmed, 50,010 AET, read on the edge from Ripple s1/s2, drpc and QuickNode. |
 | Market data (`/api/market`) | 🟢 **TESTED** | Live DefiLlama read, last-good fallback, dated snapshot. |
 | Regulatory dataset (`/api/regulation`) | 🟡 **TESTED, counsel review pending** | 8 regimes; 13 items UNVERIFIED (founder flag F-7). |
 | Settlement Lab | 🟢 **TESTED** | Verified contract surfaces, SCO60 Basel, ISO 20022, jurisdiction-aware Forge. |
 | Reference contracts (QSD, HolyGrail, ISD) | 🟡 **TESTED, NOT AUDITED, NOT DEPLOYED** | Three independent review rounds; 58 Foundry tests. |
 | Pilot tokens AET / AET-USD | 🔵 **REAL (pilot)** | Mainnet; not a regulated stablecoin; deployed AET-USD bytecode ≠ published source. |
-| Production deploy of these fixes | 🔴 **NOT DEPLOYED** | Blocked on the live REGISTRY KV id (founder flag F-4). |
+| Production deploy | 🟢 **REAL** | Version 4449efc2 (2026-11-10); rollback target dbaab501. See `.forge/ship-receipt.md`. |
 
 ## 2. Colour legend
 
@@ -67,8 +67,8 @@ flowchart LR
   W --> M["/api/market<br/>src/market.js"]
   W --> R["/api/regulation<br/>data/regulation.json"]
   W --> G["/api/register"]
-  P --> X1((XRPL nodes<br/>xrpl.ws · xrplcluster · xrpl.link))
-  P --> X2((Polygon nodes<br/>drpc · 1rpc · publicnode))
+  P --> X1((XRPL nodes<br/>s2/s1.ripple.com · xrpl.ws · xrplcluster · xrpl.link))
+  P --> X2((Polygon nodes<br/>drpc · QuickNode · 1rpc · publicnode))
   M --> D((DefiLlama))
   P <--> K[(KV REGISTRY<br/>last-good + tx cache)]
   G --> K
@@ -99,7 +99,7 @@ flowchart TD
   class OK good; class ST warn; class UN bad;
 ```
 
-Not-found counts only when **every** node says not-found; a transaction already seen confirmed stays confirmed. Healthy responses are edge-cached 60–120 s, degraded ones 15 s.
+Not-found counts only when **every** node says not-found; a transaction already seen confirmed stays confirmed. Healthy responses are edge-cached 60–120 s, degraded ones 15 s. From the Cloudflare edge, Ripple s1/s2 are tried first because the xrpl.ws/xrplcluster/xrpl.link cluster rate-limits Cloudflare's shared IPs.
 
 ## 5. Settlement Lab: jurisdictions, Basel, ISO
 
