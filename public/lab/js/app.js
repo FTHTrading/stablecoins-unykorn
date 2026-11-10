@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const viewNames = {
         'jurisdictions': 'Global Legal & Jurisdictional Matrix',
-        'contracts': 'Decompiled Smart Contracts & Hidden Backdoors',
+        'contracts': 'Contract Control Surfaces (verified on-chain)',
         'sandbox': 'Interactive On-Chain Sandbox & Compliance Console',
         'basel': 'Basel III / BCBS Group 1b Capital Stress-Tester',
         'iso': 'ISO 20022 / 24165 / 17442 Interbank Messaging Studio',
-        'forge': 'The Stablecoin Forge (Production Contract Generator)',
+        'forge': 'The Stablecoin Forge (Reference Contract Generator, unaudited)',
         'codex': 'Regulatory Codex & Institutional Architecture Vault',
         'quantum': 'Our Stablecoins & Live On-Chain Proof',
         'realvault': 'Genesis Deposit & Multi-Asset Vault (Simulation)',
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <strong style="color: var(--text-main);">Travel Rule Protocol:</strong> ${j.travelRuleCompliance}
         </div>
         <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--accent-amber); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 12px; color: #92400e; margin-top: 12px;">
-          <strong>Institutional Insider Intel:</strong> ${j.insiderDetails}
+          <strong>Practitioner note:</strong> ${j.insiderDetails}
         </div>
       </div>
     `).join('');
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="font-size: 13px; font-weight: 700; color: var(--text-main); margin-top: 4px;">${data.proxyType}</div>
           </div>
           <div class="stat-widget">
-            <div class="stat-label">Estimated Source LOC</div>
+            <div class="stat-label">Bytecode (checked 2026-11-10)</div>
             <div style="font-size: 16px; font-weight: 800; color: var(--accent-emerald); margin-top: 4px;">${data.locCount}</div>
           </div>
         </div>
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div>
           <div style="font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--accent-rose); margin-bottom: 12px;">
-            ⚠️ Audited Hidden Secrets & God-Mode Vectors (${data.hiddenSecrets.length})
+            Control surface: what the operator can do (${data.hiddenSecrets.length})
           </div>
           ${data.hiddenSecrets.map(s => `
             <div style="background: rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: 8px; padding: 16px; margin-bottom: 14px;">
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const failList = document.getElementById('basel-failures-list');
     if (failList) {
       if (evalResult.failures.length === 0) {
-        failList.innerHTML = `<li style="color: var(--accent-emerald);">All Group 1b criteria met: Token is fully eligible for regulated bank custody without Tier 1 capital penalty.</li>`;
+        failList.innerHTML = `<li style="color: var(--accent-emerald);">Inputs consistent with Group 1b under this tool's assumptions: a holding bank's capital would broadly follow the underlying reserves rather than the 1250% Group 2b weight. (Capital treatment only; not a custody permission or a regulatory determination.)</li>`;
       } else {
         failList.innerHTML = evalResult.failures.map(f => `<li style="color: #b91c1c;">${f}</li>`).join('');
       }
@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!previewEl) return;
 
     let xml = '';
-    const dti = isoEngine.registeredDTIs[tokenSymbol]?.dti || "8X9ZZ1012";
+    const dti = isoEngine.registeredDTIs[tokenSymbol]?.dti || "XXDEMO005";
 
     if (msgType === 'pacs008') {
       xml = isoEngine.generatePacs008({
@@ -377,8 +377,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- 6. FORGE GENERATOR MODULE ---
   function updateForgeUI() {
     const config = {
-      name: document.getElementById('forge-name')?.value || "Apex Institutional USD",
-      symbol: document.getElementById('forge-symbol')?.value || "AUSD",
+      name: document.getElementById('forge-name')?.value || "Reference Institutional Dollar",
+      symbol: document.getElementById('forge-symbol')?.value || "RIDX",
       decimals: parseInt(document.getElementById('forge-decimals')?.value || 6),
       enablePermit: document.getElementById('forge-permit')?.checked ?? true,
       enableBlacklist: document.getElementById('forge-blacklist')?.checked ?? true,
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('btn-export-forge')?.addEventListener('click', async () => {
-    const symbol = document.getElementById('forge-symbol')?.value || "AUSD";
+    const symbol = document.getElementById('forge-symbol')?.value || "RIDX";
     const text = document.getElementById('forge-solidity-preview')?.textContent || '';
     if (window.electronAPI) {
       const res = await window.electronAPI.saveFile(`${symbol}Token.sol`, text);

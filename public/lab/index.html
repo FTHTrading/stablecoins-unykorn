@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Settlement Lab | XRPL Stables</title>
+  <title>Settlement Lab | UnyKorn Stablecoins</title>
+  <meta name="description" content="Research lab for multi-chain stablecoin design: regulatory matrix, verified contract control surfaces, Basel capital calculator, ISO 20022 message builder and a reference contract generator. Simulations are labelled.">
+  <link rel="canonical" href="https://stablecoins.unykorn.ai/lab/">
+  <meta property="og:title" content="Settlement Lab | UnyKorn Stablecoins">
+  <meta property="og:description" content="Regulatory matrix, verified contract control surfaces, Basel and ISO 20022 tools for multi-chain stablecoins.">
+  <meta property="og:url" content="https://stablecoins.unykorn.ai/lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stablecoins.unykorn.ai/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/styles.css?v=20260917c">
   <link rel="stylesheet" href="/assets/glass.css?v=20260917c">
 </head>
@@ -94,19 +102,10 @@
       <header class="topbar">
         <div class="page-headline">
           <span id="current-view-title">UnyKorn Settlement OS // Multi-Rail Rails & Treasury Lab</span>
-          <span class="tag-pill">v2.4 Prototype Release</span>
+          <span class="tag-pill">Research prototype · simulations labelled</span>
         </div>
         <div class="topbar-actions">
-          <!-- Voice Audio Player -->
-          <div class="audio-narration-bar" style="display: flex; align-items: center; gap: 8px; background: var(--bg-surface-alt); padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border-subtle);">
-            <button id="btn-audio-play" class="btn btn-primary" style="padding: 4px 12px; font-size: 11px; border-radius: 14px;">
-              🎙️ Play Voice Briefing
-            </button>
-            <select id="audio-track-select" class="form-select" style="padding: 2px 6px; font-size: 11px; width: 140px; background: transparent; border: none; color: var(--text-main); outline: none;">
-              <option value="intro">Executive Overview</option>
-            </select>
-            <span id="audio-wave-anim" style="font-size: 11px; color: var(--brand-cobalt); display: none;">🔊 Playing...</span>
-          </div>
+
           <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); font-weight: 600;">GENIUS / MiCA / BASEL RESEARCH LAB</span>
         </div>
       </header>
@@ -145,10 +144,10 @@
         <section id="view-contracts" class="view-panel">
           <div class="card" style="margin-bottom: 20px;">
             <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
-              Decompiled Anatomy & Hidden "God-Mode" Secrets
+              Contract Control Surfaces (verified on-chain)
             </h2>
             <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-              Deep-dive source code dissections of the world's leading stablecoins. Discover how proxy upgradeability, hidden basis-point transfer fees, blacklisting hooks, and statutory asset confiscation functions (`wipeAccount`) are implemented in production bytecode.
+              What each major stablecoin's live contract lets its operator do: upgrade, mint, pause, blacklist, freeze or wipe. Every address and function name was checked against live Ethereum bytecode on 10 Nov 2026; the check scripts and results are published with the site.
             </p>
           </div>
 
@@ -198,7 +197,7 @@
             <!-- Interactive Action Box -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">⚡ Execute On-Chain Actions</div>
+                <div class="card-title">Execute On-Chain Actions</div>
                 <button id="sb-btn-reset" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">Reset State</button>
               </div>
 
@@ -237,7 +236,7 @@
             <!-- Real-Time Event Log -->
             <div class="card" style="display: flex; flex-direction: column;">
               <div class="card-header">
-                <div class="card-title">📡 On-Chain Transaction & Compliance Stream</div>
+                <div class="card-title">On-Chain Transaction & Compliance Stream</div>
               </div>
               <div id="sb-event-stream" style="flex: 1; max-height: 310px; overflow-y: auto; background: var(--bg-surface-alt); border-radius: 6px; border: 1px solid var(--border-subtle);">
                 <!-- Populated by app.js -->
@@ -248,7 +247,7 @@
           <!-- Ledger Table -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">📋 State Ledger: Tracked Institutional & User Balances</div>
+              <div class="card-title">State Ledger: Tracked Institutional & User Balances</div>
               <span style="font-size: 11px; color: var(--text-dim);">Double-click actions to simulate law enforcement interventions</span>
             </div>
             <div class="table-wrap">
@@ -276,7 +275,7 @@
               Basel Committee on Banking Supervision (BCBS) Prudential Standard Calculator
             </h2>
             <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-              Test whether a stablecoin qualifies for regulated bank custody under <strong>Group 1b</strong> or faces the catastrophic <strong>1250% Group 2b Risk Weight</strong> (dollar-for-dollar Tier 1 capital deduction). Evaluate statistical peg stability and 30-day Liquidity Coverage Ratio (LCR).
+              Explore how a bank's own holding of a stablecoin might be treated under the BCBS crypto-asset standard: <strong>Group 1b</strong> (capital broadly in line with the underlying reserves) versus <strong>Group 2b</strong> (1250% risk weight, roughly capital equal to the exposure). The classification governs a bank's capital, not whether it may custody the token. The peg-variance input and the 30-day redemption stress are illustrative assumptions of this tool, not tests in the final Basel standard.
             </p>
           </div>
 
@@ -284,7 +283,7 @@
             <!-- Inputs -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">⚙️ Risk & Parameter Configuration</div>
+                <div class="card-title">Risk & Parameter Configuration</div>
               </div>
 
               <div class="form-group">
@@ -319,7 +318,7 @@
             <!-- Outputs -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">📊 BCBS Prudential Verdict & Capital Charges</div>
+                <div class="card-title">BCBS Prudential Verdict & Capital Charges</div>
               </div>
 
               <div style="margin-bottom: 16px;">
@@ -377,7 +376,7 @@
             <!-- Message Options -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">📨 Message Parameters</div>
+                <div class="card-title">Message Parameters</div>
               </div>
 
               <div class="form-group">
@@ -391,11 +390,11 @@
               <div class="form-group">
                 <label class="form-label">Stablecoin Asset & Registered DTI</label>
                 <select id="iso-token-select" class="form-select">
-                  <option value="HGUSD">HolyGrail USD (sample DTI: 8X9ZZ1012)</option>
-                  <option value="USDC">USD Coin (sample DTI: 9B2KL5M10)</option>
-                  <option value="USDT">Tether USD (sample DTI: 4H9XQ2L78)</option>
-                  <option value="PYUSD">PayPal USD (sample DTI: 7P4WC8N92)</option>
-                  <option value="USDS">Sky Dollar (sample DTI: 2J7VF1K44)</option>
+                  <option value="HGUSD">HolyGrail USD (reference design; illustrative DTI)</option>
+                  <option value="USDC">USD Coin (illustrative DTI)</option>
+                  <option value="USDT">Tether USD (illustrative DTI)</option>
+                  <option value="PYUSD">PayPal USD (illustrative DTI)</option>
+                  <option value="USDS">Sky Dollar (illustrative DTI)</option>
                 </select>
               </div>
 
@@ -416,7 +415,7 @@
             <!-- XML Preview -->
             <div class="card" style="display: flex; flex-direction: column;">
               <div class="card-header">
-                <div class="card-title">📄 Validated XML Message Output</div>
+                <div class="card-title">Validated XML Message Output</div>
                 <button id="btn-copy-iso" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;">Copy XML</button>
               </div>
               <pre class="code-block" style="flex: 1; max-height: 380px; font-size: 11px; overflow: auto;"><code id="iso-xml-preview"></code></pre>
@@ -439,17 +438,17 @@
             <!-- Configuration Box -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title">⚙️ Token & Governance Architecture</div>
+                <div class="card-title">Token & Governance Architecture</div>
               </div>
 
               <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">Token Name</label>
-                  <input type="text" id="forge-name" class="form-input" value="Apex Institutional USD">
+                  <input type="text" id="forge-name" class="form-input" value="Reference Institutional Dollar">
                 </div>
                 <div class="form-group">
                   <label class="form-label">Token Symbol</label>
-                  <input type="text" id="forge-symbol" class="form-input" value="AUSD">
+                  <input type="text" id="forge-symbol" class="form-input" value="RIDX">
                 </div>
               </div>
 
@@ -489,7 +488,7 @@
             <!-- Preview Box -->
             <div class="card" style="display: flex; flex-direction: column;">
               <div class="card-header">
-                <div class="card-title">💻 Generated Solidity Contract (Solidity ^0.8.24)</div>
+                <div class="card-title">Generated Solidity Contract (Solidity ^0.8.24)</div>
               </div>
               <pre class="code-block" style="flex: 1; max-height: 480px; font-size: 11px; overflow: auto;"><code id="forge-solidity-preview"></code></pre>
             </div>
@@ -497,7 +496,7 @@
 
           <div class="card">
             <div class="card-header">
-              <div class="card-title">📜 Hardhat Deployment Script</div>
+              <div class="card-title">Hardhat Deployment Script</div>
             </div>
             <pre class="code-block" style="max-height: 220px; font-size: 11px; overflow: auto;"><code id="forge-deploy-preview"></code></pre>
           </div>
@@ -516,36 +515,36 @@
 
           <div class="grid-2">
             <div class="card">
-              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-cyan);">🏛️ US Statutory Frameworks (GENIUS / McHenry-Waters)</div>
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-cyan);">US Statutory Framework (GENIUS Act, 2025)</div>
               <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
-                <li><strong>100% Liquid Backing Rule:</strong> Non-bank issuers are barred from fractional-reserve operations. Permitted reserves are restricted to coins, notes, deposits in insured depository institutions, and Treasuries with maturities <= 90 days.</li>
-                <li><strong>Prohibition on Rehypothecation:</strong> Section 4 explicitly criminalizes the hypothecation, lending, or encumbrance of customer reserve assets.</li>
-                <li><strong>Bankruptcy Remoteness:</strong> Mandates the Delaware / Wyoming Statutory Trust or NY Banking Law segregation mechanism, legally establishing that token holders possess senior property claims over issuer insolvency estates.</li>
-                <li><strong>Statutory Par Redemption:</strong> Token holders have an affirmative federal cause of action to redeem at par within 1–2 business days.</li>
+                <li><strong>100% Liquid Backing Rule:</strong> Non-bank issuers are barred from fractional-reserve operations. Permitted reserves are restricted to coins, notes, deposits in insured depository institutions, and Treasuries with remaining maturities of 93 days or less.</li>
+                <li><strong>Limits on Rehypothecation:</strong> Section 4 prohibits pledging, rehypothecating or reusing reserve assets, with narrow exceptions (for example, to meet liquidity needs through qualifying repo).</li>
+                <li><strong>Insolvency Priority:</strong> Reserves must be held separately, and holders receive priority over other creditors if an issuer fails. The Act does not mandate a specific trust vehicle.</li>
+                <li><strong>Redemption Policy:</strong> Issuers must publish a redemption policy and redeem at par in a timely manner. The statute sets no fixed number of days.</li>
               </ul>
             </div>
 
             <div class="card">
-              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-emerald);">🇪🇺 EU MiCA Regulation (Titles III & IV)</div>
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-emerald);">EU MiCA Regulation (Titles III & IV)</div>
               <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
                 <li><strong>Asset-Referenced Tokens (ARTs) vs EMTs:</strong> EMTs reference a single official currency (e.g., EUR, USD) and must be issued by an authorized Credit Institution or Electronic Money Institution (EMI).</li>
                 <li><strong>Prohibition on Yield / Interest:</strong> MiCA Article 40/50 bans issuers from distributing interest to token holders to preserve bank deposit flight protections.</li>
-                <li><strong>The 200M EUR Non-Euro Cap:</strong> Foreign fiat stablecoins used for domestic transactions face a 200M EUR daily volume ceiling, causing major European exchanges to delist unregulated foreign stablecoins.</li>
+                <li><strong>The EUR 200M / 1M-Transaction Threshold:</strong> When a non-euro EMT is used as a means of exchange above about 1M transactions or EUR 200M per day, the issuer must bring use back under the threshold, including by stopping new issuance. It is a cap with remediation, not an outright ban.</li>
                 <li><strong>Mandatory 30%/60% Bank Deposits:</strong> Significant EMTs must place at least 60% of reserve assets as direct cash deposits across multiple EU banks.</li>
               </ul>
             </div>
 
             <div class="card">
-              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-amber);">🏦 Basel Committee (BCBS) Prudential Standard</div>
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-amber);">Basel Committee (BCBS) Prudential Standard</div>
               <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
-                <li><strong>Statistical Peg Test:</strong> Daily peg variance must not exceed 10 bps (0.10%) in ordinary trading and 20 bps in stress scenarios. More than 10 breaches of 20 bps in 12 months triggers automatic demotion.</li>
+                <li><strong>Classification Conditions:</strong> Group 1b requires a supervised, regulated issuer and a reserve that passes the redemption-risk test. The 10/20 bps peg-deviation (basis risk) test proposed in the 2022 consultations was not carried into the final December 2022 standard.</li>
                 <li><strong>The Punitive 1250% Penalty:</strong> Group 2b assets receive a 1250% risk weight, requiring a dollar-for-dollar Tier 1 equity deduction (a bank holding $100M of an unapproved coin must hold $100M in cash capital).</li>
-                <li><strong>Redemption Risk & HQLA:</strong> Issuers must prove High-Quality Liquid Asset depth sufficient to liquidate 35%+ of circulating supply in 30 days without price dislocation.</li>
+                <li><strong>Redemption-Risk Test:</strong> Reserve assets must be sufficient to meet redemptions at all times, including in stress, with value at least equal to the outstanding peg value. The standard sets no fixed 35% run or LCR figure; any such number in this tool is our own stress assumption.</li>
               </ul>
             </div>
 
             <div class="card">
-              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-purple);">📨 ISO 20022 / 24165 Interbank Standard</div>
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-purple);">ISO 20022 / 24165 Interbank Standard</div>
               <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
                 <li><strong>`pacs.008` (Credit Transfer):</strong> The backbone of FedNow and SWIFT, embedding on-chain transaction hashes, smart contract addresses, and DTI references directly into the structured remittance segment.</li>
                 <li><strong>ISO 24165 DTI:</strong> Assigns unique 9-character alphanumeric codes to eliminate digital asset confusion across disparate blockchains.</li>
@@ -632,7 +631,7 @@
 
           <div class="card" style="margin-bottom: 20px;">
             <div class="card-header">
-              <div class="card-title">🔗 Live ledger check — asked of public nodes just now</div>
+              <div class="card-title">Live ledger check — asked of public nodes just now</div>
               <span id="uk-tx-badge" class="badge badge-amber">Querying…</span>
             </div>
             <div style="overflow-x: auto;">
@@ -649,7 +648,7 @@
           <!-- Machine to Mainstream Roadmap -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">🚀 Institutional Playbook: From Laboratory Prototype to Licensed Global Clearing</div>
+              <div class="card-title">Institutional Playbook: From Laboratory Prototype to Licensed Global Clearing</div>
             </div>
             <div class="grid-3" style="font-size: 12px; gap: 16px;">
               <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">
@@ -661,7 +660,7 @@
               <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">
                 <div style="font-weight: 700; color: var(--accent-emerald); font-size: 13px; margin-bottom: 6px;">2. On-Chain Deployment & PoR</div>
                 <p style="color: var(--text-muted); line-height: 1.5;">
-                  Deploy the UUPS upgradeable contract with multi-sig governance. Wire institutional multi-attestor Proof-of-Reserve (PoR) oracles directly into the minter contract to revert mints on any reserve deficit or data staleness (&gt;24h).
+                  Deploy behind the published Transparent proxy and ProxyAdmin, with the admin held by a multi-signature wallet. Wire institutional multi-attestor Proof-of-Reserve (PoR) oracles directly into the minter contract to revert mints on any reserve deficit or data staleness (&gt;24h).
                 </p>
               </div>
               <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">

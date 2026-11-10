@@ -4,12 +4,14 @@
  */
 class IsoStandardsEngine {
   constructor() {
+    // ILLUSTRATIVE identifiers only. These are NOT the registered ISO 24165 DTIs; look up
+    // real DTIs in the DTI Foundation registry (https://dtif.org) before using any in a message.
     this.registeredDTIs = {
-      "USDT": { dti: "4H9XQ2L78", name: "Tether USD", network: "Ethereum Mainnet" },
-      "USDC": { dti: "9B2KL5M10", name: "USD Coin", network: "Ethereum Mainnet" },
-      "PYUSD": { dti: "7P4WC8N92", name: "PayPal USD", network: "Ethereum Mainnet" },
-      "USDS": { dti: "2J7VF1K44", name: "Sky Dollar", network: "Ethereum Mainnet" },
-      "HGUSD": { dti: "8X9ZZ1012", name: "HolyGrail USD", network: "Ethereum Mainnet" }
+      "USDT": { dti: "XXDEMO001", name: "Tether USD (illustrative DTI)", network: "Ethereum Mainnet" },
+      "USDC": { dti: "XXDEMO002", name: "USD Coin (illustrative DTI)", network: "Ethereum Mainnet" },
+      "PYUSD": { dti: "XXDEMO003", name: "PayPal USD (illustrative DTI)", network: "Ethereum Mainnet" },
+      "USDS": { dti: "XXDEMO004", name: "Sky Dollar (illustrative DTI)", network: "Ethereum Mainnet" },
+      "HGUSD": { dti: "XXDEMO005", name: "HolyGrail USD (reference design, not deployed)", network: "Simulation" }
     };
   }
 
@@ -29,7 +31,8 @@ class IsoStandardsEngine {
    */
   generatePacs008({
     msgId = "STBL-PACS008-" + Date.now(),
-    txId = "0x" + Array.from({ length: 40 }, () => Math.floor(Math.random() * 16).toString(16)).join(''),
+    // Simulated 32-byte transaction hash (a real one would come from the settlement transaction).
+    txId = "0x" + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join(''),
     amount = 5000000,
     currency = "USD",
     tokenSymbol = "AET-USD",
@@ -37,7 +40,7 @@ class IsoStandardsEngine {
     debtorLEI = "000000DEMODEBTOR0001",
     creditorName = "Institutional Sub-Account Beta (Simulated)",
     creditorLEI = "000000DEMOCREDIT0002",
-    dti = "8X9ZZ1012"
+    dti = "XXDEMO005"
   }) {
     const timestamp = new Date().toISOString();
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -87,7 +90,7 @@ class IsoStandardsEngine {
             </Tp>
             <Ref>${dti}</Ref> <!-- ISO 24165 Digital Token Identifier -->
           </CdtrRefInf>
-          <AddtlRmtInf>On-chain settlement executed via smart contract: ${tokenSymbol} (${txId})</AddtlRmtInf>
+          <AddtlRmtInf>SIMULATED: no on-chain transaction was executed. Reference format for ${tokenSymbol} settlement; TxId would carry the 32-byte settlement transaction hash (${txId}).</AddtlRmtInf>
         </Strd>
       </RmtInf>
     </CdtTrfTxInf>
@@ -153,11 +156,11 @@ class IsoStandardsEngine {
         </Dt>
       </Bal>
       <AddtlStmtInf>
-        PROOF OF RESERVE ATTESTATION:
+        SIMULATED PROOF-OF-RESERVE STATEMENT (not an attestation):
         Total Custodial Reserves: $${Number(totalReservesUSD).toLocaleString()} USD
         On-Chain Token Supply:    $${Number(onChainSupplyUSD).toLocaleString()} HGUSD
         Collateralization Ratio:  ${reserveRatio}% (Surplus: $${(totalReservesUSD - onChainSupplyUSD).toLocaleString()})
-        Basel III Classification: BCBS Group 1b Compliant
+        Basel classification:     not assessed (simulation)
       </AddtlStmtInf>
     </Stmt>
   </BkToCstmrStmt>

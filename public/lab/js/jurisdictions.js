@@ -10,8 +10,8 @@ const JURISDICTIONS_DATA = [
     flag: "🇺🇸",
     region: "Americas",
     primaryRegulators: ["Federal Reserve", "OCC (Office of the Comptroller of the Currency)", "NYDFS", "FinCEN", "SEC/CFTC"],
-    framework: "GENIUS / Clarity for Payment Stablecoins Act (Federal) & NYDFS Greenlist / Part 200",
-    status: "Active Statutory Framework / Advanced Federal Legislation",
+    framework: "GENIUS Act (Public Law, signed 18 Jul 2025) & NYDFS Part 200 / stablecoin guidance",
+    status: "Enacted; effective at the earlier of 18 Jan 2027 or 120 days after final rules",
     reserveRequirements: {
       backingRatio: "100% Minimum Liquid Backing",
       eligibleAssets: [
@@ -25,14 +25,14 @@ const JURISDICTIONS_DATA = [
         "Unsecured commercial paper or asset-backed securities",
         "Algorithmic stabilization or synthetic multi-asset pegs"
       ],
-      auditFrequency: "Monthly public attestations by PCAOB-registered CPA + Annual comprehensive GAAP audit"
+      auditFrequency: "Monthly published reserve reports examined by a registered public accounting firm; audited annual financial statements for issuers above $50B outstanding"
     },
-    redemptionRights: "Statutory 1-to-1 par redemption mandatory within 1-2 banking business days for all legitimate holders.",
-    bankruptcyRemoteness: "Mandatory statutory trust segregation (under Delaware or Wyoming Statutory Trust acts or NY Banking Law). Reserves are insulated from issuer bankruptcy estate.",
+    redemptionRights: "Issuers must publish a redemption policy and redeem at par in a timely manner. The Act sets no fixed day count.",
+    bankruptcyRemoteness: "Reserves must be held separately from issuer assets, and the Act gives stablecoin holders priority over other creditors in an issuer insolvency. It does not mandate a particular trust vehicle.",
     travelRuleCompliance: "FinCEN BSA / FATF Recommendation 16 for transfers > $3,000 (transmitting originator & beneficiary info).",
     stateVsFederal: "Dual-track regime: State-qualified trust companies (e.g., NYDFS-regulated Paxos, Circle) or OCC Federal Banking Charters.",
     riskClassification: "Basel BCBS Group 1b criteria requires a supervised, regulated permitted issuer holding qualifying HQLA reserves. (Note: The 10/20 bps peg variance test from the consultative draft was dropped in the final standard).",
-    insiderDetails: "Federal proposals explicitly empower the Federal Reserve to issue cease-and-desist orders and impose receiver status on issuers experiencing reserve deficits. NYDFS maintains unilateral order power to command freeze of state-chartered smart contract balances."
+    insiderDetails: "Federal qualified issuers are supervised by the OCC; state-qualified issuers may stay under a state regime up to $10B outstanding, above which federal oversight applies. Issuers must be technically able to freeze and seize tokens to comply with lawful orders. The CLARITY market-structure bill is separate and failed cloture 49–50 on 15 Sep 2026."
   },
   {
     id: "eu",
@@ -41,7 +41,7 @@ const JURISDICTIONS_DATA = [
     region: "Europe",
     primaryRegulators: ["EBA (European Banking Authority)", "ESMA", "National Competent Authorities (NCA)"],
     framework: "Markets in Crypto-Assets Regulation (MiCA) — Titles III & IV",
-    status: "Fully Effective & Enforced (June 2024 / Dec 2024)",
+    status: "In force: stablecoin titles since 30 Jun 2024, CASP rules since 30 Dec 2024",
     reserveRequirements: {
       backingRatio: "100% Minimum Reserve Asset Safeguarding",
       eligibleAssets: [
@@ -52,7 +52,7 @@ const JURISDICTIONS_DATA = [
       prohibitions: [
         "Paying any interest or financial returns to token holders (anti-banking substitution)",
         "Rehypothecation of reserve assets",
-        "Non-EUR stablecoins exceeding 200 Million EUR or 1 Million transactions daily volume in payment usage"
+        "Cap, not a ban: when a non-euro EMT is used as a means of exchange above about 1M transactions or EUR 200M per day in a currency area, the issuer must take measures to bring use back under the threshold, including stopping new issuance"
       ],
       auditFrequency: "Quarterly independent public reserve audits + EBA stress-testing reporting"
     },
@@ -60,8 +60,8 @@ const JURISDICTIONS_DATA = [
     bankruptcyRemoteness: "Mandatory statutory bankruptcy isolation under MiCA Article 36/55. Reserve assets form a segregated estate exclusively for token holders.",
     travelRuleCompliance: "EU Transfer of Funds Regulation (TFR / Recast Regulation 2023/1113) applying Travel Rule with 0 EUR threshold for crypto transfers involving CASPs.",
     stateVsFederal: "EU-wide passporting: Authorization by one NCA grants full operational rights across all 27 EU member states.",
-    riskClassification: "MiCA-authorized EMTs qualify under Basel Group 1b; unauthorized or non-compliant tokens penalized as Group 2 (1250% RW).",
-    insiderDetails: "The 200M EUR daily transaction limit on non-EU stablecoins (like USDT or USD-backed tokens) was designed specifically to protect European monetary sovereignty. Major exchanges (Binance, OKX, Kraken) began restricting non-compliant USD stablecoins across the EEA."
+    riskClassification: "MiCA-authorised EMTs can qualify for Basel Group 1b if they also meet the BCBS criteria; tokens that fail fall to Group 2, where unhedged Group 2b exposures carry a 1250% risk weight.",
+    insiderDetails: "The EUR 200M / 1M-transactions-per-day threshold (MiCA Arts. 23 and 58) is designed to protect euro monetary sovereignty: crossing it triggers a remediation plan and issuance restrictions, not an automatic prohibition. Several large exchanges restricted non-authorised stablecoins for EEA users ahead of the CASP deadline."
   },
   {
     id: "uk",
@@ -90,7 +90,7 @@ const JURISDICTIONS_DATA = [
     travelRuleCompliance: "FCA Travel Rule enacted September 2023 (Money Laundering and Terrorist Financing Regulations).",
     stateVsFederal: "Single unified UK regulatory perimeter; Bank of England supervises 'systemic' stablecoins, FCA supervises standard payment issuers.",
     riskClassification: "Group 1b eligible for qualifying fiat-backed tokens; systemic tokens subject to BoE central bank balance requirements.",
-    insiderDetails: "Systemic stablecoins used in UK retail payments may be mandated to hold 100% of their backing in non-interest-bearing central bank deposits at the Bank of England, stripping commercial yield from issuers."
+    insiderDetails: "The Bank of England's 2023 discussion paper proposed that systemic stablecoins hold all backing as unremunerated Bank of England deposits. Its later consultation moved toward a split, with part held as unremunerated deposits at the Bank and the remainder in short-dated UK government debt. Check the Bank's current published position before relying on exact percentages."
   },
   {
     id: "singapore",
@@ -99,7 +99,7 @@ const JURISDICTIONS_DATA = [
     region: "Asia-Pacific",
     primaryRegulators: ["Monetary Authority of Singapore (MAS)"],
     framework: "MAS Stablecoin Regulatory Framework (Payment Services Act - PSAct)",
-    status: "Enacted Statutory Regime",
+    status: "Framework finalised Aug 2023; implementing consultation 1 Sep to 16 Oct 2026, not yet in force",
     reserveRequirements: {
       backingRatio: "Minimum 100% Market Value of Total In-Circulation Supply",
       eligibleAssets: [
@@ -119,7 +119,7 @@ const JURISDICTIONS_DATA = [
     travelRuleCompliance: "MAS Notice PSN02 on Prevention of Money Laundering (strict Travel Rule for digital payment tokens).",
     stateVsFederal: "MAS Single-Tier Authority. Successfully approved tokens receive the label 'MAS-regulated stablecoin'.",
     riskClassification: "Eligible for Basel Group 1b due to high credit quality and liquidity rules.",
-    insiderDetails: "Issuers must maintain a minimum base capital of S$5,000,000 or 50% of annual operating expenses, plus liquid assets equal to 50% of annual operating expenses at all times."
+    insiderDetails: "Under the MAS framework, issuers must hold base capital of the higher of S$1 million or 50% of annual operating expenses, plus liquid assets of the higher of 50% of annual operating expenses or an amount assessed by an independent auditor."
   },
   {
     id: "hongkong",
@@ -202,7 +202,7 @@ const JURISDICTIONS_DATA = [
     },
     redemptionRights: "Contractual or statutory claim against the issuer or directly against the Swiss guarantor bank.",
     bankruptcyRemoteness: "Swiss DLT Act specifies segregated custody assets do not fall into bankruptcy estate (Konkursmasse).",
-    travelRuleCompliance: "FINMA Circular 2019/7 on Virtual Asset Transfers (zero tolerance, threshold CHF 1,000 for non-verified wallets).",
+    travelRuleCompliance: "FINMA Guidance 02/2019 (Payments on the blockchain): Travel Rule applied with no threshold between supervised institutions; transfers to and from unhosted wallets require verified ownership.",
     stateVsFederal: "FINMA national federal supervision.",
     riskClassification: "Group 1b eligible when backed by default guarantees or Tier 1 bank deposits.",
     insiderDetails: "FINMA issued strict guidance in 2024 stating that stablecoin issuers that do not hold a full banking license must obtain an irrevocable default guarantee from a Swiss bank. Furthermore, the bank itself must hold regulatory capital against this guarantee!"
@@ -275,7 +275,7 @@ const JURISDICTIONS_DATA = [
     travelRuleCompliance: "CIMA Rule on Anti-Money Laundering & FATF alignment.",
     stateVsFederal: "National monetary authorities.",
     riskClassification: "Requires individual asset assessment; risk of Group 2b if peg variance exceeds BCBS criteria.",
-    insiderDetails: "Tether (USDT) operates across BVI and offshore entities, with custody managed across international clearing houses (e.g. Cantor Fitzgerald for US Treasury holdings)."
+    insiderDetails: "Tether moved its headquarters to El Salvador in 2025, under that country's digital-asset licensing regime. Per Tether's public statements, its US Treasury holdings are custodied with Cantor Fitzgerald."
   }
 ];
 
