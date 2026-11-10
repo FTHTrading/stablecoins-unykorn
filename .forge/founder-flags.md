@@ -28,6 +28,15 @@ The homepage headline changes from $302.1B (Stablecoinbeat, 16 Sep) to $293.7B (
 ### F-6 (does not block) — The 14/14 adversarial suite
 `test/adversarial_institutional_test.js` is cited on /proof but was not found on disk or on the site. /proof now labels the 14 results "self-reported until published" and leads with the 28 published Foundry tests. Publish the original file if you have it.
 
+### F-7 (recommended before public deploy) — Counsel review of the regulatory content
+FORGE classes this content claims=REGULATED. `public/data/regulation.json` (8 regimes, served at /api/regulation and in the Lab), the Forge compliance checklist, and the Basel SCO60 engine summarise law. Every item is sourced (primary or secondary) or marked UNVERIFIED, and every surface says "not legal advice". 13 items are UNVERIFIED (UK timing/trust details, MiCA significant-EMT 60%, UAE scope, Japan cap, all Switzerland items). Recommendation: counsel skim of the US and EU entries before outreach that relies on them.
+
+### F-8 (does not block) — Design limits the third review asked you to decide on
+1. Liveness: an attacker with an account's ECDSA key can keep the owner from landing a commit (funds frozen, not stolen).
+2. HolyGrail and ISD have no emergency override; a compromised owner key is countered only by the 48h notice.
+3. The owner can appoint the compliance/blacklister role instantly and seize (burn) balances, including PQ-protected ones.
+4. The master-minter timelock is a 48h delay with public notice, not a prevention; it needs monitoring.
+
 ## RESOLVED
 
 ### F-1 — Approve the site-wide sweep

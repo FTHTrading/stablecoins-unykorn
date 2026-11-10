@@ -74,3 +74,12 @@ Suites after round 2: `npm test` 39/39 (incl. reviewer's 13), `forge test` 45/45
 | R2-M commitments never expire; commit spam | ACCEPTED — per-committer keys make spam self-only; no exploit found | — |
 
 Suites after round 3: `npm test` 48/48 (incl. reviewer rounds 1+2), `forge test` 55/55, v1 4/4, published copies 51/51 from the served layout.
+
+### Review round 3 (b7fa815..e43c72b): MERGE-WITH-FIXES — fixes (2026-11-10)
+| Finding | Status | Proof |
+|---|---|---|
+| M-1 rotation to the same commitment leaves the public pre-image live | FIXED — unchanged next commitment locks (QUANTUM_LOCKED) | reviewer `test_FINDING_M_rotationToSameCommitmentLeavesPublicPreimageLive` passes; `test_reviewR3M1_sameCommitmentRotationLocks` |
+| M-2 lock sentinel accepted as registration | FIXED — rejected | reviewer `test_FINDING_M_registerAcceptsLockSentinel`; `test_reviewR3M2_*` |
+| M-3 pending master-minter proposal survives ownership handover | FIXED in QSD, HolyGrail, ISD, Forge template — `acceptOwnership` clears it | reviewer tests (3 files) pass; `test_reviewR3M3_*` |
+| Reviewer HELD tests `test_HELD_pendingMasterMinterBecomesOwnerOrMinter_executeReverts`, `test_HELD_reproposeAndMinterOrOwnerTargets_hgAndIsd` | Still hold; now revert earlier with "No pending master minter" (proposal cleared on handover) instead of the expected reason string | expected-reason mismatch only |
+| Design limits (liveness under ECDSA compromise; no override in HG/ISD; owner can seize instantly; timelock is a delay) | OPEN for Kevan — founder flag F-8 | — |

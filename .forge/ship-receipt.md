@@ -33,6 +33,8 @@ curl -s https://stablecoins.unykorn.ai/api/health | jq .service      # "UnyKorn 
 curl -s https://stablecoins.unykorn.ai/assets/site.js | grep -c "live-unavailable"   # 1+
 curl -s https://stablecoins.unykorn.ai/lab/js/contracts-database.js | grep -c 0xdAC17F958D2ee523a2206206994597C13D831ec7   # 1
 curl -sI https://stablecoins.unykorn.ai/contracts/archive/QuantumShieldedDollar.v1-2026-09-17.sol | head -1   # 200
+curl -s https://stablecoins.unykorn.ai/api/regulation | jq '.regimes | length'   # 8
+curl -s https://stablecoins.unykorn.ai/lab/js/forge-generator.js | grep -c applyJurisdictions   # 1+
 ```
 Then open /proof, /, /lab/ in a browser and confirm 8/8, live numbers and the Lab addresses.
 
