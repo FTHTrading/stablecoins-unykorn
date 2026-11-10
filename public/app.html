@@ -269,11 +269,11 @@
   let loaded = false;
   async function loadTx() {
     if (loaded) return; loaded = true;
-    try { const d = await (await fetch("/api/proof")).json(); const tb = $("txs"); tb.textContent = "";
+    try { const r0 = await fetch("/api/proof", { cache: "no-store" }); if (!r0.ok) throw new Error("HTTP " + r0.status); const d = await r0.json(); const tb = $("txs"); tb.textContent = "";
       d.transactions.forEach(t => { const tr = document.createElement("tr");
         const a = document.createElement("td"), l = document.createElement("a"); l.href = t.explorer; l.target = "_blank"; l.rel = "noopener"; l.textContent = t.label; a.append(l);
         const b = document.createElement("td"); b.textContent = t.network;
-        const c = document.createElement("td"); const s = document.createElement("span"); s.className = "tag " + (t.success ? "ok" : "warn"); s.textContent = t.success ? "Confirmed" : t.result; c.append(s);
+        const c = document.createElement("td"); const s = document.createElement("span"); s.className = "tag " + (t.success === true ? "ok" : t.success === false ? "warn" : "na"); s.textContent = t.success === true ? (t.stale ? "Confirmed · verified " + String(t.verifiedAt).slice(0, 10) : "Confirmed") : t.success === false ? t.result : "Unavailable — check explorer"; c.append(s);
         tr.append(a, b, c); tb.append(tr); });
     } catch (e) { $("txs").innerHTML = '<tr><td colspan="3" class="mini">Ledger lookup unavailable right now. Use the explorer links above.</td></tr>'; loaded = false; }
   }

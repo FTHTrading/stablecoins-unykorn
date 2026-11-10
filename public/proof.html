@@ -42,7 +42,7 @@
 <section class="block"><div class="wrap">
   <div class="section-head"><h4>Scorecard</h4><h2>What is proven today</h2></div>
   <div class="kpis">
-    <div class="stat"><div class="v"><span id="tx-ok">…</span>/<span id="tx-total">…</span></div><div class="l">Mainnet transactions confirmed successful right now</div></div>
+    <div class="stat"><div class="v"><span id="tx-ok">…</span>/<span id="tx-total">…</span></div><div class="l">Mainnet transactions confirmed successful</div><div class="mini" id="tx-note"></div></div>
     <div class="stat"><div class="v">1 exact</div><div class="l">Deployed contract whose bytecode matches published source</div></div>
     <div class="stat"><div class="v">14/14</div><div class="l">Adversarial EVM security tests passing</div></div>
     <div class="stat"><div class="v">9</div><div class="l">Solidity sources published with SHA-256</div></div>
@@ -115,20 +115,29 @@
 <script>
 (async function(){
   const tb=document.querySelector('#proof-table tbody');
+  const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const val=(v,sec)=>v==null?'<span class="live-unavailable" title="'+esc((sec&&sec.error)||'Live read failed')+'">unavailable</span>':esc(typeof v==='number'?v.toLocaleString('en-US'):v);
+  const stale=sec=>sec&&sec.stale?' <span class="tag na">last verified '+esc(sec.lastVerifiedAt)+'</span>':'';
   try{
-    const d=await (await fetch('/api/proof')).json();
-    document.getElementById('tx-total').textContent=d.transactions.length;
-    document.getElementById('tx-ok').textContent=d.transactions.filter(t=>t.success).length;
-    tb.innerHTML=d.transactions.map(t=>`<tr><td>${t.label}</td><td>${t.network}</td><td>${t.success?'<span class="tag ok">'+t.result+'</span>':'<span class="tag warn">'+(t.result||'NOT FOUND')+'</span>'}</td><td class="mono">${t.ledger??'—'}</td><td class="mono">${t.time??'—'}</td><td><a href="${t.explorer}" target="_blank" rel="noopener">view ↗</a></td></tr>`).join('');
-    const x=d.accounts.xrpl, p=d.accounts.polygon;
+    const r=await fetch('/api/proof',{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json(), s=d.summary;
+    document.getElementById('tx-total').textContent=s.total;
+    document.getElementById('tx-ok').textContent=s.confirmed;
+    const note=document.getElementById('tx-note');
+    if(note) note.textContent=s.unavailable?(s.unavailable+' could not be read from any public node just now; that is a node outage, not a failed transaction. Use the explorer links.'):(s.servedFromCache?(s.servedFromCache+' shown from the last live confirmation while public nodes are unavailable.'):'');
+    tb.innerHTML=d.transactions.map(t=>{
+      const tag=t.success===true?'<span class="tag ok">'+esc(t.result)+'</span>'+(t.stale?' <span class="tag na" title="'+esc(t.note||'')+'">verified '+esc(t.verifiedAt)+'</span>':''):t.success===false?'<span class="tag warn">'+esc(t.result)+'</span>':'<span class="tag na">unavailable — check explorer</span>';
+      return `<tr><td>${esc(t.label)}</td><td>${esc(t.network)}</td><td>${tag}</td><td class="mono">${t.ledger??'—'}</td><td class="mono">${t.time??'—'}</td><td><a href="${esc(t.explorer)}" target="_blank" rel="noopener">view ↗</a></td></tr>`;
+    }).join('');
+    const x=d.accounts.xrpl, p=d.accounts.polygon, c=p.code||{};
     document.getElementById('acct').innerHTML=`<ul class="clean">
-      <li>XRPL issuer AET obligations: <strong class="mono">${x.obligations??'—'}</strong> (ledger ${x.ledgerIndex??'—'})</li>
-      <li>Issuer domain on-ledger: <strong class="mono">${x.domain??'—'}</strong></li>
-      <li>NFTs minted by issuer: <strong class="mono">${x.mintedNFTokens??'—'}</strong></li>
-      <li>Polygon AET-USD totalSupply: <strong class="mono">${p.totalSupply??'—'}</strong></li>
-      <li>Bytecode present — token ${p.code.token} B · oracle ${p.code.oracle} B · vault ${p.code.vault} B</li></ul>
-      <p class="src">Fetched ${d.fetchedAt}</p>`;
-  }catch(e){ tb.innerHTML='<tr><td colspan="6">Live lookup unavailable. Use the explorer links on the Platform page.</td></tr>'; }
+      <li>XRPL issuer AET obligations: <strong class="mono">${val(x.obligations,x)}</strong> (ledger ${val(x.ledgerIndex,x)})${stale(x)}</li>
+      <li>Issuer domain on-ledger: <strong class="mono">${val(x.domain,x)}</strong></li>
+      <li>NFTs minted by issuer: <strong class="mono">${val(x.mintedNFTokens,x)}</strong></li>
+      <li>Polygon AET-USD totalSupply: <strong class="mono">${val(p.totalSupply,p)}</strong> (block ${val(p.blockNumber,p)})${stale(p)}</li>
+      <li>Bytecode present — token ${val(c.token)} B · oracle ${val(c.oracle)} B · vault ${val(c.vault)} B</li></ul>
+      <p class="src">Fetched ${esc(d.fetchedAt)}. A value marked unavailable means every public node we tried failed to answer; it is never shown as zero.</p>`;
+  }catch(e){ tb.innerHTML='<tr><td colspan="6">Live lookup unavailable. Every hash links to a public explorer on the Platform page.</td></tr>'; document.getElementById('tx-ok').textContent='—'; document.getElementById('tx-total').textContent='8'; }
 })();
 </script>
 </main>

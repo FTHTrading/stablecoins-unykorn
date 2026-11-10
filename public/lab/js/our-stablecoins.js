@@ -8,20 +8,22 @@
 
   function load() {
     if (!$('uk-tx-rows')) return;
-    fetch('/api/pilot').then(function (r) { return r.json(); }).then(function (p) {
-      set('uk-poly-supply', p.polygon ? fmt(p.polygon.totalSupply) : '—');
-      set('uk-xrpl-supply', p.xrpl ? fmt(p.xrpl.obligations) : '—');
-      if (p.polygon && p.xrpl) set('uk-fetched', 'Read ' + new Date(p.fetchedAt).toUTCString() + ' · Polygon block ' + fmt(p.polygon.blockNumber) + ' · XRPL ledger ' + fmt(p.xrpl.ledgerIndex));
-    }).catch(function () { set('uk-poly-supply', '—'); set('uk-xrpl-supply', '—'); set('uk-fetched', 'Live read unavailable right now. Use the explorer links below.'); });
+    fetch('/api/pilot', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (p) {
+      var show = function (v, sec) { return v == null ? 'unavailable' : fmt(v) + (sec && sec.stale ? ' (last verified ' + String(sec.lastVerifiedAt).slice(0, 16).replace('T', ' ') + ' UTC)' : ''); };
+      set('uk-poly-supply', show(p.polygon && p.polygon.totalSupply, p.polygon));
+      set('uk-xrpl-supply', show(p.xrpl && p.xrpl.obligations, p.xrpl));
+      set('uk-fetched', 'Read ' + new Date(p.fetchedAt).toUTCString() + ' · Polygon block ' + show(p.polygon.blockNumber) + ' · XRPL ledger ' + show(p.xrpl.ledgerIndex));
+    }).catch(function () { set('uk-poly-supply', 'unavailable'); set('uk-xrpl-supply', 'unavailable'); set('uk-fetched', 'Live read unavailable right now. Use the explorer links below.'); });
 
-    fetch('/api/proof').then(function (r) { return r.json(); }).then(function (d) {
-      var tx = d.transactions || [], ok = tx.filter(function (t) { return t.success; }).length;
+    fetch('/api/proof', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
+      var tx = d.transactions || [], s = d.summary || { confirmed: tx.filter(function (t) { return t.success === true; }).length, unavailable: 0 }, ok = s.confirmed;
       set('uk-tx-ok', ok + ' / ' + tx.length);
-      if (d.tests) set('uk-tests', d.tests.passed + ' / ' + d.tests.total);
+      if (d.tests) set('uk-tests', d.tests.passed + ' / ' + d.tests.total + (d.tests.published === false ? ' (self-reported; test file not yet published)' : ''));
       var b = $('uk-tx-badge');
-      if (b) { b.textContent = ok + ' of ' + tx.length + ' confirmed on-chain'; b.className = 'badge ' + (ok === tx.length ? 'badge-emerald' : 'badge-amber'); }
+      if (b) { b.textContent = s.unavailable ? ok + ' of ' + tx.length + ' confirmed · ' + s.unavailable + ' unreadable right now (node outage)' : ok + ' of ' + tx.length + ' confirmed on-chain'; b.className = 'badge ' + (ok === tx.length ? 'badge-emerald' : 'badge-amber'); }
       $('uk-tx-rows').innerHTML = tx.map(function (t) {
-        return '<tr><td>' + esc(t.label) + '</td><td>' + esc(t.network) + '</td><td class="' + (t.success ? 'uk-ok' : 'uk-bad') + '">' + esc(t.success ? t.result : 'not confirmed (' + t.result + ')') + '</td><td>' + (t.ledger ? fmt(t.ledger) : '—') + '</td><td>' + esc(t.time ? t.time.replace('T', ' ').replace('Z', '') : '—') + '</td><td><a target="_blank" rel="noopener" href="' + esc(t.explorer) + '">Explorer ↗</a></td></tr>';
+        var st = t.success === true ? esc(t.result) + (t.stale ? ' · verified ' + esc(String(t.verifiedAt).slice(0, 10)) : '') : t.success === false ? esc('failed (' + t.result + ')') : 'unavailable (node outage) — check explorer';
+        return '<tr><td>' + esc(t.label) + '</td><td>' + esc(t.network) + '</td><td class="' + (t.success === true ? 'uk-ok' : t.success === false ? 'uk-bad' : '') + '">' + st + '</td><td>' + (t.ledger ? fmt(t.ledger) : '—') + '</td><td>' + esc(t.time ? t.time.replace('T', ' ').replace('Z', '') : '—') + '</td><td><a target="_blank" rel="noopener" href="' + esc(t.explorer) + '">Explorer ↗</a></td></tr>';
       }).join('');
     }).catch(function () {
       set('uk-tx-ok', '—'); set('uk-tests', '—');

@@ -208,3 +208,7 @@ footer.site .brand{color:var(--ink)!important} footer.site .brand small{color:va
 html,body{overflow-x:clip}
 @media(max-width:640px){.lg-stage{min-height:260px;overflow:visible}.lg-stack{transform:rotateX(56deg) rotateZ(-34deg) scale(.72)}.hero .actions .btn{flex:1 1 auto;justify-content:center}}
 @media(max-width:900px){.hero .lg-stage{margin-top:64px}}
+/* live-read states (2026-11-10): a failed read is "unavailable", never 0 */
+.live-unavailable{color:var(--warn);font-style:italic}
+.live-stale{text-decoration:underline dotted;text-underline-offset:3px}
+.tag.na{background:var(--surface-2);color:var(--ink-2);border:1px dashed var(--line)}
