@@ -6,7 +6,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "xrplstables",
   "main": "src/worker.js",
-  "compatibility_date": "2026-05-01",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "workers_dev": false,
   "routes": [
     { "pattern": "stablecoins.unykorn.ai", "custom_domain": true },
@@ -18,12 +19,11 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // REQUIRED before deploy: the id of the KV namespace currently bound as REGISTRY on `xrplstables`
-  // (holds /register submissions). Read it with an authenticated `wrangler` or the dashboard
-  // (Workers > xrplstables > Settings > Bindings). scripts/predeploy-check.mjs refuses to deploy
-  // until this is a real 32-hex id, so registrations can never be cut off by a wrong binding.
+  // REGISTRY = the KV namespace bound on the live xrplstables version dbaab501 (read 2026-11-10 with
+  // `wrangler versions view`); holds /register submissions. Compatibility date and flag match that version.
+  // Local dev: the local runtime only supports dates up to 2026-05-14, so run
+  // `wrangler dev --local --compatibility-date 2026-05-01`.
   "kv_namespaces": [
-    { "binding": "REGISTRY", "id": "SET-FROM-LIVE-BINDING-BEFORE-DEPLOY" }
-  ],
-  "observability": { "enabled": true }
+    { "binding": "REGISTRY", "id": "b217d06368b149ceaa469d9e1f034190" }
+  ]
 }

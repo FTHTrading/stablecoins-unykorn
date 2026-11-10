@@ -177,7 +177,7 @@ npm test                         # live layer, market, worker, content, complian
 forge test                       # contracts + Forge output (58 tests)
 FOUNDRY_PROFILE=v1 forge test    # exploit reproductions on the original sources (4)
 npm run smoke                    # real-node read of the proof layer
-npx wrangler@4.90.0 dev --local  # local site at http://localhost:8787
+npx wrangler@4.90.0 dev --local --compatibility-date 2026-05-01  # local site at http://localhost:8787
 node scripts/predeploy-check.mjs # deploy gate (must say READY)
 ```
 
