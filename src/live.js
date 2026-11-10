@@ -113,8 +113,9 @@ async function withLastGood(kv, key, live, error, nowMs) {
 
 async function readXrplAccount(deps) {
   const [gb, ai] = await Promise.all([
-    xrplCall("gateway_balances", { account: ISSUER, ledger_index: "validated" }, deps),
-    xrplCall("account_info", { account: ISSUER, ledger_index: "validated" }, deps),
+    // Only a validated ledger answer with a numeric index counts; anything else asks the next node.
+    xrplCall("gateway_balances", { account: ISSUER, ledger_index: "validated" }, { ...deps, accept: (r) => r.validated === true && Number.isInteger(r.ledger_index) }),
+    xrplCall("account_info", { account: ISSUER, ledger_index: "validated" }, { ...deps, accept: (r) => r.validated === true && !!r.account_data }),
   ]);
   if (!gb || gb.error) return null;
   const out = { obligations: Number((gb.obligations && gb.obligations.AET) ?? 0), ledgerIndex: gb.ledger_index ?? null };

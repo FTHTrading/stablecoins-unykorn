@@ -7,23 +7,25 @@ pragma solidity ^0.8.24;
  * @dev NOT AUDITED. NOT DEPLOYED. Reference source for design review only.
  *
  *      Threat model of the PQ layer: an attacker who can forge the account's ECDSA signatures.
- *      Revision 2026-11-10b (v1 archived at contracts/archive/QuantumShieldedDollar.v1-2026-09-17.sol):
+ *      Revision 2026-11-10c (v1 archived at contracts/archive/QuantumShieldedDollar.v1-2026-09-17.sol),
+ *      after two failure-path review rounds:
  *      - A protected account (one that registered a commitment) cannot transfer, approve, burn or be
- *        drawn on via transferFrom. Its funds move only through commit-reveal:
- *          1. anyone publishes commitQuantumTransfer(keccak256(abi.encode(from, to, amount, preimage, next)))
- *          2. after QUANTUM_REVEAL_DELAY_BLOCKS, anyone submits executeQuantumTransfer(from, to, amount, preimage, next)
- *        The commitment binds the destination, amount and next commitment, and the reveal may be sent
- *        from any address, so an attacker holding the ECDSA key cannot reuse a pre-image seen in the
- *        mempool, nor cancel the reveal by replacing the account's nonce. Residual risk: the reveal must
- *        be included within QUANTUM_REVEAL_DELAY_BLOCKS of being broadcast.
- *        (A single-transaction reveal, as in v1 and in the first 2026-11-10 revision, is front-runnable
- *        by that attacker; removed.)
- *      - Commitments cannot be overwritten; rotation is an executeQuantumTransfer with amount 0.
+ *        drawn on via transferFrom. Its funds move only through commit-reveal, which needs BOTH factors:
+ *          1. the account itself (ECDSA) sends commitQuantumTransfer(keccak256(abi.encode(from, to, amount, preimage, next)));
+ *          2. after QUANTUM_REVEAL_DELAY_BLOCKS, anyone submits executeQuantumTransfer(from, to, amount, preimage, next).
+ *        Commitments are keyed by (hash, committer), so a commitment by anyone other than `from` is useless.
+ *      - Once a reveal matches an aged commitment by `from` and the registered pre-image, it ALWAYS
+ *        consumes the pre-image (rotates the commitment) and never reverts; if the transfer itself can't
+ *        happen (paused, blacklisted party, zero recipient, insufficient balance) it is recorded as
+ *        skipped. A zero next commitment locks the account's PQ path instead of removing protection.
+ *        Residual: a reveal that fails the commitment checks (none / too recent) still exposes the
+ *        pre-image in calldata; clients must only broadcast a reveal for an aged commitment.
  *      - Emergency ownership recovery is commit-reveal bound to the caller, with a block delay. On
  *        recovery every role is reset, every minter authorisation is invalidated and the token is paused.
- *      - Separation of duties: only the master minter configures minters; it cannot be the owner, and
- *        neither the owner nor the master minter can be a minter. Supply authority therefore sits with
- *        the master-minter key, which should be a multisig.
+ *      - Separation of duties: only the master minter configures minters; owner, master minter and
+ *        minters are distinct keys. Replacing the master minter takes a 48-hour public timelock
+ *        (proposeMasterMinter / executeMasterMinterChange), so an owner-key compromise cannot mint
+ *        before it is visible on-chain for 48 hours.
  *      - The implementation is locked at construction; initialise only through the proxy constructor.
  *      Properties are exercised in test-sol/QuantumShieldedDollar.t.sol.
  */
@@ -103,6 +105,14 @@ contract QuantumShieldedDollar is Initializable {
     uint256 public minterEpoch;
     mapping(address => uint256) public minterEpochOf;
 
+    // Master-minter replacement timelock
+    uint256 public constant ROLE_TIMELOCK = 48 hours;
+    address public pendingMasterMinter;
+    uint256 public masterMinterChangeAt;
+
+    // Sentinel commitment with no known pre-image: the account's PQ path is locked.
+    bytes32 public constant QUANTUM_LOCKED = keccak256("QSD-PQ-LOCKED");
+
     // EIP-712 domain (permit not implemented in this reference design)
     bytes32 public DOMAIN_SEPARATOR;
     mapping(address => uint256) public nonces;
@@ -119,8 +129,10 @@ contract QuantumShieldedDollar is Initializable {
     event BlacklistUpdated(address indexed target, bool status);
     event AssetSeized(address indexed target, uint256 amount);
     event QuantumCommitmentRegistered(address indexed account, bytes32 pqCommitment);
-    event QuantumTransferCommitted(bytes32 indexed commitHash, uint256 blockNumber);
+    event QuantumTransferCommitted(bytes32 indexed commitHash, address indexed committer, uint256 blockNumber);
     event QuantumTransferExecuted(address indexed from, address indexed to, uint256 amount, bytes32 nextCommitment);
+    event QuantumTransferSkipped(address indexed from, address indexed to, uint256 amount, string reason);
+    event MasterMinterProposed(address indexed proposed, uint256 executableAt);
     event QuantumEmergencyOverrideCommitted(bytes32 indexed commitHash, address indexed committer, uint256 blockNumber);
     event QuantumEmergencyOverrideExecuted(address indexed oldOwner, address indexed newOwner);
     event MinterConfigured(address indexed minter, uint256 quota);
@@ -300,12 +312,14 @@ contract QuantumShieldedDollar is Initializable {
         return keccak256(abi.encode(from, to, amount, preimage, nextCommitment));
     }
 
-    /// @notice Step 1: publish an opaque commitment. Anyone may send it; it reveals nothing.
+    /// @notice Step 1 (factor 1, ECDSA): the account itself publishes an opaque commitment.
+    ///         Stored per committer, so copies by other addresses neither block nor count.
     function commitQuantumTransfer(bytes32 commitHash) external {
         require(commitHash != bytes32(0), "PQC: empty commitment");
-        require(quantumTransferCommitBlock[commitHash] == 0, "PQC: commitment exists");
-        quantumTransferCommitBlock[commitHash] = block.number;
-        emit QuantumTransferCommitted(commitHash, block.number);
+        bytes32 slot = keccak256(abi.encode(commitHash, msg.sender));
+        require(quantumTransferCommitBlock[slot] == 0, "PQC: commitment exists");
+        quantumTransferCommitBlock[slot] = block.number;
+        emit QuantumTransferCommitted(commitHash, msg.sender, block.number);
     }
 
     /**
@@ -315,27 +329,37 @@ contract QuantumShieldedDollar is Initializable {
     function executeQuantumTransfer(address from, address to, uint256 amount, bytes32 preimage, bytes32 nextCommitment)
         external
         nonReentrant
-        notBlacklisted(from)
     {
         bytes32 registered = accountQuantumCommitments[from];
-        require(registered != bytes32(0), "PQC: no commitment registered");
-        bytes32 h = quantumTransferHash(from, to, amount, preimage, nextCommitment);
-        uint256 committedAt = quantumTransferCommitBlock[h];
+        require(registered != bytes32(0) && registered != QUANTUM_LOCKED, "PQC: no commitment registered");
+        bytes32 slot = keccak256(abi.encode(quantumTransferHash(from, to, amount, preimage, nextCommitment), from));
+        uint256 committedAt = quantumTransferCommitBlock[slot];
         require(committedAt != 0, "PQC: no matching transfer commitment");
         require(block.number >= committedAt + QUANTUM_REVEAL_DELAY_BLOCKS, "PQC: transfer commitment too recent");
         require(keccak256(abi.encodePacked(preimage)) == registered, "PQC: Invalid quantum signature pre-image");
-        require(nextCommitment != bytes32(0), "PQC: empty commitment");
-        delete quantumTransferCommitBlock[h];
 
-        accountQuantumCommitments[from] = nextCommitment;
-        emit QuantumCommitmentRegistered(from, nextCommitment);
+        // Verified: from here on nothing reverts. The pre-image is now public, so it is always consumed.
+        delete quantumTransferCommitBlock[slot];
+        bytes32 next = nextCommitment == bytes32(0) ? QUANTUM_LOCKED : nextCommitment;
+        accountQuantumCommitments[from] = next;
+        emit QuantumCommitmentRegistered(from, next);
 
-        if (amount > 0) {
-            require(!paused, "Pausable: paused");
-            require(!isBlacklisted[to], "Compliance: blacklisted");
-            _transfer(from, to, amount);
+        if (amount == 0) {
+            emit QuantumTransferExecuted(from, to, 0, next);
+            return;
         }
-        emit QuantumTransferExecuted(from, to, amount, nextCommitment);
+        string memory reason;
+        if (paused) reason = "paused";
+        else if (isBlacklisted[from]) reason = "sender blacklisted";
+        else if (isBlacklisted[to]) reason = "recipient blacklisted";
+        else if (to == address(0)) reason = "zero recipient";
+        else if (_balances[from] < amount) reason = "insufficient balance";
+        if (bytes(reason).length != 0) {
+            emit QuantumTransferSkipped(from, to, amount, reason);
+            return;
+        }
+        _transfer(from, to, amount);
+        emit QuantumTransferExecuted(from, to, amount, next);
     }
 
     // --- Emergency ownership recovery (commit-reveal) ---
@@ -366,6 +390,8 @@ contract QuantumShieldedDollar is Initializable {
 
         emit RoleUpdated("masterMinter", masterMinter, address(0));
         masterMinter = address(0);
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
         emit RoleUpdated("complianceOfficer", complianceOfficer, newOwner);
         complianceOfficer = newOwner;
         emit RoleUpdated("pauser", pauser, newOwner);
@@ -455,16 +481,33 @@ contract QuantumShieldedDollar is Initializable {
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
         require(pendingOwner != masterMinter, "Owner must differ from master minter");
+        require(!isMinter(pendingOwner), "Owner cannot be a minter");
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
     }
 
-    function setMasterMinter(address a) external onlyOwner {
+    /// Step 1: propose a new master minter. Executable after ROLE_TIMELOCK; a new proposal restarts it.
+    function proposeMasterMinter(address a) external onlyOwner {
         require(a != address(0), "Zero address");
         require(a != owner, "Master minter must differ from owner");
+        require(!isMinter(a), "Master minter cannot be a minter");
+        pendingMasterMinter = a;
+        masterMinterChangeAt = block.timestamp + ROLE_TIMELOCK;
+        emit MasterMinterProposed(a, masterMinterChangeAt);
+    }
+
+    /// Step 2: after the timelock, the owner completes the change.
+    function executeMasterMinterChange() external onlyOwner {
+        address a = pendingMasterMinter;
+        require(a != address(0), "No pending master minter");
+        require(block.timestamp >= masterMinterChangeAt, "Master minter timelock not expired");
+        require(a != owner, "Master minter must differ from owner");
+        require(!isMinter(a), "Master minter cannot be a minter");
         emit RoleUpdated("masterMinter", masterMinter, a);
         masterMinter = a;
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
     }
 
     function setComplianceOfficer(address a) external onlyOwner {

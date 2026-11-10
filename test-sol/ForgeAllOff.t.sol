@@ -23,9 +23,13 @@ contract ForgeAllOffTest is Test {
     function test_rolesRotatableOnlyByOwner() public {
         vm.prank(mallory);
         vm.expectRevert(bytes("Ownable: caller is not the owner"));
-        t.setMasterMinter(mallory);
+        t.proposeMasterMinter(mallory);
         vm.startPrank(owner);
-        t.setMasterMinter(fresh);
+        t.proposeMasterMinter(fresh);
+        vm.expectRevert(bytes("Master minter timelock not expired"));
+        t.executeMasterMinterChange();
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK());
+        t.executeMasterMinterChange();
         vm.stopPrank();
         assertEq(t.masterMinter(), fresh);
     }

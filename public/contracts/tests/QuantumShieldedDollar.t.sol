@@ -100,9 +100,17 @@ contract QuantumShieldedDollarTest is Test {
 
     // ---------------- commit-reveal transfers ----------------
 
+    function _setMasterMinterViaTimelock(address who, address a) internal {
+        vm.prank(who);
+        t.proposeMasterMinter(a);
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK());
+        vm.prank(who);
+        t.executeMasterMinterChange();
+    }
+
     function test_commitRevealTransfer_worksFromAnyRelayerAndRotates() public {
         _protectAlice();
-        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, relayer);
+        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, alice);
         vm.roll(block.number + DELAY);
         vm.prank(relayer); // reveal from an address the ECDSA attacker cannot nonce-replace
         t.executeQuantumTransfer(alice, bob, 10e6, alicePre, aliceNext);
@@ -112,7 +120,7 @@ contract QuantumShieldedDollarTest is Test {
 
     function test_commitRevealTransfer_tooEarlyReverts() public {
         _protectAlice();
-        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, relayer);
+        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, alice);
         vm.roll(block.number + DELAY - 1);
         vm.expectRevert(bytes("PQC: transfer commitment too recent"));
         t.executeQuantumTransfer(alice, bob, 10e6, alicePre, aliceNext);
@@ -122,7 +130,7 @@ contract QuantumShieldedDollarTest is Test {
     /// in the mempool. Every way of using it must fail.
     function test_reviewC1_mempoolPreimageCannotRedirectFunds() public {
         _protectAlice();
-        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, relayer);
+        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, alice);
         vm.roll(block.number + DELAY);
 
         // (a) immediate reuse with the attacker's own destination/amount/next: no matching commitment
@@ -154,7 +162,7 @@ contract QuantumShieldedDollarTest is Test {
     /// Review C-1b: the same attack on a rotation (amount 0) must not let the attacker install a commitment.
     function test_reviewC1b_rotationCannotBeHijacked() public {
         _protectAlice();
-        _commitTransfer(alice, address(0), 0, alicePre, aliceNext, relayer);
+        _commitTransfer(alice, address(0), 0, alicePre, aliceNext, alice);
         vm.roll(block.number + DELAY);
         vm.prank(alice);
         vm.expectRevert(bytes("PQC: no matching transfer commitment"));
@@ -165,14 +173,17 @@ contract QuantumShieldedDollarTest is Test {
         assertEq(t.balanceOf(alice), 1_000e6);
     }
 
-    /// Review minor: a zero next commitment must not silently drop protection.
-    function test_reviewM_zeroNextCommitmentRejected() public {
+    /// Review minor: a zero next commitment must not drop protection; it locks the PQ path instead
+    /// (the reveal must not revert after verification, see R2-A).
+    function test_reviewM_zeroNextCommitmentLocksInsteadOfUnprotecting() public {
         _protectAlice();
-        _commitTransfer(alice, bob, 1e6, alicePre, bytes32(0), relayer);
+        _commitTransfer(alice, bob, 1e6, alicePre, bytes32(0), alice);
         vm.roll(block.number + DELAY);
-        vm.expectRevert(bytes("PQC: empty commitment"));
         t.executeQuantumTransfer(alice, bob, 1e6, alicePre, bytes32(0));
-        assertEq(t.accountQuantumCommitments(alice), aliceCommit);
+        assertEq(t.accountQuantumCommitments(alice), t.QUANTUM_LOCKED());
+        vm.prank(alice);
+        vm.expectRevert(bytes("PQC: account requires commit-reveal transfer"));
+        t.transfer(mallory, 1);
     }
 
     function test_commitmentCannotBeOverwrittenWithoutPreimage() public {
@@ -182,20 +193,117 @@ contract QuantumShieldedDollarTest is Test {
         t.registerQuantumCommitment(malloryCommit);
     }
 
-    function test_blacklistedProtectedAccountCannotUseCommitReveal() public {
+    function test_blacklistedProtectedAccountCannotMoveFundsButPreimageIsConsumed() public {
         _protectAlice();
         vm.prank(co);
         t.setBlacklist(alice, true);
-        _commitTransfer(alice, bob, 1e6, alicePre, aliceNext, relayer);
+        _commitTransfer(alice, bob, 1e6, alicePre, aliceNext, alice);
         vm.roll(block.number + DELAY);
-        vm.expectRevert(bytes("Compliance: blacklisted"));
         t.executeQuantumTransfer(alice, bob, 1e6, alicePre, aliceNext);
+        assertEq(t.balanceOf(bob), 0);
+        assertEq(t.accountQuantumCommitments(alice), aliceNext);
+    }
+
+    // ---------------- review round 2 ----------------
+
+    function _keylessTakeoverAttempt() internal {
+        // mallory holds NO keys: she copies the now-public pre-image and commits her own rotation
+        _commitTransfer(alice, address(0), 0, alicePre, malloryCommit, mallory);
+        vm.roll(block.number + DELAY);
+        vm.prank(mallory);
+        vm.expectRevert(); // either no matching commitment (hers is keyed to mallory) or pre-image consumed
+        t.executeQuantumTransfer(alice, address(0), 0, alicePre, malloryCommit);
+        assertEq(t.accountQuantumCommitments(alice), aliceNext);
+    }
+
+    /// R2-A: a pause during the delay must not leave a public pre-image unconsumed.
+    function test_reviewR2A_pauseMidDelay_noKeylessTakeover() public {
+        _protectAlice();
+        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, alice);
+        vm.prank(pauser);
+        t.setPaused(true);
+        vm.roll(block.number + DELAY);
+        vm.prank(relayer);
+        t.executeQuantumTransfer(alice, bob, 10e6, alicePre, aliceNext); // recorded as skipped, not reverted
+        assertEq(t.balanceOf(bob), 0);
+        _keylessTakeoverAttempt();
+        vm.prank(pauser);
+        t.setPaused(false);
+        assertEq(t.balanceOf(alice), 1_000e6);
+    }
+
+    /// R2-A: the recipient being blacklisted during the delay must not leak a usable pre-image.
+    function test_reviewR2A_recipientBlacklistedMidDelay_noKeylessTakeover() public {
+        _protectAlice();
+        _commitTransfer(alice, bob, 10e6, alicePre, aliceNext, alice);
+        vm.prank(co);
+        t.setBlacklist(bob, true);
+        vm.roll(block.number + DELAY);
+        t.executeQuantumTransfer(alice, bob, 10e6, alicePre, aliceNext);
+        assertEq(t.balanceOf(bob), 0);
+        _keylessTakeoverAttempt();
+        assertEq(t.balanceOf(alice), 1_000e6);
+    }
+
+    /// R2-A: an amount larger than the balance (user typo) must not leak a usable pre-image.
+    function test_reviewR2A_insufficientBalance_noKeylessTakeover() public {
+        _protectAlice();
+        _commitTransfer(alice, bob, 5_000e6, alicePre, aliceNext, alice);
+        vm.roll(block.number + DELAY);
+        t.executeQuantumTransfer(alice, bob, 5_000e6, alicePre, aliceNext);
+        _keylessTakeoverAttempt();
+        assertEq(t.balanceOf(alice), 1_000e6);
+    }
+
+    /// R2-B: the pre-image alone (e.g. a leaked backup) must not move funds; the account's own
+    /// commitment (ECDSA) is the second factor.
+    function test_reviewR2B_preimageAloneCannotMoveFunds() public {
+        _protectAlice();
+        _commitTransfer(alice, mallory, 1_000e6, alicePre, malloryCommit, mallory); // no alice signature
+        vm.roll(block.number + DELAY);
+        vm.prank(mallory);
+        vm.expectRevert(bytes("PQC: no matching transfer commitment"));
+        t.executeQuantumTransfer(alice, mallory, 1_000e6, alicePre, malloryCommit);
+        assertEq(t.balanceOf(mallory), 0);
+    }
+
+    /// R2-C: the owner key alone cannot install a new master minter (and so mint) without 48 hours' notice.
+    function test_reviewR2C_ownerKeyCannotMintWithoutTimelock() public {
+        address m2 = address(0x3E2);
+        vm.prank(owner);
+        t.proposeMasterMinter(m2);
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter timelock not expired"));
+        t.executeMasterMinterChange();
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK() - 1);
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter timelock not expired"));
+        t.executeMasterMinterChange();
+        assertEq(t.masterMinter(), mm);
+        vm.warp(block.timestamp + 1);
+        vm.prank(owner);
+        t.executeMasterMinterChange();
+        assertEq(t.masterMinter(), m2);
+    }
+
+    /// R2 minor: a minter cannot become owner or master minter.
+    function test_reviewR2M_minterCannotBecomeOwnerOrMasterMinter() public {
+        vm.prank(owner);
+        t.transferOwnership(minter);
+        vm.prank(minter);
+        vm.expectRevert(bytes("Owner cannot be a minter"));
+        t.acceptOwnership();
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter cannot be a minter"));
+        t.proposeMasterMinter(minter);
     }
 
     function test_copiedTransferCommitDoesNotBlockOwner() public {
         _protectAlice();
         bytes32 h = t.quantumTransferHash(alice, bob, 10e6, alicePre, aliceNext);
-        vm.prank(mallory); // copies the opaque commit first: it only makes it older
+        vm.prank(mallory); // copies the opaque commit first: keyed to mallory, it neither blocks nor counts
+        t.commitQuantumTransfer(h);
+        vm.prank(alice);
         t.commitQuantumTransfer(h);
         vm.roll(block.number + DELAY);
         vm.prank(relayer);
@@ -249,10 +357,9 @@ contract QuantumShieldedDollarTest is Test {
     /// Review minor: recovery must not leave the compromised owner's roles and minters in place.
     function test_reviewM_overrideResetsAttackerRolesAndMinters() public {
         address puppet = address(0xBAD2);
-        vm.startPrank(owner); // attacker with the broken owner key
-        t.setMasterMinter(mallory);
+        _setMasterMinterViaTimelock(owner, mallory); // attacker with the broken owner key, waits out the timelock
+        vm.prank(owner);
         t.setComplianceOfficer(mallory);
-        vm.stopPrank();
         vm.prank(mallory);
         t.configureMinter(puppet, 1_000_000e6);
         bytes32 newRoot = keccak256(abi.encodePacked(keccak256("root-2")));
@@ -296,7 +403,7 @@ contract QuantumShieldedDollarTest is Test {
     function test_reviewI2_ownerAndMasterMinterMustStaySeparate() public {
         vm.prank(owner);
         vm.expectRevert(bytes("Master minter must differ from owner"));
-        t.setMasterMinter(owner);
+        t.proposeMasterMinter(owner);
         vm.prank(owner);
         t.transferOwnership(mm);
         vm.prank(mm);
@@ -340,9 +447,9 @@ contract QuantumShieldedDollarTest is Test {
         t.setComplianceOfficer(mallory);
         vm.startPrank(owner);
         t.setComplianceOfficer(bob);
-        t.setMasterMinter(bob);
         t.setPauser(bob);
         vm.stopPrank();
+        _setMasterMinterViaTimelock(owner, bob);
         assertEq(t.complianceOfficer(), bob);
         assertEq(t.masterMinter(), bob);
         assertEq(t.pauser(), bob);

@@ -50,7 +50,35 @@ contract HolyGrailRolesTest is Test {
         t.configureMinter(owner, 1e30);
         vm.prank(owner);
         vm.expectRevert(bytes("Master minter must differ from owner"));
-        t.setMasterMinter(owner);
+        t.proposeMasterMinter(owner);
+    }
+
+    /// R2-C: the owner key alone cannot install a new master minter without 48 hours' notice.
+    function test_reviewR2C_masterMinterChangeIsTimelocked() public {
+        vm.prank(owner);
+        t.proposeMasterMinter(fresh);
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter timelock not expired"));
+        t.executeMasterMinterChange();
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK());
+        vm.prank(owner);
+        t.executeMasterMinterChange();
+        assertEq(t.masterMinter(), fresh);
+    }
+
+    /// R2 minor: a minter cannot become owner or master minter.
+    function test_reviewR2M_minterCannotBecomeOwnerOrMasterMinter() public {
+        address y = address(0x111);
+        vm.prank(mm);
+        t.configureMinter(y, 1e6);
+        vm.prank(owner);
+        t.transferOwnership(y);
+        vm.prank(y);
+        vm.expectRevert(bytes("Owner cannot be a minter"));
+        t.acceptOwnership();
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter cannot be a minter"));
+        t.proposeMasterMinter(y);
     }
 
     function test_compromisedBlacklisterCanBeReplaced() public {
@@ -67,7 +95,7 @@ contract HolyGrailRolesTest is Test {
     function test_allRolesRotatableOnlyByOwner() public {
         vm.startPrank(mallory);
         vm.expectRevert(bytes("Ownable: caller is not the owner"));
-        t.setMasterMinter(mallory);
+        t.proposeMasterMinter(mallory);
         vm.expectRevert(bytes("Ownable: caller is not the owner"));
         t.setPauser(mallory);
         vm.expectRevert(bytes("Ownable: caller is not the owner"));
@@ -76,7 +104,9 @@ contract HolyGrailRolesTest is Test {
         t.setBlacklister(mallory);
         vm.stopPrank();
         vm.startPrank(owner);
-        t.setMasterMinter(fresh);
+        t.proposeMasterMinter(fresh);
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK());
+        t.executeMasterMinterChange();
         t.setPauser(fresh);
         t.setRescuer(fresh);
         vm.stopPrank();
@@ -158,6 +188,32 @@ contract InstitutionalSettlementDollarQuotaTest is Test {
         vm.prank(minter);
         vm.expectRevert(bytes("Minter allowance exceeded"));
         t.mint(address(0xCAFE), 41e6);
+    }
+
+    /// R2-C (ISD): the owner key alone cannot install a new master minter without 48 hours' notice.
+    function test_reviewR2C_isdMasterMinterChangeIsTimelocked() public {
+        address m2 = address(0x3E2);
+        vm.prank(owner);
+        t.proposeMasterMinter(m2);
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter timelock not expired"));
+        t.executeMasterMinterChange();
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK());
+        vm.prank(owner);
+        t.executeMasterMinterChange();
+        assertEq(t.masterMinter(), m2);
+    }
+
+    /// R2 minor (ISD): a minter cannot become owner or master minter.
+    function test_reviewR2M_isdMinterCannotBecomeOwnerOrMasterMinter() public {
+        vm.prank(owner);
+        t.transferOwnership(minter);
+        vm.prank(minter);
+        vm.expectRevert(bytes("Owner cannot be a minter"));
+        t.acceptOwnership();
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter cannot be a minter"));
+        t.proposeMasterMinter(minter);
     }
 
     function test_reserveGateStillAppliesToQuotaMinter() public {

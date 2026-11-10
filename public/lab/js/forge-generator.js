@@ -89,6 +89,12 @@ contract ${ident}Token is Initializable {
     mapping(address => bool) public minters;
     mapping(address => uint256) public minterAllowed;
 
+    // Master-minter replacement timelock (an owner-key compromise cannot mint before 48h of public notice)
+    uint256 public constant ROLE_TIMELOCK = 48 hours;
+    address public pendingMasterMinter;
+    uint256 public masterMinterChangeAt;
+    event MasterMinterProposed(address indexed proposed, uint256 executableAt);
+
     ${enablePause ? 'bool public paused;' : ''}
     ${enableBlacklist ? 'mapping(address => bool) public isBlacklisted;' : ''}
 
@@ -386,15 +392,32 @@ contract ${ident}Token is Initializable {
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
         require(pendingOwner != masterMinter, "Owner must differ from master minter");
+        require(!minters[pendingOwner], "Owner cannot be a minter");
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
     }
 
-    function setMasterMinter(address newMasterMinter) external onlyOwner {
+    /// Step 1: propose a new master minter. Executable after ROLE_TIMELOCK; a new proposal restarts it.
+    function proposeMasterMinter(address newMasterMinter) external onlyOwner {
         require(newMasterMinter != address(0), "Zero address");
         require(newMasterMinter != owner, "Master minter must differ from owner");
+        require(!minters[newMasterMinter], "Master minter cannot be a minter");
+        pendingMasterMinter = newMasterMinter;
+        masterMinterChangeAt = block.timestamp + ROLE_TIMELOCK;
+        emit MasterMinterProposed(newMasterMinter, masterMinterChangeAt);
+    }
+
+    /// Step 2: after the timelock, the owner completes the change.
+    function executeMasterMinterChange() external onlyOwner {
+        address newMasterMinter = pendingMasterMinter;
+        require(newMasterMinter != address(0), "No pending master minter");
+        require(block.timestamp >= masterMinterChangeAt, "Master minter timelock not expired");
+        require(newMasterMinter != owner, "Master minter must differ from owner");
+        require(!minters[newMasterMinter], "Master minter cannot be a minter");
         masterMinter = newMasterMinter;
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
         emit MasterMinterChanged(newMasterMinter);
     }
 

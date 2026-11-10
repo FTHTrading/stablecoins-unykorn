@@ -14,6 +14,8 @@ import "./ReserveAttestationOracle.sol";
  *        decrements its quota; the reserve gate still applies.
  *      Revision 2026-11-10b (after failure-path review): only the master minter configures minters; it
  *      cannot be the owner, and neither can be a minter, so no single key can grant itself a quota.
+ *      Revision 2026-11-10c: replacing the master minter takes a 48-hour timelock; a minter cannot
+ *      become owner or master minter.
  *      Properties exercised in test-sol/RolesAndQuotas.t.sol.
  */
 
@@ -46,6 +48,11 @@ contract InstitutionalSettlementDollar {
     mapping(address => bool) public isFrozen;
     bool public paused;
 
+    // Master-minter replacement timelock (an owner-key compromise cannot mint before 48h of public notice)
+    uint256 public constant ROLE_TIMELOCK = 48 hours;
+    address public pendingMasterMinter;
+    uint256 public masterMinterChangeAt;
+
     // --- EIP-2612 Gasless Permit Storage ---
     bytes32 public DOMAIN_SEPARATOR;
     mapping(address => uint256) public nonces;
@@ -66,6 +73,7 @@ contract InstitutionalSettlementDollar {
     event MinterConfigured(address indexed minter, uint256 quota);
     event MinterRemoved(address indexed minter);
     event MasterMinterUpdated(address indexed previousMinter, address indexed newMinter);
+    event MasterMinterProposed(address indexed proposed, uint256 executableAt);
     event ComplianceOfficerUpdated(address indexed previousOfficer, address indexed newOfficer);
     event PauserUpdated(address indexed previousPauser, address indexed newPauser);
 
@@ -252,6 +260,7 @@ contract InstitutionalSettlementDollar {
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
         require(pendingOwner != masterMinter, "Owner must differ from master minter");
+        require(!minters[pendingOwner], "Owner cannot be a minter");
         address previousOwner = owner;
         owner = pendingOwner;
         pendingOwner = address(0);
@@ -276,11 +285,25 @@ contract InstitutionalSettlementDollar {
     }
 
     // --- Key Governance Role Setters ---
-    function setMasterMinter(address _masterMinter) external onlyOwner {
+    function proposeMasterMinter(address _masterMinter) external onlyOwner {
         require(_masterMinter != address(0), "Zero address");
         require(_masterMinter != owner, "Master minter must differ from owner");
+        require(!minters[_masterMinter], "Master minter cannot be a minter");
+        pendingMasterMinter = _masterMinter;
+        masterMinterChangeAt = block.timestamp + ROLE_TIMELOCK;
+        emit MasterMinterProposed(_masterMinter, masterMinterChangeAt);
+    }
+
+    function executeMasterMinterChange() external onlyOwner {
+        address _masterMinter = pendingMasterMinter;
+        require(_masterMinter != address(0), "No pending master minter");
+        require(block.timestamp >= masterMinterChangeAt, "Master minter timelock not expired");
+        require(_masterMinter != owner, "Master minter must differ from owner");
+        require(!minters[_masterMinter], "Master minter cannot be a minter");
         emit MasterMinterUpdated(masterMinter, _masterMinter);
         masterMinter = _masterMinter;
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
     }
 
     function setComplianceOfficer(address _compliance) external onlyOwner {

@@ -60,3 +60,17 @@ _(see below; each finding marked FIXED with the test that now passes, or ACCEPTE
 | M single-node trust, write-once cache | PARTLY ADDRESSED — only `validated:true` XRPL answers and receipts with an explicit status are accepted; a single node's CONFIRMED is still trusted (cross-node quorum not implemented) | UNPROVEN residual |
 
 Suites after round 2: `npm test` 39/39 (incl. reviewer's 13), `forge test` 45/45, `FOUNDRY_PROFILE=v1 forge test` 4/4. Reviewer's original Solidity tests targeted the removed single-tx API; preserved in `review-archive/` and restated in `test-sol/`.
+
+### Review round 2 (e7efe52..b7fa815): BLOCK — findings and fixes (round 3, 2026-11-10)
+| Finding | Status | Proof |
+|---|---|---|
+| R2-A (Critical) reverted reveal leaks pre-image → keyless takeover (pause / blacklist / typo mid-delay) | FIXED — after commitment + pre-image verify, reveal never reverts: pre-image always consumed (rotation), failed transfer recorded as `QuantumTransferSkipped`; zero next → `QUANTUM_LOCKED`. Residual (documented in header): a reveal failing the commitment checks still exposes calldata; clients must only reveal aged commitments | `test_reviewR2A_pauseMidDelay_noKeylessTakeover`, `..._recipientBlacklistedMidDelay_...`, `..._insufficientBalance_...` |
+| R2-B pre-image alone moves funds | FIXED — commitments keyed by (hash, committer); only the account's own commitment counts (ECDSA factor) | `test_reviewR2B_preimageAloneCannotMoveFunds` |
+| R2-C owner key alone controls supply via instant setMasterMinter | FIXED — `setMasterMinter` replaced by `proposeMasterMinter` + `executeMasterMinterChange` with 48 h timelock in QSD, HolyGrail, ISD, Forge template. Residual: owner can still change the master minter after 48 h of public notice (monitoring required) | `test_reviewR2C_*` (QSD, HG, ISD, Forge) |
+| R2-D premature public claim of passing review | FIXED — sentence removed from /proof; copy now states tests exist per finding, no pass claim | content |
+| R2-M minter can become owner / master minter | FIXED — `acceptOwnership` and master-minter proposal/execution reject minters (all 4) | `test_reviewR2M_*` |
+| R2-M-L1 malformed XRPL answer renders obligations 0 | FIXED — gateway_balances/account_info require `validated:true` (+ index/account_data) | `test/review2/live-review2.test.mjs` `R2-M-L1` passes; real-node smoke 8/8, 50,010 |
+| R2-M one real FAILED tx caps cache at 15 s | ACCEPTED — no tx is failed today; revisit if one is added | — |
+| R2-M commitments never expire; commit spam | ACCEPTED — per-committer keys make spam self-only; no exploit found | — |
+
+Suites after round 3: `npm test` 48/48 (incl. reviewer rounds 1+2), `forge test` 55/55, v1 4/4, published copies 51/51 from the served layout.

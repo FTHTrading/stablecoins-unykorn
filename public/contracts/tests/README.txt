@@ -20,5 +20,5 @@ and use this foundry.toml:
 ISD original imports a sibling file. QuantumShieldedDollarV1Exploits.t.sol shows the attacks that worked
 against the original QuantumShieldedDollar.)
 
-Expected: 41 tests pass (37 security tests on the current sources + 4 exploit reproductions on the original).
+Expected: 51 tests pass (47 security tests on the current sources + 4 exploit reproductions on the original).
 These tests are ours; they are not an audit.
