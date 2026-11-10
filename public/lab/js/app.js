@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
         <div style="font-size: 12px; margin-bottom: 10px; color: var(--text-muted);">
-          <strong style="color: var(--text-main);">Redemption Guarantee:</strong> ${j.redemptionRights}
+          <strong style="color: var(--text-main);">Redemption rights:</strong> ${j.redemptionRights}
         </div>
         <div style="font-size: 12px; margin-bottom: 10px; color: var(--text-muted);">
           <strong style="color: var(--text-main);">Bankruptcy Remoteness:</strong> ${j.bankruptcyRemoteness}

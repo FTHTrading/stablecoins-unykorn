@@ -80,11 +80,11 @@
     <tr><td><strong>Owner</strong></td><td>Reassigns every other role, sets registries and oracles</td><td>Multisig, two-step ownership transfer</td><td>Takeover of all roles</td></tr>
     <tr><td><strong>Master minter</strong></td><td><code>configureMinter(minter, quota)</code></td><td>Treasury operations under dual control</td><td>Unlimited minter creation</td></tr>
     <tr><td><strong>Minter</strong></td><td><code>mint</code> up to allowance, <code>burn</code> on redemption</td><td>HSM hot key, quota sized to funded orders</td><td>Mint up to remaining quota</td></tr>
-    <tr><td><strong>Compliance</strong></td><td><code>freeze</code>, <code>unfreeze</code>, <code>wipeAccount</code> for sanctions and court orders</td><td>Compliance team, logged with a reason code</td><td>Wrongful freezes or seizure</td></tr>
+    <tr><td><strong>Compliance</strong></td><td><code>freeze</code>, <code>unfreeze</code>, <code>wipe</code> (for example PYUSD's <code>wipeFrozenAddress</code>) for sanctions and court orders</td><td>Compliance team, logged with a reason code</td><td>Wrongful freezes or seizure</td></tr>
     <tr><td><strong>Pauser</strong></td><td>Global circuit breaker on transfers</td><td>Security on-call, fast response</td><td>Denial of service</td></tr>
     <tr><td><strong>Oracle / attestor</strong></td><td>Publishes reserve attestations that can gate minting</td><td>Threshold signatures, rejects stale data</td><td>False solvency signal</td></tr>
     </tbody></table></div>
-  <p style="margin-top:18px">The same controls exist in the largest live coins. USDC and PYUSD have upgradeable proxies with blacklist and wipe functions. USDT's contract includes a fee parameter and a <code>destroyBlackFunds</code> function. The <a href="/lab/">Lab's contract analysis module</a> walks through each one.</p>
+  <p style="margin-top:18px">The same controls exist in the largest live coins. USDC and PYUSD sit behind upgradeable proxies. USDC can blacklist addresses but has no wipe function; PYUSD (and Paxos's USDP) can freeze and then wipe a frozen balance with <code>wipeFrozenAddress</code>. USDT's contract includes a fee parameter and a <code>destroyBlackFunds</code> function. All of these were checked against live bytecode on 10 Nov 2026. The <a href="/lab/">Lab's contract analysis module</a> walks through each one.</p>
 </div></section>
 
 <section class="block alt"><div class="wrap">
@@ -111,7 +111,7 @@
 <section class="block"><div class="wrap">
   <div class="section-head"><h4>Bank-grade integration</h4><h2>Capital and messaging standards</h2></div>
   <div class="grid g3">
-    <div class="card"><h3>Basel Group 1b</h3><p>For a bank's exposure to get favorable capital treatment, the stablecoin must pass a redemption-risk test (reserves of short-dated, high-quality assets at least equal to outstanding tokens) and have a supervised, regulated issuer. Coins that fail fall to Group 2, where unhedged exposure carries a 1250% risk weight.</p></div>
+    <div class="card"><h3>Basel Group 1b</h3><p>For a bank's exposure to get favorable capital treatment, the stablecoin must pass a redemption-risk test (reserves of short-dated, high-quality assets at least equal to outstanding tokens) and have a supervised, regulated issuer. Coins that fail fall to Group 2: Group 2a exposures get limited hedging recognition, and Group 2b exposures carry a 1250% risk weight.</p></div>
     <div class="card"><h3>ISO 20022</h3><p>Fiat legs travel as <code>pacs.008</code> credit transfers and are reconciled with <code>camt.053</code> statements. On-chain transaction hashes go in remittance fields, so bank back offices can match token events to cash movements.</p></div>
     <div class="card"><h3>Identifiers</h3><p>ISO 24165 Digital Token Identifiers (DTI) name the token unambiguously across chains. ISO 17442 Legal Entity Identifiers (LEI) identify the issuer and counterparties in reporting.</p></div>
   </div>

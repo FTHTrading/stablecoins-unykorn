@@ -1,6 +1,6 @@
 /**
  * The Stablecoin Forge: Production Smart Contract & Architecture Generator
- * Dynamically synthesizes audited, production-ready Solidity contracts,
+ * Generates reference Solidity contracts (unaudited; for design review, not deployment),
  * deployment scripts, and institutional regulatory policy packages.
  */
 class StablecoinForge {

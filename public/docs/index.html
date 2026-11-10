@@ -64,19 +64,22 @@
 <p>The public API needs no authentication. Start by reading live pilot telemetry:</p>
 <pre><code>curl https://stablecoins.unykorn.ai/api/pilot</code></pre><pre><code>{
   &quot;xrpl&quot;:    { &quot;issuer&quot;: &quot;rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr&quot;, &quot;currency&quot;: &quot;AET&quot;,
-               &quot;obligations&quot;: 50010, &quot;ledgerIndex&quot;: 107045078, &quot;flags&quot;: { &quot;defaultRipple&quot;: true, ... } },
+               &quot;obligations&quot;: 50010, &quot;ledgerIndex&quot;: 108231414, &quot;flags&quot;: { &quot;defaultRipple&quot;: true, ... },
+               &quot;stale&quot;: false, &quot;lastVerifiedAt&quot;: &quot;2026-11-10T03:54:54.592Z&quot; },
   &quot;polygon&quot;: { &quot;token&quot;: &quot;0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481&quot;,
-               &quot;totalSupply&quot;: 50010, &quot;decimals&quot;: 6, &quot;blockNumber&quot;: 76543210 },
+               &quot;totalSupply&quot;: 50010, &quot;decimals&quot;: 6, &quot;blockNumber&quot;: 97051626,
+               &quot;stale&quot;: false, &quot;lastVerifiedAt&quot;: &quot;2026-11-10T03:54:54.592Z&quot; },
   &quot;status&quot;: &quot;PILOT_NOT_A_REGULATED_STABLECOIN&quot;,
-  &quot;fetchedAt&quot;: &quot;2026-09-17T12:00:00.000Z&quot;
+  &quot;fetchedAt&quot;: &quot;2026-11-10T03:54:54.592Z&quot;
 }</code></pre>
+<p>Values above are from a real read on 10 Nov 2026 (abridged). If every public node fails, a field is <code>null</code> with an <code>error</code> string, or the last good value is returned with <code>&quot;stale&quot;: true</code> and its <code>lastVerifiedAt</code>; a failed read is never reported as <code>0</code>.</p>
 <p>Install the SDKs used below:</p><pre><code>npm install xrpl ethers</code></pre>
 </section>
 
 <section id="xrpl-issue"><h2>Issue a token on XRPL</h2>
 <p>XRPL issuance takes four transactions: configure the issuer, have the holder open a trust line, authorize the line if required, and pay from the issuer. The issuer's outstanding balance is the circulating supply.</p>
 <h3>1 · Configure the issuer (before any trust lines exist)</h3>
-<pre><code>import xrpl from &quot;xrpl&quot;;
+<pre><code>import * as xrpl from &quot;xrpl&quot;;
 
 const client = new xrpl.Client(&quot;wss://s.altnet.rippletest.net:51233&quot;);
 await client.connect();

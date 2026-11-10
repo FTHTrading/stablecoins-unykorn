@@ -228,11 +228,11 @@ const JURISDICTIONS_DATA = [
       ],
       auditFrequency: "Continuous trust accounting inspection + periodic FSA filings"
     },
-    redemptionRights: "Guaranteed direct legal claim against trust bank deposits if issuer defaults.",
-    bankruptcyRemoteness: "Supreme bankruptcy remoteness: Trust law in Japan guarantees trust property is entirely insulated from both issuer and trust bank bankruptcy.",
+    redemptionRights: "Direct legal claim against the trust-bank deposits backing the token if the issuer defaults.",
+    bankruptcyRemoteness: "Strong bankruptcy remoteness: under Japanese trust law, trust property is segregated from both the issuer's and the trust bank's own estates.",
     travelRuleCompliance: "FSA enforcement of JVCEA Travel Rule guidelines.",
     stateVsFederal: "FSA unified national oversight.",
-    riskClassification: "Group 1b compliance guaranteed due to statutory trust bank backing.",
+    riskClassification: "Likely Group 1b-eligible given trust-bank backing, subject to the BCBS classification conditions.",
     insiderDetails: "Only licensed banks, fund transfer operators, and trust companies can issue stablecoins in Japan. Distributors (exchanges) must hold a separate 'Electronic Payment Instruments Services' license to list and trade them."
   },
   {

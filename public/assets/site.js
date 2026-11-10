@@ -46,3 +46,20 @@
     .then(paint)
     .catch(() => paint(null));
 })();
+
+// Live market figures (homepage KPIs): DefiLlama via /api/market; static values stay if the read fails.
+(function () {
+  const els = document.querySelectorAll('[data-market]');
+  if (!els.length) return;
+  fetch('/api/market').then(r => (r.ok ? r.json() : null)).then(m => {
+    if (!m || !m.totalMarketCapUSD) return;
+    const top2 = (m.top || []).slice(0, 2).reduce((s, x) => s + x.marketCapUSD, 0);
+    const d = new Date(m.asOf);
+    const vals = {
+      total: '$' + (m.totalMarketCapUSD / 1e9).toFixed(1) + 'B',
+      top2: (top2 / m.totalMarketCapUSD * 100).toFixed(1) + '%',
+      asof: (m.live ? 'Supply read live ' : 'Supply as of ') + (isNaN(d) ? m.asOf : d.toUTCString().slice(5, 16)),
+    };
+    els.forEach(el => { const k = el.getAttribute('data-market'); if (vals[k]) el.textContent = vals[k]; });
+  }).catch(() => {});
+})();

@@ -44,8 +44,8 @@
   <div class="steps">
     <div><h3>Request</h3><p>The app or agent calls the API like any other.</p></div>
     <div><h3>402 challenge</h3><p>The server answers with the price, currency, network and a one-time invoice.</p></div>
-    <div><h3>Pay</h3><p>The client pays in stablecoin and gets a transaction hash.</p></div>
-    <div><h3>Retry with proof</h3><p>The client sends the hash back. The server checks it on the ledger and returns the data with a receipt.</p></div>
+    <div><h3>Authorize</h3><p>The client signs a payment authorization (for USDC, an EIP-3009 <code>transferWithAuthorization</code>) for exactly the quoted amount.</p></div>
+    <div><h3>Retry with payment</h3><p>The client repeats the request with the signed authorization. A facilitator verifies and settles it on-chain, and the server returns the data with a receipt. (Our sandbox demo below simplifies this step to a transaction-hash header and does not verify on-chain.)</p></div>
   </div>
 </div></section>
 
