@@ -23,3 +23,12 @@ test("health reports the multi-chain service name", async () => {
   assert.equal(j.service, "UnyKorn Stablecoins API");
   assert.deepEqual(j.chains, ["XRPL", "Polygon PoS"]);
 });
+
+test("/api/regulation serves the sourced dataset with CORS", async () => {
+  const body = JSON.stringify({ schema: "unykorn.regulation.v1", regimes: [] });
+  const env2 = { ...env, ASSETS: { fetch: async (req) => (new URL(req.url).pathname === "/data/regulation.json" ? new Response(body) : new Response("nf", { status: 404 })) } };
+  const r = await worker.fetch(new Request("https://stablecoins.unykorn.ai/api/regulation"), env2, ctx);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"), "*");
+  assert.equal((await r.json()).schema, "unykorn.regulation.v1");
+});

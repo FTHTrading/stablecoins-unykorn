@@ -299,6 +299,7 @@ contract QuantumShieldedDollar is Initializable {
     function registerQuantumCommitment(bytes32 pqCommitment) external {
         require(accountQuantumCommitments[msg.sender] == bytes32(0), "PQC: commitment already registered; rotate with pre-image");
         require(pqCommitment != bytes32(0), "PQC: empty commitment");
+        require(pqCommitment != QUANTUM_LOCKED, "PQC: reserved commitment value");
         accountQuantumCommitments[msg.sender] = pqCommitment;
         emit QuantumCommitmentRegistered(msg.sender, pqCommitment);
     }
@@ -340,7 +341,8 @@ contract QuantumShieldedDollar is Initializable {
 
         // Verified: from here on nothing reverts. The pre-image is now public, so it is always consumed.
         delete quantumTransferCommitBlock[slot];
-        bytes32 next = nextCommitment == bytes32(0) ? QUANTUM_LOCKED : nextCommitment;
+        // A zero or unchanged next commitment would leave the now-public pre-image live: lock instead.
+        bytes32 next = (nextCommitment == bytes32(0) || nextCommitment == registered) ? QUANTUM_LOCKED : nextCommitment;
         accountQuantumCommitments[from] = next;
         emit QuantumCommitmentRegistered(from, next);
 
@@ -485,6 +487,9 @@ contract QuantumShieldedDollar is Initializable {
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
+        // A proposal made by the previous owner does not survive the handover.
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
     }
 
     /// Step 1: propose a new master minter. Executable after ROLE_TIMELOCK; a new proposal restarts it.

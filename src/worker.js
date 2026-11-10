@@ -134,6 +134,12 @@ export default {
     if (p === "/api/mia") return cached(url, ctx, "/api/mia", 30, mia, (m) => !!m.stats);
     if (p === "/api/health") return json({ status: "online", service: "UnyKorn Stablecoins API", chains: ["XRPL", "Polygon PoS"], mode: "read-only (plus POST /api/register)", timestamp: new Date().toISOString() });
     if (p === "/api/market") return cached(url, ctx, "/api/market", 600, () => market(deps), (m) => m.live);
+    if (p === "/api/regulation") {
+      // Sourced regulatory dataset (jurisdictions, Forge control mandates, Basel notes). Not legal advice.
+      const r = await env.ASSETS.fetch(new Request(url.origin + "/data/regulation.json"));
+      if (!r.ok) return json({ error: "Regulatory dataset unavailable" }, 503);
+      return new Response(r.body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, "Cache-Control": "public, max-age=3600" } });
+    }
     if (p === "/api/contracts" || p === "/api/contracts/list") return json({ contracts: CONTRACTS, baseUrl: "/contracts/" });
     if (p === "/api/x402/demo" || p === "/api/x402/query") return x402(request);
     if (p === "/api/proof") return cached(url, ctx, "/api/proof", 120, () => proof(deps), (d) => d.summary.unavailable === 0 && d.summary.failed === 0 && d.summary.servedFromCache === 0 && !d.accounts.xrpl.error && !d.accounts.polygon.error);

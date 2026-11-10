@@ -275,7 +275,7 @@
               Basel Committee on Banking Supervision (BCBS) Prudential Standard Calculator
             </h2>
             <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-              Explore how a bank's own holding of a stablecoin might be treated under the BCBS crypto-asset standard: <strong>Group 1b</strong> (capital broadly in line with the underlying reserves) versus <strong>Group 2b</strong> (1250% risk weight, roughly capital equal to the exposure). The classification governs a bank's capital, not whether it may custody the token. The peg-variance input and the 30-day redemption stress are illustrative assumptions of this tool, not tests in the final Basel standard.
+              Explore how a bank's own holding of a stablecoin might be treated under the BCBS crypto-asset standard: <strong>Group 1b</strong> (capital broadly in line with the underlying reserves) versus <strong>Group 2b</strong> (1250% risk weight, roughly capital equal to the exposure). The classification governs a bank's capital, not whether it may custody the token. Classification uses the SCO60 conditions; the Group 2 exposure limit (generally below 1% of Tier 1, never above 2%) is applied. The 30-day redemption stress is an illustrative assumption of this tool, not a Basel test.
             </p>
           </div>
 
@@ -292,26 +292,37 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">Historical Maximum Peg Variance (Basis Points: 10 bps = 0.10%)</label>
-                <input type="number" id="basel-variance-input" class="form-input" value="8" step="1" max="100">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Instances Breaking 20 bps Threshold (12-Month Period)</label>
-                <input type="number" id="basel-breaches-input" class="form-input" value="2" step="1">
+                <label class="form-label">Bank Tier 1 Capital ($ USD), for the Group 2 exposure limit</label>
+                <input type="number" id="basel-tier1-input" class="form-input" value="5000000000" step="100000000">
               </div>
 
               <div style="margin-top: 16px; background: var(--bg-surface-alt); padding: 12px; border-radius: 6px;">
-                <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">Statutory Conditions Check</div>
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
-                  <input type="checkbox" id="basel-opt-bk" checked> Reserves held in bankruptcy-remote statutory trust or segregated bank escrow
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">SCO60 classification conditions (Group 1b)</div>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-issuer" checked> Issuer supervised and regulated with prudential capital and liquidity requirements
                 </label>
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
-                  <input type="checkbox" id="basel-opt-audit" checked> 100% High-Quality Liquid Assets (Cash, T-Bills &lt;= 93d, Repos) with monthly audits
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-redeem" checked> Redemption risk test: reserves let holders redeem at the peg value at all times, including in stress
                 </label>
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer;">
-                  <input type="checkbox" id="basel-opt-algo"> Uses algorithmic or synthetic multi-asset rebalancing (Disqualifier)
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-assets" checked> Reserve assets have minimal market and credit risk (Jul 2024 amendment)
                 </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-legal" checked> Rights and redemption claims legally enforceable, with settlement finality
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-network" checked> Network and functions designed and operated to mitigate material risks
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-intermediaries" checked> Redemption, transfer and settlement entities regulated and supervised
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-algo"> Uses algorithmic (non-reserve) stabilisation (disqualifies Group 1b)
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-c-hedge"> If it fails: meets Group 2a hedging-recognition criteria
+                </label>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Source: BCBS SCO60 (Dec 2022, amended Jul 2024; <a href="https://www.bis.org/bcbs/publ/d579.pdf" target="_blank" rel="noopener">d579</a>). The 2022 peg-deviation test was not adopted and is not applied. Explanatory tool, not a regulatory determination.</div>
               </div>
             </div>
 
@@ -479,6 +490,36 @@
                 </label>
               </div>
 
+              <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 6px; margin-top: 14px;">
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Target jurisdictions</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">Controls a selected regime requires are switched on and locked; the checklist below lists every obligation with its source. Research summary, not legal advice.</div>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-us-genius" checked> United States: GENIUS Act
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-eu-mica-emt"> European Union: MiCA (e-money tokens)
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-uk-fca"> United Kingdom: FCA regime
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-sg-mas"> Singapore: MAS framework
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-hk-hkma"> Hong Kong: Stablecoins Ordinance
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-ae-cbuae"> UAE: CBUAE Payment Token Services
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-jp-fsa"> Japan: Payment Services Act
+                </label>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="forge-reg-ch-finma"> Switzerland: FINMA guidance
+                </label>
+                <div id="forge-reg-notes" style="font-size: 11px; color: #92400e; margin-top: 6px;"></div>
+              </div>
+
               <div style="display: flex; gap: 10px; margin-top: 18px;">
                 <button id="btn-export-forge" class="btn btn-primary" style="flex: 1;">💾 Export Contract Suite</button>
                 <button id="btn-copy-forge" class="btn btn-secondary" style="flex: 1;">📋 Copy Solidity Code</button>
@@ -499,6 +540,14 @@
               <div class="card-title">Hardhat Deployment Script</div>
             </div>
             <pre class="code-block" style="max-height: 220px; font-size: 11px; overflow: auto;"><code id="forge-deploy-preview"></code></pre>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div class="card-title">Jurisdiction compliance checklist (sourced; not legal advice)</div>
+              <button id="btn-copy-checklist" class="btn btn-secondary" style="padding: 4px 12px; font-size: 11px;">Copy checklist</button>
+            </div>
+            <pre class="code-block" style="max-height: 420px; font-size: 11px; overflow: auto; white-space: pre-wrap;"><code id="forge-checklist-preview">Loading regulatory dataset…</code></pre>
           </div>
         </section>
 

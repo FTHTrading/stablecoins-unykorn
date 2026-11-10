@@ -29,9 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'jurisdictions': 'Global Legal & Jurisdictional Matrix',
         'contracts': 'Contract Control Surfaces (verified on-chain)',
         'sandbox': 'Interactive On-Chain Sandbox & Compliance Console',
-        'basel': 'Basel III / BCBS Group 1b Capital Stress-Tester',
+        'basel': 'BCBS SCO60 Cryptoasset Classification & Capital',
         'iso': 'ISO 20022 / 24165 / 17442 Interbank Messaging Studio',
-        'forge': 'The Stablecoin Forge (Reference Contract Generator, unaudited)',
+        'forge': 'The Stablecoin Forge (jurisdiction-aware reference generator, unaudited)',
         'codex': 'Regulatory Codex & Institutional Architecture Vault',
         'quantum': 'Our Stablecoins & Live On-Chain Proof',
         'realvault': 'Genesis Deposit & Multi-Asset Vault (Simulation)',
@@ -44,6 +44,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --- 1. JURISDICTIONS MODULE ---
+  const J_TO_REGIME = { usa: 'us-genius', eu: 'eu-mica-emt', uk: 'uk-fca', singapore: 'sg-mas', hongkong: 'hk-hkma', uae: 'ae-cbuae', japan: 'jp-fsa', switzerland: 'ch-finma' };
+  const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function sourcedObligations(jid) {
+    const data = (typeof REG_DATA !== 'undefined') ? REG_DATA : null;
+    const r = data && data.regimes.find(x => x.id === J_TO_REGIME[jid]);
+    if (!r) return '';
+    const rows = r.obligations.map(o => `<li><strong>${escHtml(o.area)}:</strong> ${escHtml(o.text)} ${o.verified ? `<a href="${escHtml(o.source)}" target="_blank" rel="noopener">(${escHtml(o.sourceType)} source)</a>` : '<span class="badge badge-amber" style="font-size:10px">UNVERIFIED</span>'}</li>`).join('');
+    return `<div style="margin-top: 12px; font-size: 12px; color: var(--text-muted);"><strong style="color: var(--text-main);">Sourced obligations (${escHtml(r.instrument)}; dataset ${escHtml(data.asOf)}; not legal advice)</strong><ul style="padding-left: 18px; margin-top: 6px;">${rows}</ul></div>`;
+  }
   function renderJurisdictions(filterRegion = 'all', searchQuery = '') {
     const container = document.getElementById('jurisdictions-cards-container');
     if (!container) return;
@@ -96,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--accent-amber); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 12px; color: #92400e; margin-top: 12px;">
           <strong>Practitioner note:</strong> ${j.insiderDetails}
         </div>
+        ${sourcedObligations(j.id)}
       </div>
     `).join('');
   }
@@ -294,56 +304,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 4. BASEL CALCULATOR MODULE ---
   function updateBaselUI() {
-    const bankHoldingUSD = parseFloat(document.getElementById('basel-holding-input')?.value || 100000000);
-    const hasBankruptcyRemote = document.getElementById('basel-opt-bk')?.checked ?? true;
-    const hasAuditedLiquid = document.getElementById('basel-opt-audit')?.checked ?? true;
-    const hasAlgo = document.getElementById('basel-opt-algo')?.checked ?? false;
-    const pegVarianceBps = parseFloat(document.getElementById('basel-variance-input')?.value || 8);
-    const breachCount = parseInt(document.getElementById('basel-breaches-input')?.value || 2);
-
-    const evalResult = baselCalc.evaluateClassification({
-      hasBankruptcyRemoteReserves: hasBankruptcyRemote,
-      hasAuditedLiquidReserves: hasAuditedLiquid,
-      pegVarianceBps,
-      breachCount20Bps: breachCount,
-      hasAlgorithmicStabilization: hasAlgo
+    const val = (id, d) => { const v = parseFloat(document.getElementById(id)?.value); return Number.isFinite(v) ? v : d; };
+    const on = (id, d) => document.getElementById(id)?.checked ?? d;
+    const exposure = val('basel-holding-input', 100000000);
+    const tier1 = val('basel-tier1-input', 5000000000);
+    const cls = baselCalc.classify({
+      issuerSupervisedWithPrudentialRules: on('basel-c-issuer', true),
+      reservesMeetRedemptionRiskTest: on('basel-c-redeem', true),
+      reserveAssetsMinimalRisk: on('basel-c-assets', true),
+      rightsLegallyEnforceable: on('basel-c-legal', true),
+      networkRisksMitigated: on('basel-c-network', true),
+      intermediariesRegulated: on('basel-c-intermediaries', true),
+      algorithmicStabilization: on('basel-c-algo', false),
+      meetsHedgingRecognition: on('basel-c-hedge', false),
     });
+    const cap = baselCalc.capital({ group: cls.group, exposure, tier1 });
+    const liq = baselCalc.liquidityStress(exposure, 0.95, 0.35);
+    const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
 
-    const chargeResult = baselCalc.calculateCapitalCharge(bankHoldingUSD, evalResult.isGroup1b);
-    const lcrResult = baselCalc.calculateLCR(bankHoldingUSD, 0.95, 0.35);
-
-    // Render results
-    const classBadge = document.getElementById('basel-class-badge');
-    if (classBadge) {
-      classBadge.textContent = evalResult.classification;
-      classBadge.className = `badge ${evalResult.isGroup1b ? 'badge-emerald' : 'badge-red'}`;
-    }
-
-    const rwEl = document.getElementById('basel-rw-val');
-    if (rwEl) rwEl.textContent = evalResult.riskWeight;
-
-    const capEl = document.getElementById('basel-cap-req');
-    if (capEl) capEl.textContent = `$${chargeResult.capitalRequired.toLocaleString()} USD`;
-
-    const expEl = document.getElementById('basel-explanation');
-    if (expEl) expEl.textContent = chargeResult.explanation;
-
-    const lcrValEl = document.getElementById('basel-lcr-val');
-    if (lcrValEl) {
-      lcrValEl.textContent = lcrResult.lcrRatio;
-      lcrValEl.style.color = lcrResult.isPassing ? 'var(--accent-emerald)' : 'var(--accent-rose)';
-    }
-
-    const lcrDescEl = document.getElementById('basel-lcr-desc');
-    if (lcrDescEl) lcrDescEl.textContent = lcrResult.assessment;
-
-    const failList = document.getElementById('basel-failures-list');
-    if (failList) {
-      if (evalResult.failures.length === 0) {
-        failList.innerHTML = `<li style="color: var(--accent-emerald);">Inputs consistent with Group 1b under this tool's assumptions: a holding bank's capital would broadly follow the underlying reserves rather than the 1250% Group 2b weight. (Capital treatment only; not a custody permission or a regulatory determination.)</li>`;
-      } else {
-        failList.innerHTML = evalResult.failures.map(f => `<li style="color: #b91c1c;">${f}</li>`).join('');
-      }
+    const badge = document.getElementById('basel-class-badge');
+    if (badge) { badge.textContent = cls.label; badge.className = 'badge ' + (cls.group === '1b' ? 'badge-emerald' : cls.group === '2a' ? 'badge-amber' : 'badge-red'); }
+    set('basel-rw-val', cap.effectiveGroup === '2b' ? '1250% (Group 2b)' : cls.group === '1b' ? 'Follows reserve assets' : 'Market-risk treatment (2a)');
+    set('basel-cap-req', cap.capitalAt8pct != null ? `$${Math.round(cap.capitalAt8pct).toLocaleString()} USD` : 'Not estimated');
+    set('basel-explanation', cap.explanation + (cap.limitStatus !== 'n/a' ? ` Group 2 exposure vs Tier 1: ${(cap.tier1Share * 100).toFixed(2)}%, ${cap.limitStatus}.` : ''));
+    const lv = document.getElementById('basel-lcr-val');
+    if (lv) { lv.textContent = liq.ratio; lv.style.color = liq.passes ? 'var(--accent-emerald)' : 'var(--accent-rose)'; }
+    set('basel-lcr-desc', liq.assessment);
+    const fl = document.getElementById('basel-failures-list');
+    if (fl) {
+      fl.textContent = '';
+      const items = cls.failures.length ? cls.failures : ['All SCO60 Group 1b conditions selected. A holding bank\'s capital follows the reserve assets. Capital treatment only; not a custody permission or a regulatory determination.'];
+      for (const t of items) { const li = document.createElement('li'); li.textContent = t; li.style.color = cls.failures.length ? '#b91c1c' : 'var(--accent-emerald)'; fl.append(li); }
     }
   }
 
@@ -375,26 +366,42 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- 6. FORGE GENERATOR MODULE ---
+  const REGIME_IDS = ['us-genius', 'eu-mica-emt', 'uk-fca', 'sg-mas', 'hk-hkma', 'ae-cbuae', 'jp-fsa', 'ch-finma'];
+  const TOGGLE_IDS = { enablePermit: 'forge-permit', enableBlacklist: 'forge-blacklist', enableWipe: 'forge-wipe', enablePause: 'forge-pause', enableRescuer: 'forge-rescuer' };
+  let REG_DATA = null;
+  fetch('/data/regulation.json').then(r => r.ok ? r.json() : null).then(d => { REG_DATA = d; updateForgeUI(); renderJurisdictions(); }).catch(() => {
+    const el = document.getElementById('forge-checklist-preview'); if (el) el.textContent = 'Regulatory dataset unavailable; reload the page.';
+  });
+
   function updateForgeUI() {
-    const config = {
+    let config = {
       name: document.getElementById('forge-name')?.value || "Reference Institutional Dollar",
       symbol: document.getElementById('forge-symbol')?.value || "RIDX",
       decimals: parseInt(document.getElementById('forge-decimals')?.value || 6),
-      enablePermit: document.getElementById('forge-permit')?.checked ?? true,
-      enableBlacklist: document.getElementById('forge-blacklist')?.checked ?? true,
-      enableWipe: document.getElementById('forge-wipe')?.checked ?? true,
-      enablePause: document.getElementById('forge-pause')?.checked ?? true,
-      enableRescuer: document.getElementById('forge-rescuer')?.checked ?? true
     };
+    for (const [k, id] of Object.entries(TOGGLE_IDS)) config[k] = document.getElementById(id)?.checked ?? true;
+    config.regimes = REGIME_IDS.filter(id => document.getElementById('forge-reg-' + id)?.checked);
 
-    const code = StablecoinForge.generateSolidityContract(config);
-    const deployScript = StablecoinForge.generateDeploymentScript(config);
+    const notes = document.getElementById('forge-reg-notes');
+    if (REG_DATA) {
+      config = StablecoinForge.applyJurisdictions(config, REG_DATA);
+      // Reflect enforced controls in the UI and lock them while the regime is selected.
+      for (const [k, id] of Object.entries(TOGGLE_IDS)) {
+        const el = document.getElementById(id); if (!el) continue;
+        const required = config.regimes.some(r => (REG_DATA.regimes.find(x => x.id === r)?.forge.required || []).some(c => ({ blacklist: 'enableBlacklist', wipe: 'enableWipe', pause: 'enablePause', rescuer: 'enableRescuer', permit: 'enablePermit' })[c] === k))
+          || (k === 'enableBlacklist' && config.enableWipe && config.enforced.includes('enableBlacklist'));
+        el.checked = !!config[k]; el.disabled = required;
+        el.title = required ? 'Required by a selected jurisdiction' : '';
+      }
+      if (notes) notes.textContent = [config.enforced.length ? 'Switched on for the selected regimes: ' + config.enforced.join(', ') + '.' : '', ...config.warnings].filter(Boolean).join(' ');
+      const cl = document.getElementById('forge-checklist-preview');
+      if (cl) cl.textContent = StablecoinForge.generateComplianceChecklist({ name: config.name, symbol: config.symbol, regimes: config.regimes }, REG_DATA);
+    }
 
     const codeBox = document.getElementById('forge-solidity-preview');
-    if (codeBox) codeBox.textContent = code;
-
+    if (codeBox) codeBox.textContent = StablecoinForge.generateSolidityContract(config);
     const deployBox = document.getElementById('forge-deploy-preview');
-    if (deployBox) deployBox.textContent = deployScript;
+    if (deployBox) deployBox.textContent = StablecoinForge.generateDeploymentScript(config);
   }
 
   // Helper: Toast
@@ -476,10 +483,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Basel Inputs
-  ['basel-holding-input', 'basel-variance-input', 'basel-breaches-input'].forEach(id => {
+  ['basel-holding-input', 'basel-tier1-input'].forEach(id => {
     document.getElementById(id)?.addEventListener('input', updateBaselUI);
   });
-  ['basel-opt-bk', 'basel-opt-audit', 'basel-opt-algo'].forEach(id => {
+  ['basel-c-issuer', 'basel-c-redeem', 'basel-c-assets', 'basel-c-legal', 'basel-c-network', 'basel-c-intermediaries', 'basel-c-algo', 'basel-c-hedge'].forEach(id => {
     document.getElementById(id)?.addEventListener('change', updateBaselUI);
   });
 
@@ -592,6 +599,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   btnAudioPlay?.addEventListener('click', toggleAudio);
+
+  REGIME_IDS.forEach(id => document.getElementById('forge-reg-' + id)?.addEventListener('change', updateForgeUI));
+  document.getElementById('btn-copy-checklist')?.addEventListener('click', () => {
+    const t = document.getElementById('forge-checklist-preview')?.textContent || '';
+    navigator.clipboard?.writeText(t).then(() => showToast('Checklist copied')).catch(() => {});
+  });
 
   // INITIAL RUN
   renderJurisdictions();

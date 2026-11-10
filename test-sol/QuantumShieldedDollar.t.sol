@@ -285,6 +285,45 @@ contract QuantumShieldedDollarTest is Test {
         assertEq(t.masterMinter(), m2);
     }
 
+    /// Review 3 M-1: rotating to the same commitment must not leave the revealed pre-image live.
+    function test_reviewR3M1_sameCommitmentRotationLocks() public {
+        _protectAlice();
+        _commitTransfer(alice, bob, 1e6, alicePre, aliceCommit, alice);
+        vm.roll(block.number + DELAY);
+        t.executeQuantumTransfer(alice, bob, 1e6, alicePre, aliceCommit);
+        assertEq(t.accountQuantumCommitments(alice), t.QUANTUM_LOCKED());
+        _commitTransfer(alice, mallory, 999e6, alicePre, malloryCommit, alice); // attacker with alice's key
+        vm.roll(block.number + DELAY);
+        vm.expectRevert(bytes("PQC: no commitment registered"));
+        t.executeQuantumTransfer(alice, mallory, 999e6, alicePre, malloryCommit);
+        assertEq(t.balanceOf(mallory), 0);
+    }
+
+    /// Review 3 M-2: the lock sentinel cannot be registered.
+    function test_reviewR3M2_lockSentinelCannotBeRegistered() public {
+        bytes32 locked = t.QUANTUM_LOCKED();
+        vm.prank(alice);
+        vm.expectRevert(bytes("PQC: reserved commitment value"));
+        t.registerQuantumCommitment(locked);
+    }
+
+    /// Review 3 M-3: a master-minter proposal does not survive an ownership handover.
+    function test_reviewR3M3_proposalClearedOnOwnershipHandover() public {
+        vm.prank(owner); // compromised owner proposes its own master minter
+        t.proposeMasterMinter(mallory);
+        vm.warp(block.timestamp + t.ROLE_TIMELOCK());
+        address freshOwner = address(0x0E);
+        vm.prank(owner);
+        t.transferOwnership(freshOwner);
+        vm.prank(freshOwner);
+        t.acceptOwnership();
+        assertEq(t.pendingMasterMinter(), address(0));
+        vm.prank(freshOwner);
+        vm.expectRevert(bytes("No pending master minter"));
+        t.executeMasterMinterChange();
+        assertEq(t.masterMinter(), mm);
+    }
+
     /// R2 minor: a minter cannot become owner or master minter.
     function test_reviewR2M_minterCannotBecomeOwnerOrMasterMinter() public {
         vm.prank(owner);

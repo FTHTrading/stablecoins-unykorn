@@ -351,6 +351,9 @@ contract HolyGrailUSD is Initializable {
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
+        // A proposal made by the previous owner does not survive the handover.
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
     }
 
     /// Step 1: propose a new master minter. Executable after ROLE_TIMELOCK; a new proposal restarts it.

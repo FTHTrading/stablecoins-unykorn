@@ -264,6 +264,9 @@ contract InstitutionalSettlementDollar {
         address previousOwner = owner;
         owner = pendingOwner;
         pendingOwner = address(0);
+        // A proposal made by the previous owner does not survive the handover.
+        pendingMasterMinter = address(0);
+        masterMinterChangeAt = 0;
         emit OwnershipTransferred(previousOwner, owner);
     }
 
