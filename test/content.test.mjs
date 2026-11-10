@@ -66,7 +66,7 @@ test("known-wrong claims are gone from every page", () => {
     [/On each chain, 10 units are backed/, "10 aUSDC backing is on Polygon only"],
     [/FINMA Circular 2019\/7/, "it is FINMA Guidance 02/2019"],
     [/Apex Institutional USD|"AUSD"|value="AUSD"/, "AUSD is Agora's live ticker"],
-    [/God-Mode|Insider Intel|Hidden Secrets/, "tone"],
+    [/God-Mode|Insider Intel|Hidden Secrets|Decompiled Contracts/, "tone"],
   ];
   for (const [re, why] of banned) assert.deepEqual(hits(re), [], why);
 });

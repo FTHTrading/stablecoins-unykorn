@@ -105,14 +105,14 @@ async function mia() {
 
 // Edge-cache a JSON producer. Healthy responses cache for `ttl`; degraded ones for 15 s so
 // a node blip does not pin "unavailable" for minutes.
+// The cache is best-effort: if it errors, serve the live read rather than a 500.
 async function cached(url, ctx, path, ttl, produce, healthy) {
-  const cache = caches.default;
   const key = new Request(url.origin + path, { method: "GET" });
-  const hit = await cache.match(key);
-  if (hit) return hit;
+  let cache = null;
+  try { cache = caches.default; const hit = await cache.match(key); if (hit) return hit; } catch { cache = null; }
   const data = await produce();
   const res = json(data, 200, { "Cache-Control": `public, max-age=${healthy(data) ? ttl : 15}` });
-  ctx.waitUntil(cache.put(key, res.clone()));
+  if (cache) { try { ctx.waitUntil(cache.put(key, res.clone()).catch(() => {})); } catch { /* ignore */ } }
   return res;
 }
 

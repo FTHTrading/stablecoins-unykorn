@@ -1,0 +1,29 @@
+// stablecoins.unykorn.ai — redeploys the existing `xrplstables` Worker in place (same script name,
+// so its routes/custom domains, ADMIN_TOKEN secret and REGISTRY KV data are kept).
+// Security headers (HSTS, X-Frame-Options, COOP, Permissions-Policy...) come from a zone-level rule
+// on unykorn.ai (observed identical on unykorn.ai and mia.unykorn.ai, 2026-11-10), not from this Worker.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xrplstables",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "stablecoins.unykorn.ai", "custom_domain": true },
+    { "pattern": "xrplstables.unykorn.ai", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // REQUIRED before deploy: the id of the KV namespace currently bound as REGISTRY on `xrplstables`
+  // (holds /register submissions). Read it with an authenticated `wrangler` or the dashboard
+  // (Workers > xrplstables > Settings > Bindings). scripts/predeploy-check.mjs refuses to deploy
+  // until this is a real 32-hex id, so registrations can never be cut off by a wrong binding.
+  "kv_namespaces": [
+    { "binding": "REGISTRY", "id": "SET-FROM-LIVE-BINDING-BEFORE-DEPLOY" }
+  ],
+  "observability": { "enabled": true }
+}

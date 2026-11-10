@@ -66,12 +66,23 @@ export async function xrplCall(method, params, { fetch: fetchImpl = fetch } = {}
   return notFound && answered > 0 ? { error: notFound, notFoundEverywhere: true } : null;
 }
 
-// EVM JSON-RPC. Returns `result`, or null if no node gave a non-null, non-error answer.
+// Expected result shape per method; a node that answers with anything else is skipped.
+const HEX = /^0x[0-9a-fA-F]*$/;
+const SHAPE = {
+  eth_call: (r) => typeof r === "string" && HEX.test(r) && r.length > 2,
+  eth_blockNumber: (r) => typeof r === "string" && HEX.test(r) && r.length > 2,
+  eth_getCode: (r) => typeof r === "string" && HEX.test(r),
+  eth_getTransactionReceipt: (r) => typeof r === "object" && !Array.isArray(r),
+  eth_getBlockByNumber: (r) => typeof r === "object" && !Array.isArray(r),
+};
+
+// EVM JSON-RPC. Returns `result`, or null if no node gave a non-null, well-formed, non-error answer.
 export async function evmCall(method, params, { fetch: fetchImpl = fetch } = {}) {
+  const valid = SHAPE[method] || (() => true);
   for (const url of POLYGON_RPC) {
     try {
       const j = await post(fetchImpl, url, { jsonrpc: "2.0", id: 1, method, params });
-      if (!j || j.error || j.result == null) continue;
+      if (!j || j.error || j.result == null || !valid(j.result)) continue;
       return j.result;
     } catch { /* next node */ }
   }

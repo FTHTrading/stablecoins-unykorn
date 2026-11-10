@@ -189,3 +189,12 @@ test("proof: exposes issuer domain and bytecode sizes when nodes answer", async 
   assert.equal(d.accounts.xrpl.obligations, 50010);
   assert.equal(d.accounts.polygon.code.oracle, 100);
 });
+
+test("evmCall rejects malformed answers (wrong type) and moves to the next node", async () => {
+  const f = fakeFetch((u, b) => (u === POLYGON_RPC[0] ? { jsonrpc: "2.0", id: 1, result: { error: "slowDown" } } : u === POLYGON_RPC[1] ? { jsonrpc: "2.0", id: 1, result: "not-hex" } : evmOk(b)));
+  assert.equal(await evmCall("eth_blockNumber", [], { fetch: f }), "0x5c8e36d");
+  const g = fakeFetch(() => ({ jsonrpc: "2.0", id: 1, result: "0xzz" }));
+  assert.equal(await evmCall("eth_call", [{}, "latest"], { fetch: g }), null);
+  const h = fakeFetch(() => ({ jsonrpc: "2.0", id: 1, result: "0x1" }));
+  assert.equal(await evmCall("eth_getTransactionReceipt", ["0xabc"], { fetch: h }), null, "receipt must be an object");
+});
