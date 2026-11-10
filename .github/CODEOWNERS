@@ -1,0 +1,6 @@
+# Every change needs the owner's review.
+*                       @FTHTrading
+/public/contracts/      @FTHTrading
+/public/data/           @FTHTrading
+/src/                   @FTHTrading
+/wrangler.jsonc         @FTHTrading

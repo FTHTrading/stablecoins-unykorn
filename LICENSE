@@ -1,0 +1,12 @@
+Copyright (c) 2026 UnyKorn LLC (Wyoming). All rights reserved.
+
+PROPRIETARY AND CONFIDENTIAL.
+
+This repository and its contents are the confidential property of UnyKorn LLC. No licence is granted
+to use, copy, modify, distribute, sublicense or disclose any part of it, except as expressly permitted
+in writing by UnyKorn LLC. Access does not imply permission to share. See ACCESS.md.
+
+Third-party components keep their own licences, including:
+- lib/forge-std (MIT OR Apache-2.0), see lib/forge-std/LICENSE-MIT and lib/forge-std/LICENSE-APACHE.
+
+The source files published at stablecoins.unykorn.ai/contracts/ carry their own SPDX identifiers.
