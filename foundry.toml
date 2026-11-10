@@ -7,7 +7,7 @@ solc_version = "0.8.24"
 optimizer = true
 optimizer_runs = 200
 remappings = ["forge-std/=lib/forge-std/src/"]
-skip = ["public/contracts/archive/**"]
+skip = ["public/contracts/archive/**", "public/contracts/tests/**"]
 
 # Exploit reproduction against the archived v1 sources (forge test with FOUNDRY_PROFILE=v1)
 [profile.v1]
