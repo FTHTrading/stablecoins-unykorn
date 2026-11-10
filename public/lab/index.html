@@ -583,7 +583,7 @@
                   <span style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-left: 8px;">Aeterna Sovereign Dollar</span></div>
                 <span class="badge badge-emerald">LIVE · Polygon mainnet</span>
               </div>
-              <p class="uk-p">Asset-backed settlement dollar for institutions. 6-decimal ERC-20 with gasless EIP-2612 permits, quota-limited minters, compliance freeze and wipe, emergency pause, optional identity-registry gating (ERC-3643 style) and two-step ownership handover.</p>
+              <p class="uk-p">Pilot settlement dollar on Polygon (6 decimals). Its supply and transactions are verifiable live below. The deployed bytecode does <strong>not</strong> match our current published source (see <a href="/proof">/proof</a>), so specific contract features of the deployed token cannot be independently verified from source today. The published source adds EIP-2612 permits, quota-limited minters, compliance freeze and wipe, pause, optional identity-registry gating and two-step ownership.</p>
               <dl class="uk-dl">
                 <dt>Token contract</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/token/0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481">0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481</a></dd>
                 <dt>Owner / treasury</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/address/0x633665c619B70477c34d8970515AEBEdc1c82df9">0x633665c619B70477c34d8970515AEBEdc1c82df9</a></dd>
@@ -613,18 +613,18 @@
 
           <div class="grid-3" style="margin-bottom: 20px; gap: 16px;">
             <div class="card" style="border-top: 3px solid var(--brand-cobalt);">
-              <div class="card-header"><div class="card-title">ISD · Institutional Settlement Dollar</div><span class="badge badge-cyan">Tested · 14/14</span></div>
-              <p class="uk-p">The production design. Minting is hard-gated on-chain by a reserve attestation oracle: no fresh 2-of-2 signed attestation, no mint. Rejects stale data (24h), forged or duplicate signatures, and any mint that would breach a 5% risk buffer.</p>
+              <div class="card-header"><div class="card-title">ISD · Institutional Settlement Dollar</div><span class="badge badge-cyan">Tested · 4 published + 14 self-reported</span></div>
+              <p class="uk-p">The reference design (unaudited, not deployed). Minting is hard-gated on-chain by a reserve attestation oracle: no fresh 2-of-2 signed attestation, no mint. Rejects stale data (24h), forged or duplicate signatures, and any mint that would breach a 5% risk buffer.</p>
               <a href="/contracts/InstitutionalSettlementDollar.sol" target="_blank">Read the source →</a>
             </div>
             <div class="card" style="border-top: 3px solid var(--accent-purple);">
               <div class="card-header"><div class="card-title">Q-USD · Quantum Shielded Dollar</div><span class="badge badge-purple">Source published</span></div>
-              <p class="uk-p">Adds a hash-based second factor on top of normal signatures: each transfer reveals a one-time pre-image and rotates to the next commitment (Lamport-style), plus an owner-recovery path that works even if ECDSA is broken. NIST ML-DSA signatures are on the roadmap. Not yet deployed.</p>
+              <p class="uk-p">Adds an opt-in hash-based second factor on top of normal signatures: once an account registers a commitment, it can only move funds by revealing a one-time pre-image that rotates to the next commitment (Lamport-style), and plain transfers and approvals are refused for it. Owner recovery if ECDSA is broken is a two-step commit-reveal with a block delay, so a pre-image seen in the mempool cannot be used to front-run it. Revised 10 Nov 2026 after review; 13 published tests. NIST ML-DSA signatures are on the roadmap. Not yet deployed.</p>
               <a href="/contracts/QuantumShieldedDollar.sol" target="_blank">Read the source →</a>
             </div>
             <div class="card" style="border-top: 3px solid var(--accent-amber);">
               <div class="card-header"><div class="card-title">HGUSD · Payment stablecoin template</div><span class="badge badge-amber">Reference build</span></div>
-              <p class="uk-p">The fiat-backed payment coin pattern used by the largest issuers — master minter with allowances, blacklist, pause, permits, upgradeable proxy — mapped to GENIUS, MiCA EMT and Basel Group 1b requirements. The starting point for a white-label issuer.</p>
+              <p class="uk-p">The fiat-backed payment coin pattern used by the largest issuers — master minter with allowances, blacklist, pause, permits, upgradeable proxy — designed with reference to GENIUS, MiCA EMT and Basel Group 1b requirements, with every role rotatable and two-step ownership. Unaudited reference build; the starting point for a white-label issuer's audited implementation.</p>
               <a href="/contracts/HolyGrailStablecoin.sol" target="_blank">Read the source →</a>
             </div>
           </div>

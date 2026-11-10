@@ -5,9 +5,14 @@ import "./ReserveAttestationOracle.sol";
 
 /**
  * @title InstitutionalSettlementDollar (AET-USD v2)
- * @notice Production-Grade Regulated Institutional Settlement & Clearing Currency
- * @dev Enforces hard on-chain reserve gating, stale-data rejection, risk buffers,
- *      OFAC/FinCEN compliance freezing, and timelocked oracle upgrades.
+ * @notice Reference design: reserve-gated settlement token (AET-USD v2).
+ * @dev NOT AUDITED. This source is NOT the bytecode deployed at the AET-USD pilot address
+ *      (see /proof: NO_MATCH_SOURCE_REVISED_AFTER_DEPLOY). Enforces on-chain reserve gating,
+ *      stale-data rejection, compliance freezing and timelocked oracle upgrades.
+ *      Revision 2026-11-10 (v1 archived at contracts/archive/InstitutionalSettlementDollar.v1-2026-09-17.sol):
+ *      - v1 let the owner mint outside any quota. Every mint now requires a configured minter and
+ *        decrements its quota; the reserve gate still applies.
+ *      Properties exercised in test-sol/RolesAndQuotas.t.sol.
  */
 
 contract InstitutionalSettlementDollar {
@@ -127,13 +132,11 @@ contract InstitutionalSettlementDollar {
         notFrozen(to)
         returns (bool)
     {
-        require(minters[msg.sender] || msg.sender == masterMinter || msg.sender == owner, "Unauthorized minter");
+        require(minters[msg.sender], "Unauthorized minter");
         
-        // 1. Quota Check
-        if (msg.sender != owner) {
-            require(minterAllowance[msg.sender] >= amount, "Minter allowance exceeded");
-            minterAllowance[msg.sender] -= amount;
-        }
+        // 1. Quota check: applies to every minter; the owner and master minter have no bypass.
+        require(minterAllowance[msg.sender] >= amount, "Minter allowance exceeded");
+        minterAllowance[msg.sender] -= amount;
 
         // 2. HARD ON-CHAIN RESERVE & STALENESS GATE
         (bool eligible, uint256 maxPermittedSupply) = reserveOracle.verifyMintFeasibility(totalSupply, amount);

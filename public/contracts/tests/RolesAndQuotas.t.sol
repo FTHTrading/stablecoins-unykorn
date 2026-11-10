@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import "forge-std/Test.sol";
+import "../public/contracts/HolyGrailStablecoin.sol";
+import "../public/contracts/InstitutionalSettlementDollar.sol";
+
+contract MockReserveOracle {
+    bool public ok = true;
+    uint256 public cap = 1_000_000e6;
+    function set(bool _ok, uint256 _cap) external { ok = _ok; cap = _cap; }
+    function verifyMintFeasibility(uint256, uint256) external view returns (bool, uint256) { return (ok, cap); }
+}
+
+/// HolyGrail USD: every role must be replaceable, and ownership must transfer in two steps.
+contract HolyGrailRolesTest is Test {
+    HolyGrailUSD t;
+    address owner = address(0xA11CE);
+    address mm = address(0xB0B);
+    address bl = address(0xB1AC);
+    address pauser = address(0xD0);
+    address rescuer = address(0xE0);
+    address mallory = address(0xBAD);
+    address fresh = address(0xF4E5);
+
+    function setUp() public {
+        t = new HolyGrailUSD();
+        t.initialize("HolyGrail USD", "HGUSD", 6, owner, mm, bl, pauser, rescuer);
+    }
+
+    function test_compromisedBlacklisterCanBeReplaced() public {
+        vm.prank(owner);
+        t.setBlacklister(fresh);
+        vm.prank(bl); // old (compromised) key no longer works
+        vm.expectRevert(bytes("Caller is not blacklister"));
+        t.blacklist(mallory);
+        vm.prank(fresh);
+        t.blacklist(mallory);
+        assertTrue(t.isBlacklisted(mallory));
+    }
+
+    function test_allRolesRotatableOnlyByOwner() public {
+        vm.startPrank(mallory);
+        vm.expectRevert(bytes("Ownable: caller is not the owner"));
+        t.setMasterMinter(mallory);
+        vm.expectRevert(bytes("Ownable: caller is not the owner"));
+        t.setPauser(mallory);
+        vm.expectRevert(bytes("Ownable: caller is not the owner"));
+        t.setRescuer(mallory);
+        vm.expectRevert(bytes("Ownable: caller is not the owner"));
+        t.setBlacklister(mallory);
+        vm.stopPrank();
+        vm.startPrank(owner);
+        t.setMasterMinter(fresh);
+        t.setPauser(fresh);
+        t.setRescuer(fresh);
+        vm.stopPrank();
+        assertEq(t.masterMinter(), fresh);
+        assertEq(t.pauser(), fresh);
+        assertEq(t.rescuer(), fresh);
+    }
+
+    function test_rolesRejectZeroAddress() public {
+        vm.prank(owner);
+        vm.expectRevert(bytes("Zero address"));
+        t.setBlacklister(address(0));
+    }
+
+    function test_twoStepOwnership() public {
+        vm.prank(owner);
+        t.transferOwnership(fresh);
+        assertEq(t.pendingOwner(), fresh);
+        assertEq(t.owner(), owner);
+        vm.prank(mallory);
+        vm.expectRevert(bytes("Caller is not pending owner"));
+        t.acceptOwnership();
+        vm.prank(fresh);
+        t.acceptOwnership();
+        assertEq(t.owner(), fresh);
+        assertEq(t.pendingOwner(), address(0));
+    }
+
+    function test_dtiConstantIsHonestPlaceholder() public view {
+        assertEq(t.DTI_IDENTIFIER(), bytes32("NOT-REGISTERED"));
+    }
+}
+
+/// InstitutionalSettlementDollar: the owner must not bypass minter quotas.
+contract InstitutionalSettlementDollarQuotaTest is Test {
+    InstitutionalSettlementDollar t;
+    MockReserveOracle oracle;
+    address owner = address(0xA11CE);
+    address mm = address(0xB0B);
+    address minter = address(0x111);
+
+    function setUp() public {
+        oracle = new MockReserveOracle();
+        t = new InstitutionalSettlementDollar(owner, mm, address(0xC0), address(0xD0), address(oracle));
+        vm.prank(mm);
+        t.configureMinter(minter, 100e6);
+    }
+
+    function test_ownerCannotMintOutsideQuota() public {
+        vm.prank(owner);
+        vm.expectRevert(bytes("Unauthorized minter"));
+        t.mint(owner, 1e6);
+    }
+
+    function test_masterMinterCannotMintWithoutOwnQuota() public {
+        vm.prank(mm);
+        vm.expectRevert(bytes("Unauthorized minter"));
+        t.mint(mm, 1e6);
+    }
+
+    function test_minterWithinQuotaMintsAndQuotaDecrements() public {
+        vm.prank(minter);
+        t.mint(address(0xCAFE), 60e6);
+        assertEq(t.minterAllowance(minter), 40e6);
+        vm.prank(minter);
+        vm.expectRevert(bytes("Minter allowance exceeded"));
+        t.mint(address(0xCAFE), 41e6);
+    }
+
+    function test_reserveGateStillAppliesToQuotaMinter() public {
+        oracle.set(false, 0);
+        vm.prank(minter);
+        vm.expectRevert(bytes("MINT REJECTED: Oracle reports reserve deficit, stale data (>24h), or risk buffer breach"));
+        t.mint(address(0xCAFE), 1e6);
+    }
+}

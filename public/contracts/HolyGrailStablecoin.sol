@@ -3,8 +3,15 @@ pragma solidity ^0.8.24;
 
 /**
  * @title HolyGrail USD (HGUSD)
- * @notice Canonical Institutional Payment Stablecoin Implementation
- * @dev Architecture compliant with Basel BCBS Group 1b, US GENIUS Act, EU MiCA EMT, and ISO 20022 mapping
+ * @notice Reference design for an institutional payment stablecoin (Circle FiatToken-style roles).
+ * @dev NOT AUDITED. NOT DEPLOYED. Designed with reference to GENIUS Act, MiCA EMT and Basel BCBS
+ *      requirements; compliance is a property of the issuer and its reserves, not of this code.
+ *      Revision 2026-11-10 (v1 archived at contracts/archive/HolyGrailStablecoin.v1-2026-09-17.sol):
+ *      - v1 did not compile (invalid hex literal in DTI_IDENTIFIER).
+ *      - v1 declared owner/pendingOwner but had no way to transfer ownership or replace any role, so
+ *        a compromised blacklister, pauser, master minter or rescuer key could never be revoked.
+ *        Added two-step ownership and owner-only role setters; implemented the rescuer role.
+ *      Properties exercised in test-sol/RolesAndQuotas.t.sol.
  */
 
 abstract contract Initializable {
@@ -65,8 +72,9 @@ contract HolyGrailUSD is Initializable {
     mapping(address => uint256) public nonces;
     bytes32 public constant PERMIT_TYPEHASH = 0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9;
 
-    // ISO 24165 Digital Token Identifier Hash
-    bytes32 public constant DTI_IDENTIFIER = 0x8X9ZZ10120000000000000000000000000000000000000000000000000000000;
+    // ISO 24165 Digital Token Identifier. HGUSD is a reference design and has NO registered DTI;
+    // replace with the DTI Foundation-assigned identifier before any production use.
+    bytes32 public constant DTI_IDENTIFIER = bytes32("NOT-REGISTERED");
 
     // Events
     event Transfer(address indexed from, address indexed to, uint256 value);
@@ -81,6 +89,11 @@ contract HolyGrailUSD is Initializable {
     event Blacklisted(address indexed _account);
     event UnBlacklisted(address indexed _account);
     event BlacklistedAccountWiped(address indexed _account, uint256 _wipedBalance);
+    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+    event BlacklisterChanged(address indexed newBlacklister);
+    event PauserChanged(address indexed newPauser);
+    event RescuerChanged(address indexed newRescuer);
 
     modifier onlyOwner() {
         require(msg.sender == owner, "Ownable: caller is not the owner");
@@ -299,5 +312,51 @@ contract HolyGrailUSD is Initializable {
         require(msg.sender == pauser, "Caller is not pauser");
         paused = false;
         emit Unpause();
+    }
+
+    // --- Ownership (two-step) and role rotation ---
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "Zero address");
+        pendingOwner = newOwner;
+        emit OwnershipTransferStarted(owner, newOwner);
+    }
+
+    function acceptOwnership() external {
+        require(msg.sender == pendingOwner, "Caller is not pending owner");
+        emit OwnershipTransferred(owner, pendingOwner);
+        owner = pendingOwner;
+        pendingOwner = address(0);
+    }
+
+    function setMasterMinter(address newMasterMinter) external onlyOwner {
+        require(newMasterMinter != address(0), "Zero address");
+        masterMinter = newMasterMinter;
+        emit MasterMinterChanged(newMasterMinter);
+    }
+
+    function setBlacklister(address newBlacklister) external onlyOwner {
+        require(newBlacklister != address(0), "Zero address");
+        blacklister = newBlacklister;
+        emit BlacklisterChanged(newBlacklister);
+    }
+
+    function setPauser(address newPauser) external onlyOwner {
+        require(newPauser != address(0), "Zero address");
+        pauser = newPauser;
+        emit PauserChanged(newPauser);
+    }
+
+    function setRescuer(address newRescuer) external onlyOwner {
+        require(newRescuer != address(0), "Zero address");
+        rescuer = newRescuer;
+        emit RescuerChanged(newRescuer);
+    }
+
+    /// @notice Recovers other ERC-20 tokens sent to this contract by mistake.
+    function rescueERC20(address tokenContract, address to, uint256 amount) external {
+        require(msg.sender == rescuer, "Caller is not rescuer");
+        require(tokenContract != address(this), "Cannot rescue native stablecoin");
+        (bool success, bytes memory data) = tokenContract.call(abi.encodeWithSignature("transfer(address,uint256)", to, amount));
+        require(success && (data.length == 0 || abi.decode(data, (bool))), "Rescue transfer failed");
     }
 }

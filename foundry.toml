@@ -1,0 +1,20 @@
+[profile.default]
+src = "public/contracts"
+test = "test-sol"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+remappings = ["forge-std/=lib/forge-std/src/"]
+skip = ["public/contracts/archive/**"]
+
+# Exploit reproduction against the archived v1 sources (forge test with FOUNDRY_PROFILE=v1)
+[profile.v1]
+src = "public/contracts/archive"
+test = "test-sol-v1"
+out = "out-v1"
+libs = ["lib"]
+solc_version = "0.8.24"
+skip = ["public/contracts/archive/HolyGrailStablecoin.v1-2026-09-17.sol", "public/contracts/archive/InstitutionalSettlementDollar.v1-2026-09-17.sol"]
+remappings = ["forge-std/=lib/forge-std/src/"]
