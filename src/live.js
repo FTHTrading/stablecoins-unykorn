@@ -46,24 +46,26 @@ async function post(fetchImpl, url, body) {
 }
 
 // XRPL JSON-RPC. Returns `result`, or null if no node gave a usable answer.
-// txnNotFound / actNotFound move on (a node without full history says it too); if every
-// node that answered says not-found, returns { error, notFoundEverywhere: true }.
-export async function xrplCall(method, params, { fetch: fetchImpl = fetch } = {}) {
-  let notFound = null, answered = 0;
+// txnNotFound / actNotFound move on (a node without full history says it too). Only when EVERY
+// node answered not-found is { error, notFoundEverywhere: true } returned; if any node failed,
+// the answer is unknown (null), never "not found". `accept(result)` lets a caller skip answers
+// that are well-formed but not final (e.g. validated:false) and ask the next node.
+export async function xrplCall(method, params, { fetch: fetchImpl = fetch, accept = () => true } = {}) {
+  let notFound = null, notFoundCount = 0;
   for (const url of XRPL_RPC) {
     try {
       const j = await post(fetchImpl, url, { method, params: [params] });
       const res = j && j.result;
-      if (!res) continue;
+      if (!res || typeof res !== "object") continue;
       if (res.error) {
-        if (res.error === "txnNotFound" || res.error === "actNotFound") { notFound = res.error; answered++; continue; }
-        if (XRPL_RETRY.has(res.error)) continue;
-        continue; // any other error: try the next node rather than trust one node's opinion
+        if (res.error === "txnNotFound" || res.error === "actNotFound") { notFound = res.error; notFoundCount++; }
+        continue; // rate limits, unknown errors, not-found: try the next node rather than trust one node
       }
+      if (!accept(res)) continue;
       return res;
     } catch { /* next node */ }
   }
-  return notFound && answered > 0 ? { error: notFound, notFoundEverywhere: true } : null;
+  return notFound && notFoundCount === XRPL_RPC.length ? { error: notFound, notFoundEverywhere: true } : null;
 }
 
 // Expected result shape per method; a node that answers with anything else is skipped.
@@ -72,7 +74,7 @@ const SHAPE = {
   eth_call: (r) => typeof r === "string" && HEX.test(r) && r.length > 2,
   eth_blockNumber: (r) => typeof r === "string" && HEX.test(r) && r.length > 2,
   eth_getCode: (r) => typeof r === "string" && HEX.test(r),
-  eth_getTransactionReceipt: (r) => typeof r === "object" && !Array.isArray(r),
+  eth_getTransactionReceipt: (r) => typeof r === "object" && !Array.isArray(r) && (r.status === "0x1" || r.status === "0x0"),
   eth_getBlockByNumber: (r) => typeof r === "object" && !Array.isArray(r),
 };
 
@@ -95,7 +97,7 @@ const decodeDomain = (hex) => { try { return decodeURIComponent(hex.replace(/(..
 async function readJSON(kv, key) { if (!kv) return null; try { return await kv.get(key, "json"); } catch { return null; } }
 async function writeJSON(kv, key, value) { if (!kv) return; try { await kv.put(key, JSON.stringify(value)); } catch { /* cache is best-effort */ } }
 
-// Write a last-good snapshot if none exists, the value changed, or it is older than 15 min.
+// Write a last-good snapshot if none exists or the stored one is older than 15 minutes.
 async function saveLastGood(kv, key, data, nowMs) {
   const prev = await readJSON(kv, key);
   if (prev && nowMs - Date.parse(prev.at) < LASTGOOD_MIN_MS) return;
@@ -162,7 +164,7 @@ export async function pilot(deps = {}) {
 
 async function liveTx(net, hash, deps) {
   if (net === "xrpl") {
-    const r = await xrplCall("tx", { transaction: hash }, deps);
+    const r = await xrplCall("tx", { transaction: hash }, { ...deps, accept: (x) => x.validated === true });
     if (!r) return null;
     if (r.notFoundEverywhere) return { status: "NOT_FOUND", result: "txnNotFound", success: false };
     const res = r.meta && r.meta.TransactionResult;
@@ -189,6 +191,11 @@ async function txWithCache(label, net, hash, deps, nowMs) {
   const key = "cache:tx:" + hash;
   let live = null;
   try { live = await liveTx(net, hash, deps); } catch { live = null; }
+  if (live && live.status === "NOT_FOUND") {
+    // A transaction we have already seen confirmed cannot become "not found"; trust the record.
+    const prev = await readJSON(deps.kv, key);
+    if (prev && prev.tx && prev.tx.status === "CONFIRMED") return { ...base, ...prev.tx, stale: true, verifiedAt: prev.verifiedAt, note: "Nodes returned not-found (likely without full history); showing the last live confirmation. A confirmed transaction is final." };
+  }
   if (live) {
     if (live.status === "CONFIRMED") {
       const prev = await readJSON(deps.kv, key);

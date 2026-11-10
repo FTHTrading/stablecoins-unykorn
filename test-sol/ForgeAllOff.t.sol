@@ -2,36 +2,31 @@
 pragma solidity ^0.8.24;
 
 import "forge-std/Test.sol";
+import "../public/contracts/TransparentUpgradeableProxy.sol";
 import "./generated/ForgeAllOff.sol";
 
-/// Forge output (scripts/gen-forge-samples.mjs): every role must be rotatable and ownership two-step.
+/// Forge output (scripts/gen-forge-samples.mjs): roles rotatable by owner only, two-step ownership,
+/// no key can grant itself a quota, implementation locked (proxy-only).
 contract ForgeAllOffTest is Test {
     RMDXToken t;
     address owner = address(0xA11CE);
+    address mm = address(0xB0B);
     address mallory = address(0xBAD);
     address fresh = address(0xF4E5);
 
     function setUp() public {
-        t = new RMDXToken();
-        t.initialize("Ref", "REF", 6, owner, address(0xB0B), address(0xB1AC), address(0xD0), address(0xE0));
+        RMDXToken logic = new RMDXToken();
+        bytes memory init = abi.encodeCall(RMDXToken.initialize, ("Ref", "REF", 6, owner, mm, address(0xB1AC), address(0xD0), address(0xE0)));
+        t = RMDXToken(address(new TransparentUpgradeableProxy(address(logic), address(0xAD), init)));
     }
 
     function test_rolesRotatableOnlyByOwner() public {
-        vm.startPrank(mallory);
-        vm.expectRevert(bytes("Ownable: caller is not the owner"));
-        t.setBlacklister(mallory);
+        vm.prank(mallory);
         vm.expectRevert(bytes("Ownable: caller is not the owner"));
         t.setMasterMinter(mallory);
-        vm.stopPrank();
         vm.startPrank(owner);
-        t.setBlacklister(fresh);
-        t.setPauser(fresh);
-        t.setRescuer(fresh);
         t.setMasterMinter(fresh);
         vm.stopPrank();
-        assertEq(t.blacklister(), fresh);
-        assertEq(t.pauser(), fresh);
-        assertEq(t.rescuer(), fresh);
         assertEq(t.masterMinter(), fresh);
     }
 
@@ -47,16 +42,25 @@ contract ForgeAllOffTest is Test {
         assertEq(t.owner(), fresh);
     }
 
-    function test_minterQuotaEnforced() public {
-        vm.prank(address(0xB0B));
+    function test_minterQuotaEnforcedAndNoSelfGrant() public {
+        vm.prank(mm);
         t.configureMinter(fresh, 5e6);
         vm.prank(fresh);
         t.mint(fresh, 5e6);
         vm.prank(fresh);
         vm.expectRevert();
         t.mint(fresh, 1);
+        vm.prank(mm);
+        vm.expectRevert(bytes("Minter must be a separate key"));
+        t.configureMinter(mm, 1e30);
         vm.prank(owner);
         vm.expectRevert();
-        t.mint(owner, 1);
+        t.configureMinter(owner, 1e30);
+    }
+
+    function test_implementationLocked() public {
+        RMDXToken logic = new RMDXToken();
+        vm.expectRevert(bytes("Initializable: contract is already initialized"));
+        logic.initialize("X", "X", 6, mallory, fresh, mallory, mallory, mallory);
     }
 }

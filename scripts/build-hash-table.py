@@ -11,14 +11,14 @@ def rows(paths, note=None):
 cur=sorted(f for f in os.listdir(root) if f.endswith('.sol'))
 revised={'QuantumShieldedDollar.sol','HolyGrailStablecoin.sol','InstitutionalSettlementDollar.sol'}
 arch=sorted('archive/'+f for f in os.listdir(root+'/archive'))
-tests=sorted('tests/'+f for f in os.listdir(root+'/tests'))
+tests=sorted('tests/'+f for f in os.listdir(root+'/tests') if f.endswith('.sol'))
 body=''.join(rows(cur, lambda r: 'revised 10 Nov 2026' if r in revised else 'unchanged since 17 Sep 2026')
              + rows(arch, lambda r: 'original, as published 17 Sep 2026')
              + rows(tests, lambda r: 'Foundry test, 10 Nov 2026'))
 p='public/proof.html'; s=open(p,encoding='utf-8',newline='').read()
 head='<thead><tr><th>File</th><th class="num">Bytes</th><th>SHA-256</th></tr></thead>'
 newhead='<thead><tr><th>File</th><th class="num">Bytes</th><th>SHA-256</th><th>Status</th></tr></thead>'
-i=s.index(head); j=s.index('<tbody>',i); k=s.index('</tbody>',j)
+i=s.index(head) if head in s else s.index(newhead); j=s.index('<tbody>',i); k=s.index('</tbody>',j)
 s=s[:i]+newhead+'\n    <tbody>'+body+s[k:]
 open(p,'w',encoding='utf-8',newline='').write(s)
 print(len(cur),'current',len(arch),'archived',len(tests),'tests')

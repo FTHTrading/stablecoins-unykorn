@@ -12,6 +12,8 @@ import "./ReserveAttestationOracle.sol";
  *      Revision 2026-11-10 (v1 archived at contracts/archive/InstitutionalSettlementDollar.v1-2026-09-17.sol):
  *      - v1 let the owner mint outside any quota. Every mint now requires a configured minter and
  *        decrements its quota; the reserve gate still applies.
+ *      Revision 2026-11-10b (after failure-path review): only the master minter configures minters; it
+ *      cannot be the owner, and neither can be a minter, so no single key can grant itself a quota.
  *      Properties exercised in test-sol/RolesAndQuotas.t.sol.
  */
 
@@ -73,7 +75,7 @@ contract InstitutionalSettlementDollar {
     }
 
     modifier onlyMasterMinter() {
-        require(msg.sender == masterMinter || msg.sender == owner, "Minter: unauthorized");
+        require(msg.sender == masterMinter, "Minter: unauthorized");
         _;
     }
 
@@ -100,6 +102,7 @@ contract InstitutionalSettlementDollar {
         address _reserveOracle
     ) {
         require(_owner != address(0) && _reserveOracle != address(0), "Zero address");
+        require(_masterMinter != _owner, "Master minter must differ from owner");
         owner = _owner;
         masterMinter = _masterMinter;
         complianceOfficer = _complianceOfficer;
@@ -248,6 +251,7 @@ contract InstitutionalSettlementDollar {
 
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
+        require(pendingOwner != masterMinter, "Owner must differ from master minter");
         address previousOwner = owner;
         owner = pendingOwner;
         pendingOwner = address(0);
@@ -257,12 +261,14 @@ contract InstitutionalSettlementDollar {
     // --- Minter Administration ---
     function configureMinter(address minter, uint256 quota) external onlyMasterMinter {
         require(minter != address(0), "Zero minter address");
+        require(minter != masterMinter && minter != owner, "Minter must be a separate key");
         minters[minter] = true;
         minterAllowance[minter] = quota;
         emit MinterConfigured(minter, quota);
     }
 
-    function removeMinter(address minter) external onlyMasterMinter {
+    function removeMinter(address minter) external {
+        require(msg.sender == masterMinter || msg.sender == owner, "Minter: unauthorized");
         require(minters[minter], "Not an active minter");
         minters[minter] = false;
         minterAllowance[minter] = 0;
@@ -272,6 +278,7 @@ contract InstitutionalSettlementDollar {
     // --- Key Governance Role Setters ---
     function setMasterMinter(address _masterMinter) external onlyOwner {
         require(_masterMinter != address(0), "Zero address");
+        require(_masterMinter != owner, "Master minter must differ from owner");
         emit MasterMinterUpdated(masterMinter, _masterMinter);
         masterMinter = _masterMinter;
     }

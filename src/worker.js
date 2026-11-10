@@ -136,7 +136,7 @@ export default {
     if (p === "/api/market") return cached(url, ctx, "/api/market", 600, () => market(deps), (m) => m.live);
     if (p === "/api/contracts" || p === "/api/contracts/list") return json({ contracts: CONTRACTS, baseUrl: "/contracts/" });
     if (p === "/api/x402/demo" || p === "/api/x402/query") return x402(request);
-    if (p === "/api/proof") return cached(url, ctx, "/api/proof", 120, () => proof(deps), (d) => d.summary.unavailable === 0 && d.summary.servedFromCache === 0 && !d.accounts.xrpl.error && !d.accounts.polygon.error);
+    if (p === "/api/proof") return cached(url, ctx, "/api/proof", 120, () => proof(deps), (d) => d.summary.unavailable === 0 && d.summary.failed === 0 && d.summary.servedFromCache === 0 && !d.accounts.xrpl.error && !d.accounts.polygon.error);
     if (p === "/api/pilot") return cached(url, ctx, "/api/pilot", 60, () => pilot(deps), (d) => !d.xrpl.error && !d.polygon.error);
     return json({ error: "This endpoint is disabled on the public deployment.", docs: "/docs/#api" }, /^\/api\/(xrpl|accounts|vault|settlement|deployment|polygon)/.test(p) ? 403 : 404);
   },

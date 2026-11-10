@@ -6,18 +6,22 @@
 class StablecoinForge {
   static generateSolidityContract(config) {
     const {
-      name = "Institutional Stablecoin",
-      symbol = "ISTB",
       decimals = 6,
       enablePermit = true,
       enableBlacklist = true,
-      enableWipe = true,
       enablePause = true,
       enableRescuer = true,
       license = "MIT"
     } = config;
+    // Inputs land in Solidity source: strip anything that could close a comment or string, and
+    // build a valid identifier from the symbol. Wipe needs the blacklist (it acts on blacklisted accounts).
+    const name = StablecoinForge.safeText(config.name ?? "Institutional Stablecoin");
+    const symbol = StablecoinForge.safeText(config.symbol ?? "ISTB").slice(0, 11);
+    const ident = StablecoinForge.identifier(symbol);
+    const enableWipe = !!(config.enableWipe ?? true) && enableBlacklist;
+    const safeLicense = /^[A-Za-z0-9.\-+ ()]{1,40}$/.test(license) ? license : "MIT";
 
-    return `// SPDX-License-Identifier: ${license}
+    return `// SPDX-License-Identifier: ${safeLicense}
 pragma solidity ^0.8.24;
 
 /**
@@ -51,6 +55,11 @@ abstract contract Initializable {
             emit Initialized(1);
         }
     }
+
+    /// Locks the implementation so only a proxy, initialised atomically, can be used.
+    function _disableInitializers() internal {
+        _initialized = type(uint8).max;
+    }
 }
 
 library Address {
@@ -59,7 +68,7 @@ library Address {
     }
 }
 
-contract ${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token is Initializable {
+contract ${ident}Token is Initializable {
     // --- ERC-20 Metadata ---
     string public name;
     string public symbol;
@@ -130,6 +139,10 @@ contract ${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token is Initializable {
         _;
     }` : ''}
 
+    constructor() {
+        _disableInitializers();
+    }
+
     /**
      * @notice Proxy Initializer (Replaces constructor for upgradeable proxies)
      */
@@ -143,6 +156,8 @@ contract ${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token is Initializable {
         address _pauser,
         address _rescuer
     ) external initializer {
+        require(_owner != address(0), "Zero address");
+        require(_masterMinter != _owner, "Master minter must differ from owner");
         name = _name;
         symbol = _symbol;
         decimals = _decimals;
@@ -234,6 +249,8 @@ contract ${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token is Initializable {
 
     // --- Minting & Burning Gateway ---
     function configureMinter(address minter, uint256 minterAllowedAmount) external onlyMasterMinter returns (bool) {
+        require(minter != address(0), "Zero address");
+        require(minter != masterMinter && minter != owner, "Minter must be a separate key");
         minters[minter] = true;
         minterAllowed[minter] = minterAllowedAmount;
         emit MinterConfigured(minter, minterAllowedAmount);
@@ -368,6 +385,7 @@ contract ${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token is Initializable {
 
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
+        require(pendingOwner != masterMinter, "Owner must differ from master minter");
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
@@ -375,33 +393,49 @@ contract ${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token is Initializable {
 
     function setMasterMinter(address newMasterMinter) external onlyOwner {
         require(newMasterMinter != address(0), "Zero address");
+        require(newMasterMinter != owner, "Master minter must differ from owner");
         masterMinter = newMasterMinter;
         emit MasterMinterChanged(newMasterMinter);
     }
 
+    ${enableBlacklist ? `
     function setBlacklister(address newBlacklister) external onlyOwner {
         require(newBlacklister != address(0), "Zero address");
         emit RoleChanged("blacklister", blacklister, newBlacklister);
         blacklister = newBlacklister;
-    }
-
+    }` : ''}
+    ${enablePause ? `
     function setPauser(address newPauser) external onlyOwner {
         require(newPauser != address(0), "Zero address");
         emit RoleChanged("pauser", pauser, newPauser);
         pauser = newPauser;
-    }
-
+    }` : ''}
+    ${enableRescuer ? `
     function setRescuer(address newRescuer) external onlyOwner {
         require(newRescuer != address(0), "Zero address");
         emit RoleChanged("rescuer", rescuer, newRescuer);
         rescuer = newRescuer;
-    }
+    }` : ''}
 }
 `;
   }
 
+  /** Text that is safe inside a Solidity comment or string literal. */
+  static safeText(v) {
+    // Whitelist: letters, digits, space and . , & ( ) ' - _  (no * / " ` $ { } ; or line breaks)
+    return String(v).replace(/[^A-Za-z0-9 .,&()'\-_]/g, " ").replace(/\s+/g, " ").trim().slice(0, 64) || "Token";
+  }
+
+  /** A valid Solidity identifier built from a symbol (letters/digits, must start with a letter). */
+  static identifier(symbol) {
+    const id = String(symbol).replace(/[^a-zA-Z0-9]/g, "");
+    return /^[A-Za-z]/.test(id) ? id : "T" + id;
+  }
+
   static generateDeploymentScript(config) {
-    const { name = "Institutional Stablecoin", symbol = "ISTB", decimals = 6 } = config;
+    const name = StablecoinForge.safeText(config.name ?? "Institutional Stablecoin");
+    const symbol = StablecoinForge.safeText(config.symbol ?? "ISTB").slice(0, 11);
+    const decimals = Number.isInteger(config.decimals) ? config.decimals : 6;
     return `// Hardhat / Ethers Deployment Script for ${symbol}
 const { ethers, upgrades } = require("hardhat");
 
@@ -410,7 +444,7 @@ async function main() {
   console.log("Deploying ${symbol} with deployer:", deployer.address);
 
   // Deploy Implementation + Transparent Upgradeable Proxy
-  const Token = await ethers.getContractFactory("${symbol.replace(/[^a-zA-Z0-9]/g, '')}Token");
+  const Token = await ethers.getContractFactory("${StablecoinForge.identifier(symbol)}Token");
   
   const token = await upgrades.deployProxy(
     Token,

@@ -11,6 +11,9 @@ pragma solidity ^0.8.24;
  *      - v1 declared owner/pendingOwner but had no way to transfer ownership or replace any role, so
  *        a compromised blacklister, pauser, master minter or rescuer key could never be revoked.
  *        Added two-step ownership and owner-only role setters; implemented the rescuer role.
+ *      Revision 2026-11-10b (after failure-path review): implementation locked at construction (initialise
+ *      only through the proxy constructor); separation of duties: the master minter cannot be the owner,
+ *      and neither can be a minter, so no single key can grant itself a quota.
  *      Properties exercised in test-sol/RolesAndQuotas.t.sol.
  */
 
@@ -35,6 +38,11 @@ abstract contract Initializable {
             _initializing = false;
             emit Initialized(1);
         }
+    }
+
+    /// Locks the implementation so only a proxy, initialised atomically, can be used.
+    function _disableInitializers() internal {
+        _initialized = type(uint8).max;
     }
 }
 
@@ -115,6 +123,10 @@ contract HolyGrailUSD is Initializable {
         _;
     }
 
+    constructor() {
+        _disableInitializers();
+    }
+
     function initialize(
         string memory _name,
         string memory _symbol,
@@ -125,6 +137,8 @@ contract HolyGrailUSD is Initializable {
         address _pauser,
         address _rescuer
     ) external initializer {
+        require(_owner != address(0), "Zero address");
+        require(_masterMinter != _owner, "Master minter must differ from owner");
         name = _name;
         symbol = _symbol;
         decimals = _decimals;
@@ -215,6 +229,8 @@ contract HolyGrailUSD is Initializable {
     }
 
     function configureMinter(address minter, uint256 minterAllowedAmount) external onlyMasterMinter returns (bool) {
+        require(minter != address(0), "Zero address");
+        require(minter != masterMinter && minter != owner, "Minter must be a separate key");
         minters[minter] = true;
         minterAllowed[minter] = minterAllowedAmount;
         emit MinterConfigured(minter, minterAllowedAmount);
@@ -323,6 +339,7 @@ contract HolyGrailUSD is Initializable {
 
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
+        require(pendingOwner != masterMinter, "Owner must differ from master minter");
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
@@ -330,6 +347,7 @@ contract HolyGrailUSD is Initializable {
 
     function setMasterMinter(address newMasterMinter) external onlyOwner {
         require(newMasterMinter != address(0), "Zero address");
+        require(newMasterMinter != owner, "Master minter must differ from owner");
         masterMinter = newMasterMinter;
         emit MasterMinterChanged(newMasterMinter);
     }

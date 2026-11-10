@@ -4,6 +4,7 @@ pragma solidity ^0.8.24;
 import "forge-std/Test.sol";
 import "../public/contracts/HolyGrailStablecoin.sol";
 import "../public/contracts/InstitutionalSettlementDollar.sol";
+import "../public/contracts/TransparentUpgradeableProxy.sol";
 
 contract MockReserveOracle {
     bool public ok = true;
@@ -24,8 +25,31 @@ contract HolyGrailRolesTest is Test {
     address fresh = address(0xF4E5);
 
     function setUp() public {
-        t = new HolyGrailUSD();
-        t.initialize("HolyGrail USD", "HGUSD", 6, owner, mm, bl, pauser, rescuer);
+        HolyGrailUSD logic = new HolyGrailUSD();
+        bytes memory init = abi.encodeCall(HolyGrailUSD.initialize, ("HolyGrail USD", "HGUSD", 6, owner, mm, bl, pauser, rescuer));
+        t = HolyGrailUSD(address(new TransparentUpgradeableProxy(address(logic), address(0xAD), init)));
+    }
+
+    function test_implementationCannotBeInitializedDirectly() public {
+        HolyGrailUSD logic = new HolyGrailUSD();
+        vm.prank(mallory);
+        vm.expectRevert(bytes("Initializable: contract is already initialized"));
+        logic.initialize("X", "X", 6, mallory, fresh, mallory, mallory, mallory);
+    }
+
+    function test_noKeyCanGrantItselfAQuota() public {
+        vm.prank(mm);
+        vm.expectRevert(bytes("Minter must be a separate key"));
+        t.configureMinter(mm, 1e30);
+        vm.prank(mm);
+        vm.expectRevert(bytes("Minter must be a separate key"));
+        t.configureMinter(owner, 1e30);
+        vm.prank(owner);
+        vm.expectRevert(bytes("Caller is not master minter"));
+        t.configureMinter(owner, 1e30);
+        vm.prank(owner);
+        vm.expectRevert(bytes("Master minter must differ from owner"));
+        t.setMasterMinter(owner);
     }
 
     function test_compromisedBlacklisterCanBeReplaced() public {
@@ -98,6 +122,20 @@ contract InstitutionalSettlementDollarQuotaTest is Test {
         t = new InstitutionalSettlementDollar(owner, mm, address(0xC0), address(0xD0), address(oracle));
         vm.prank(mm);
         t.configureMinter(minter, 100e6);
+    }
+
+    /// Review I-2c: the owner must not be able to grant itself a quota and mint to the reserve cap.
+    function test_reviewI2c_ownerCannotSelfAssignQuota() public {
+        vm.prank(owner);
+        vm.expectRevert(bytes("Minter: unauthorized"));
+        t.configureMinter(owner, 10_000_000e6);
+        vm.prank(mm);
+        vm.expectRevert(bytes("Minter must be a separate key"));
+        t.configureMinter(mm, 10_000_000e6);
+        vm.prank(mm);
+        vm.expectRevert(bytes("Minter must be a separate key"));
+        t.configureMinter(owner, 10_000_000e6);
+        assertEq(t.balanceOf(owner), 0);
     }
 
     function test_ownerCannotMintOutsideQuota() public {

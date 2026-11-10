@@ -32,6 +32,11 @@ abstract contract Initializable {
             emit Initialized(1);
         }
     }
+
+    /// Locks the implementation so only a proxy, initialised atomically, can be used.
+    function _disableInitializers() internal {
+        _initialized = type(uint8).max;
+    }
 }
 
 library Address {
@@ -97,6 +102,10 @@ contract RMDXToken is Initializable {
 
     
 
+    constructor() {
+        _disableInitializers();
+    }
+
     /**
      * @notice Proxy Initializer (Replaces constructor for upgradeable proxies)
      */
@@ -110,6 +119,8 @@ contract RMDXToken is Initializable {
         address _pauser,
         address _rescuer
     ) external initializer {
+        require(_owner != address(0), "Zero address");
+        require(_masterMinter != _owner, "Master minter must differ from owner");
         name = _name;
         symbol = _symbol;
         decimals = _decimals;
@@ -191,6 +202,8 @@ contract RMDXToken is Initializable {
 
     // --- Minting & Burning Gateway ---
     function configureMinter(address minter, uint256 minterAllowedAmount) external onlyMasterMinter returns (bool) {
+        require(minter != address(0), "Zero address");
+        require(minter != masterMinter && minter != owner, "Minter must be a separate key");
         minters[minter] = true;
         minterAllowed[minter] = minterAllowedAmount;
         emit MinterConfigured(minter, minterAllowedAmount);
@@ -252,6 +265,7 @@ contract RMDXToken is Initializable {
 
     function acceptOwnership() external {
         require(msg.sender == pendingOwner, "Caller is not pending owner");
+        require(pendingOwner != masterMinter, "Owner must differ from master minter");
         emit OwnershipTransferred(owner, pendingOwner);
         owner = pendingOwner;
         pendingOwner = address(0);
@@ -259,25 +273,12 @@ contract RMDXToken is Initializable {
 
     function setMasterMinter(address newMasterMinter) external onlyOwner {
         require(newMasterMinter != address(0), "Zero address");
+        require(newMasterMinter != owner, "Master minter must differ from owner");
         masterMinter = newMasterMinter;
         emit MasterMinterChanged(newMasterMinter);
     }
 
-    function setBlacklister(address newBlacklister) external onlyOwner {
-        require(newBlacklister != address(0), "Zero address");
-        emit RoleChanged("blacklister", blacklister, newBlacklister);
-        blacklister = newBlacklister;
-    }
-
-    function setPauser(address newPauser) external onlyOwner {
-        require(newPauser != address(0), "Zero address");
-        emit RoleChanged("pauser", pauser, newPauser);
-        pauser = newPauser;
-    }
-
-    function setRescuer(address newRescuer) external onlyOwner {
-        require(newRescuer != address(0), "Zero address");
-        emit RoleChanged("rescuer", rescuer, newRescuer);
-        rescuer = newRescuer;
-    }
+    
+    
+    
 }

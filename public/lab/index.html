@@ -619,7 +619,7 @@
             </div>
             <div class="card" style="border-top: 3px solid var(--accent-purple);">
               <div class="card-header"><div class="card-title">Q-USD · Quantum Shielded Dollar</div><span class="badge badge-purple">Source published</span></div>
-              <p class="uk-p">Adds an opt-in hash-based second factor on top of normal signatures: once an account registers a commitment, it can only move funds by revealing a one-time pre-image that rotates to the next commitment (Lamport-style), and plain transfers and approvals are refused for it. Owner recovery if ECDSA is broken is a two-step commit-reveal with a block delay, so a pre-image seen in the mempool cannot be used to front-run it. Revised 10 Nov 2026 after review; 13 published tests. NIST ML-DSA signatures are on the roadmap. Not yet deployed.</p>
+              <p class="uk-p">Adds an opt-in hash-based second factor on top of normal signatures. Once an account registers a commitment, plain transfers, approvals and burns are refused for it; funds move only by commit-reveal: an opaque commitment binding destination, amount, one-time pre-image and next commitment, revealed at least 20 blocks later from any address. An attacker who can forge the account's ECDSA signatures and sees the pre-image in the mempool can neither redirect the transfer nor cancel it. Owner recovery uses the same commit-reveal pattern and resets all roles. Revised 10 Nov 2026 after two reviews; 25 published tests. Unaudited. NIST ML-DSA signatures are on the roadmap. Not yet deployed.</p>
               <a href="/contracts/QuantumShieldedDollar.sol" target="_blank">Read the source →</a>
             </div>
             <div class="card" style="border-top: 3px solid var(--accent-amber);">
