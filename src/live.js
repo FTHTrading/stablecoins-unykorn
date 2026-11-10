@@ -113,10 +113,15 @@ async function withLastGood(kv, key, live, error, nowMs) {
   return { error, stale: false, lastVerifiedAt: null };
 }
 
+const validatedLedgerAnswer = (r) =>
+  Number.isInteger(r.ledger_index) &&
+  (r.validated === true || (r.validated === undefined && r.status === "success" && typeof r.ledger_hash === "string" && /^[0-9A-Fa-f]{64}$/.test(r.ledger_hash)));
+
 async function readXrplAccount(deps) {
   const [gb, ai] = await Promise.all([
-    // Only a validated ledger answer with a numeric index counts; anything else asks the next node.
-    xrplCall("gateway_balances", { account: ISSUER, ledger_index: "validated" }, { ...deps, accept: (r) => r.validated === true && Number.isInteger(r.ledger_index) }),
+    // Only a validated-ledger answer counts; anything else asks the next node. Ripple's s1/s2 omit
+    // `validated` on gateway_balances but return the validated ledger's hash and index.
+    xrplCall("gateway_balances", { account: ISSUER, ledger_index: "validated" }, { ...deps, accept: validatedLedgerAnswer }),
     xrplCall("account_info", { account: ISSUER, ledger_index: "validated" }, { ...deps, accept: (r) => r.validated === true && !!r.account_data }),
   ]);
   if (!gb || gb.error) return null;

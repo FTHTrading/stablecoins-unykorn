@@ -198,3 +198,14 @@ test("evmCall rejects malformed answers (wrong type) and moves to the next node"
   const h = fakeFetch(() => ({ jsonrpc: "2.0", id: 1, result: "0x1" }));
   assert.equal(await evmCall("eth_getTransactionReceipt", ["0xabc"], { fetch: h }), null, "receipt must be an object");
 });
+
+test("pilot: accepts Ripple s1/s2 gateway_balances shape (no `validated`, has ledger_hash) and still rejects unvalidated answers", async () => {
+  const rippleGB = { result: { obligations: { AET: "50010" }, account: "r", ledger_index: 108233191, ledger_hash: "A".repeat(64), status: "success" } };
+  const f = fakeFetch((u, b) => (isXrpl(u) ? (b.method === "gateway_balances" ? rippleGB : ISSUER_OK.account_info) : evmOk(b)));
+  const p = await pilot({ fetch: f, kv: memKV(), now: () => 0 });
+  assert.equal(p.xrpl.obligations, 50010);
+  const g = fakeFetch((u, b) => (isXrpl(u) ? (b.method === "gateway_balances" ? { result: { ...rippleGB.result, validated: false } } : ISSUER_OK.account_info) : evmOk(b)));
+  assert.equal((await pilot({ fetch: g, kv: memKV(), now: () => 0 })).xrpl.obligations, null);
+  const h = fakeFetch((u, b) => (isXrpl(u) ? (b.method === "gateway_balances" ? { result: { ...rippleGB.result, ledger_hash: undefined } } : ISSUER_OK.account_info) : evmOk(b)));
+  assert.equal((await pilot({ fetch: h, kv: memKV(), now: () => 0 })).xrpl.obligations, null);
+});
