@@ -9,12 +9,14 @@
 //   4. Account state (obligations, supply) keeps a last-good copy in KV, written at most
 //      every 15 minutes, served marked stale with lastVerifiedAt during an outage.
 
-// Endpoint order checked 2026-11-10 from a clean client:
-//   XRPL tx/account reads: xrpl.ws, xrplcluster.com and xrpl.link all returned tesSUCCESS.
-//   Polygon receipts: drpc.org answered; 1rpc.io returns null for old receipts; publicnode
-//   refuses receipts ("archive requests"); polygon-rpc.com is dead ("tenant disabled").
-export const XRPL_RPC = ["https://xrpl.ws/", "https://xrplcluster.com/", "https://xrpl.link/"];
-export const POLYGON_RPC = ["https://polygon.drpc.org", "https://1rpc.io/matic", "https://polygon-bor-rpc.publicnode.com"];
+// Endpoint order checked 2026-11-10 FROM THE CLOUDFLARE EDGE (wrangler dev --remote probe):
+//   XRPL: s2/s1.ripple.com:51234 answer with validated data. xrpl.ws, xrplcluster.com and xrpl.link
+//   are one cluster whose per-IP hourly quota is exhausted by Cloudflare's shared egress
+//   ("slowDown: units quota 500000 per 3600s"), so they are last-resort only.
+//   Polygon receipts: drpc.org and the public QuickNode endpoint answer; 1rpc.io hits a plan limit
+//   (and returns null for old receipts); publicnode returns 429 / refuses archive reads.
+export const XRPL_RPC = ["https://s2.ripple.com:51234/", "https://s1.ripple.com:51234/", "https://xrpl.ws/", "https://xrplcluster.com/", "https://xrpl.link/"];
+export const POLYGON_RPC = ["https://polygon.drpc.org", "https://rpc-mainnet.matic.quiknode.pro", "https://1rpc.io/matic", "https://polygon-bor-rpc.publicnode.com"];
 
 export const ISSUER = "rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr";
 export const TOKEN = "0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481";
