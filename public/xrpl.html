@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issuing Stablecoins on the XRP Ledger | XRPL Stables</title>
+<meta name="description" content="XRPL issuer features: trust lines, RequireAuth, freeze, clawback, MPTokens, credentials, and reference account topology.">
+<meta property="og:title" content="Issuing Stablecoins on the XRP Ledger | XRPL Stables">
+<meta property="og:description" content="XRPL issuer features: trust lines, RequireAuth, freeze, clawback, MPTokens, credentials, and reference account topology.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/xrpl">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/xrpl">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=pf00nUIWGz0cX1kMZCrlUNAOtlsjF8hw_In_t03IhPM-1794282587.3990643-1.2.1.1-Qq5.DeTx0Ng2Xdcc3FIFUwklg.ZeoBQ5iDn.qgN4ifOwUAg.UMyr1gj64u0G0rap" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure Reference, Developer Hub &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow">XRP Ledger</div>
+  <h1>Issuing stablecoins on the XRP Ledger.</h1>
+  <p>XRPL builds issuance, compliance controls and exchange into the protocol itself, with no custom smart contract. That shrinks the audit surface, and it means configuration choices made on day one are often permanent.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="kpis">
+    <div class="stat"><div class="v">$2.35B</div><div class="l">RLUSD market cap (16 Sep 2026)</div></div>
+    <div class="stat"><div class="v">3–5 s</div><div class="l">Typical ledger close to finality</div></div>
+    <div class="stat"><div class="v">Native</div><div class="l">DEX, AMM, escrow, freeze, clawback</div></div>
+    <div class="stat"><div class="v">94</div><div class="l">Amendments enabled on mainnet</div></div>
+  </div>
+  <p class="src" style="margin-top:10px">Sources: <a href="https://stablecoinbeat.com/tracker/">Stablecoinbeat</a>; <a href="https://xrpldashboard.com/amendments">xrpldashboard.com amendments</a> (16 Sep 2026).</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><h4>Stablecoins on XRPL</h4><h2>Who is issuing</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Token</th><th>Issuer</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RLUSD</strong></td><td>Ripple (NYDFS trust company)</td><td>Issued on XRPL and Ethereum. OCC conditional charter (Dec 2025), Japan FSA electronic payment instrument (Jun 2026), DFSA approval, and a Luxembourg MiCA CASP licence.</td></tr>
+      <tr><td><strong>USDC</strong></td><td>Circle</td><td>Native USDC on XRPL, announced June 2025.</td></tr>
+      <tr><td><strong>EURCV</strong></td><td>SG-Forge (Société Générale)</td><td>Euro stablecoin, with 10M of ~172M supply on XRPL.</td></tr>
+      <tr><td><strong>EURØP</strong></td><td>Schuman Financial</td><td>MiCA-oriented euro token.</td></tr>
+      <tr><td><strong>USDB</strong></td><td>Braza Group</td><td>Dollar token backed by US and Brazilian government bonds.</td></tr>
+      <tr><td><strong>XSGD</strong></td><td>StraitsX</td><td>Singapore-dollar stablecoin.</td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin-top:10px">Sources: <a href="https://ripple.com/insights/the-rise-of-global-stablecoins-on-the-xrpl/">Ripple</a>, <a href="https://app.rwa.xyz/assets/EURCV">rwa.xyz</a>, <a href="https://stablecoininsider.org/rlusd-q2-2026-report-supply-growth-regulatory-wins-and-a-three-jurisdiction-footprint/">Stablecoin Insider</a>.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>Issuer toolkit</h4><h2>Protocol features an issuer configures</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th style="width:22%">Feature</th><th>What it does</th><th style="width:26%">Issuer guidance</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Trust lines</strong></td><td>Holders explicitly opt in to hold the token. Balances are the issuer's obligations to the holder.</td><td>Set <code>DefaultRipple</code> on the issuer so holders can pay each other.</td></tr>
+    <tr><td><strong>RequireAuth</strong></td><td>The issuer must approve each trust line before it can hold the token.</td><td>For permissioned coins. It must be set while the issuer has no trust lines.</td></tr>
+    <tr><td><strong>Freeze / Global Freeze</strong></td><td>Freeze a single holder's trust line, or all of them.</td><td>Never set <code>NoFreeze</code> on a regulated coin, because it is irreversible.</td></tr>
+    <tr><td><strong>Clawback</strong></td><td>The issuer can recover tokens from a holder, for court orders or sanctions.</td><td><code>AllowTrustLineClawback</code> can only be enabled on an account with no trust lines or other owned objects, so plan for it before the first issuance.</td></tr>
+    <tr><td><strong>Transfer fee &amp; tick size</strong></td><td>Optional fee on holder-to-holder transfers, and price precision on the DEX.</td><td>Most payment stablecoins set no transfer fee.</td></tr>
+    <tr><td><strong>MPTokens (XLS-33)</strong></td><td>Multi-purpose tokens: a lighter-weight fungible token model with issuer-defined flags and metadata.</td><td>Amendment <code>MPTokensV1</code> is enabled. Evaluate it for new issuances.</td></tr>
+    <tr><td><strong>Credentials (XLS-70) &amp; Permissioned Domains (XLS-80)</strong></td><td>On-ledger attestations from trusted issuers, used to restrict who can access a domain or the permissioned DEX.</td><td>Enabled. Supports KYC-gated liquidity venues.</td></tr>
+    <tr><td><strong>AMM &amp; DEX</strong></td><td>Native order book and automated market maker, with AMMClawback support.</td><td>Seed liquidity from the operational wallet, not the issuer.</td></tr>
+    <tr><td><strong>Token Escrow · Price Oracle</strong></td><td>Time- or condition-locked token escrow, and on-ledger price feeds.</td><td>Enabled. Useful for settlement windows and collateral workflows.</td></tr>
+    <tr><td><strong>Vaults &amp; Lending (XLS-65/66) · Batch</strong></td><td>Single-asset vaults, a native lending protocol, and atomic transaction batches.</td><td><span class="tag warn">Voting</span> Not yet enabled on mainnet as of mid-Sep 2026.</td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin-top:10px">Amendment status per <a href="https://xrpldashboard.com/amendments">xrpldashboard.com</a> and <a href="https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-feb2026">xrpl.org</a>. Confirm on <a href="https://xrpl.org/resources/known-amendments">xrpl.org known amendments</a> before production.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><h4>Reference topology</h4><h2>Account architecture for an XRPL issuer</h2></div>
+  <div class="diagram"><svg viewBox="0 0 1100 260" role="img" aria-label="XRPL issuer account topology">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="box acc" x="30" y="80" width="230" height="100" rx="8"/><text x="145" y="118" text-anchor="middle" font-weight="600">Issuer (cold)</text><text class="sub" x="145" y="138" text-anchor="middle">DefaultRipple · Clawback · RequireAuth?</text><text class="sub" x="145" y="156" text-anchor="middle">master key disabled · multisig signers</text>
+    <rect class="box" x="400" y="30" width="230" height="90" rx="8"/><text x="515" y="66" text-anchor="middle" font-weight="600">Operational (hot)</text><text class="sub" x="515" y="86" text-anchor="middle">treasury float · HSM regular key</text>
+    <rect class="box" x="400" y="150" width="230" height="90" rx="8"/><text x="515" y="186" text-anchor="middle" font-weight="600">Standby wallet</text><text class="sub" x="515" y="206" text-anchor="middle">refills hot wallet · offline</text>
+    <rect class="box" x="790" y="30" width="270" height="90" rx="8"/><text x="925" y="66" text-anchor="middle" font-weight="600">Customers &amp; exchanges</text><text class="sub" x="925" y="86" text-anchor="middle">trust lines to issuer · authorized</text>
+    <rect class="box" x="790" y="150" width="270" height="90" rx="8"/><text x="925" y="186" text-anchor="middle" font-weight="600">DEX / AMM pools</text><text class="sub" x="925" y="206" text-anchor="middle">permissioned domain optional</text>
+    <path class="arrow" d="M260,120 C330,120 330,75 398,75"/><text class="sub" x="300" y="92">issue</text>
+    <path class="arrow" d="M260,140 C330,140 330,195 398,195"/>
+    <path class="arrow" d="M630,75 H788"/><text class="sub" x="708" y="66" text-anchor="middle">payments</text>
+    <path class="arrow" d="M630,100 C710,110 710,180 788,190"/>
+    <path class="arrow" d="M515,150 V122"/>
+  </svg></div>
+  <p style="margin-top:16px">Holding tokens on the issuer account is impossible by design: every payment out of the issuer creates new supply, and every payment back to it is redeemed. Day-to-day payments should come from an operational wallet so the issuer key can stay offline.</p>
+  <p><a class="btn btn-ghost" href="/docs/#xrpl-issue">Step-by-step XRPL issuance code →</a></p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+</body></html>

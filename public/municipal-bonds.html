@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Municipal Bonds &amp; Instant Settlement | UnyKorn Stablecoins</title>
+<meta name="description" content="How a city bond can be recorded on a ledger and settled delivery-versus-payment against a stablecoin in seconds, with coupons paid automatically.">
+<meta property="og:title" content="Municipal Bonds &amp; Instant Settlement | UnyKorn Stablecoins">
+<meta property="og:description" content="How a city bond can be recorded on a ledger and settled delivery-versus-payment against a stablecoin in seconds, with coupons paid automatically.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/municipal-bonds">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/municipal-bonds">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=93Vg1mvFqLpCDQ4BXBrrJXhhfDgGGRldnfrq1DYHkXM-1794282587.6911077-1.2.1.1-olxy4u2aQuvv5zwyhRyUo5R0xBgcgbcIsDZCwrVoC6gYe2_kQyzAxcEciQugRpwT" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure, Municipal Settlement, x402 &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow">Municipal bonds · delivery versus payment · sandbox</div>
+  <h1>City bonds that settle in seconds, not days.</h1>
+  <p>A bond recorded on a ledger can swap against a stablecoin in one atomic step: the investor gets the bond and the city gets the cash, or neither happens. Coupons then pay out automatically.</p>
+  <div class="btnrow"><a class="btn btn-primary" href="#simulator">Run the settlement</a><a class="btn btn-ghost" href="/register?type=municipality">Talk to us about an issue</a></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>Today vs. on-ledger</h4><h2>Same bond, same rules, faster rails.</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Step</th><th>How it works today</th><th>On a ledger with stablecoins</th></tr></thead>
+    <tbody>
+      <tr><td>Settlement</td><td>T+1 through DTC after the trade</td><td>Seconds, delivery versus payment in one transaction</td></tr>
+      <tr><td>Ownership record</td><td>Book-entry at DTC and dealer ledgers</td><td>Registrar-controlled token, mirrored to the official record</td></tr>
+      <tr><td>Coupon payments</td><td>Paying agent, then DTC, then brokers, then investors</td><td>Paid in stablecoin straight to holders on the due date</td></tr>
+      <tr><td>Disclosure</td><td>Filed on MSRB EMMA</td><td>Still filed on EMMA, with a document hash anchored on-chain</td></tr>
+      <tr><td>Who is involved</td><td>Issuer, underwriter, bond counsel, municipal advisor, paying agent</td><td>The same parties. UnyKorn provides the ledger and settlement software</td></tr>
+    </tbody></table></div>
+  <p class="notice" style="margin-top:18px"><strong>Rules still apply.</strong> Municipal bonds are exempt from SEC registration but not from anti-fraud rules, Rule 15c2-12 disclosure, or MSRB dealer rules. They are sold through registered dealers. Nothing on this page is an offer of any bond.</p>
+</div></section>
+
+<section class="block alt" id="simulator"><div class="wrap">
+  <div class="section-head"><h4>Settlement simulator · sandbox</h4><h2>Buy a demo bond with a stablecoin.</h2>
+  <p>The bond below is fictional and exists only in this demo.</p></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card form">
+      <div class="receipt"><b>Demo City Resilience Bond 2036</b><br>Coupon 4.10% · semiannual · $5,000 per bond · matures Oct 1, 2036 · SANDBOX</div>
+      <div class="row2">
+        <div><label for="inv">Investor</label><input id="inv" value="Biscayne Credit Fund (demo)"></div>
+        <div><label for="qty">Bonds</label><input id="qty" type="number" min="1" max="10000" value="20"></div>
+      </div>
+      <div><label>Pay with</label>
+        <div class="picks" id="ccy">
+          <button class="pick" aria-pressed="true" data-v="USDC"><b>USDC</b><span>Regulated stablecoin</span></button>
+          <button class="pick" aria-pressed="false" data-v="AET-USD"><b>AET-USD</b><span>UnyKorn pilot</span></button>
+          <button class="pick" aria-pressed="false" data-v="Partner USD"><b>Partner USD</b><span>Issuer white-label</span></button>
+        </div></div>
+      <p class="mini" id="cost"></p>
+      <button class="btn btn-primary" id="dvp">Settle delivery versus payment</button>
+    </div>
+    <div class="card">
+      <h3>Settlement</h3>
+      <ul class="checks" id="legs">
+        <li><span class="dot"></span>Investor is on the approved holder list</li>
+        <li><span class="dot"></span>Stablecoin locked in escrow</li>
+        <li><span class="dot"></span>Bonds locked by the registrar</li>
+        <li><span class="dot"></span>Atomic swap: both legs move together</li>
+        <li><span class="dot"></span>Official record updated, receipt issued</li>
+      </ul>
+      <div class="receipt" id="dvpRec" style="margin-top:14px" hidden></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Coupons paid automatically</h3>
+    <div class="table-wrap"><table><thead><tr><th>Payment date</th><th>Paid to</th><th style="text-align:right">Amount</th></tr></thead><tbody id="cpn"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card embed-card">
+  <div><h3>Planning a bond issue or a pilot?</h3><p class="mini" style="margin:0">Cities, issuers, advisors and dealers can register for a sandbox walkthrough.</p></div>
+  <a class="btn btn-primary" href="/register?type=municipality">Register</a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const PAR = 5000, RATE = 0.041;
+  const ccyEl = $("ccy"); ccyEl.addEventListener("click", e => { const c = e.target.closest(".pick"); if (!c) return; e.preventDefault(); ccyEl.querySelectorAll(".pick").forEach(x => x.setAttribute("aria-pressed", String(x === c))); upd(); });
+  const ccy = () => ccyEl.querySelector('[aria-pressed="true"]').dataset.v;
+  const qty = () => Math.max(1, Math.min(10000, Math.floor(Number($("qty").value) || 1)));
+  function upd() {
+    const q = qty(), total = q * PAR, c = total * RATE / 2;
+    $("cost").textContent = q + " bonds × $5,000 = " + fmt(total) + " in " + ccy() + ".";
+    const tb = $("cpn"); tb.textContent = "";
+    const dates = ["Apr 1, 2027", "Oct 1, 2027", "Apr 1, 2028", "Oct 1, 2028"];
+    dates.forEach(d => { const tr = document.createElement("tr"); [d, $("inv").value || "Investor", fmt(c) + " " + ccy()].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i === 2) td.className = "num"; tr.append(td); }); tb.append(tr); });
+  }
+  $("qty").addEventListener("input", upd); $("inv").addEventListener("input", upd); upd();
+  const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  $("dvp").addEventListener("click", async () => {
+    const b = $("dvp"); b.disabled = true; const t0 = performance.now();
+    const lis = [...$("legs").children]; lis.forEach(l => l.className = ""); $("dvpRec").hidden = true;
+    for (const l of lis) { l.className = "run"; await sleep(550); l.className = "pass"; }
+    const secs = ((performance.now() - t0) / 1000).toFixed(1), at = new Date().toISOString(), q = qty();
+    const h = await sha(["dvp", $("inv").value, q, ccy(), at].join("|"));
+    const r = $("dvpRec"); r.hidden = false; r.textContent = "";
+    [["Settled in", secs + " seconds (vs T+1 today)"], ["Investor received", q + " × Demo City Resilience Bond 2036"], ["City received", fmt(q * PAR) + " " + ccy()], ["Final at", at], ["Receipt", h]]
+      .forEach(([k, v]) => { const d = document.createElement("div"), s = document.createElement("b"); s.textContent = k + ": "; d.append(s, document.createTextNode(v)); r.append(d); });
+    b.disabled = false;
+  });
+})();
+
+</script>
+</body></html>

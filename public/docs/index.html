@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Documentation | XRPL Stables</title>
+<meta name="description" content="Code for XRPL and EVM stablecoin issuance, reserve-gated minting, HTTP 402 payments, ISO 20022 and the public REST API.">
+<meta property="og:title" content="Developer Documentation | XRPL Stables">
+<meta property="og:description" content="Code for XRPL and EVM stablecoin issuance, reserve-gated minting, HTTP 402 payments, ISO 20022 and the public REST API.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/docs/">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/docs/">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=3RFjtj99rf_ubRvuXgOELwky465DG1.p0uw48mTlwdY-1794282587.49946-1.2.1.1-PWMtCNHQ3Ib7OrjnRXGgzYl4WnR6Qd3qOUtfS9aDGw8bPzNTlgJZvuX0AgYOU4jE" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure Reference, Developer Hub &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero" style="padding-bottom:28px"><div class="wrap">
+  <div class="eyebrow">Developer documentation</div>
+  <h1>Build stablecoin infrastructure.</h1>
+  <p>Working reference code for XRPL and EVM issuance, compliance controls, reserve-gated minting, HTTP 402 payments and ISO 20022, plus the public REST API behind this site.</p>
+</div></section>
+<div class="wrap docs">
+<aside>
+  <h4>Getting started</h4>
+  <a href="#overview">Overview</a><a href="#quickstart">Quickstart</a>
+  <h4>XRP Ledger</h4>
+  <a href="#xrpl-issue">Issue a token</a><a href="#xrpl-controls">Freeze, auth &amp; clawback</a><a href="#xrpl-monitor">Monitor supply</a>
+  <h4>EVM</h4>
+  <a href="#evm-roles">Deploy &amp; assign roles</a><a href="#evm-por">Reserve-gated minting</a>
+  <h4>Payments &amp; banking</h4>
+  <a href="#x402">HTTP 402 payments</a><a href="#iso">ISO 20022 mapping</a>
+  <h4>Miami &amp; municipal</h4>
+  <a href="#register-api">Register &amp; sandbox keys</a><a href="#mia-api">MIA by VIA data</a><a href="#muni">Municipal bond settlement</a>
+  <h4>Reference</h4>
+  <a href="#api">REST API</a><a href="#security">Security checklist</a>
+</aside>
+<article>
+
+<section id="overview"><h2>Overview</h2>
+<p>These docs follow the architecture described in <a href="/how-stablecoins-work">How Stablecoins Work</a>. Code targets <strong>xrpl.js v4+</strong>, <strong>ethers v6</strong> and <strong>Solidity ^0.8.24</strong>. The XRPL examples use Testnet. Change the endpoint only after completing the <a href="#security">security checklist</a>.</p>
+<p class="notice"><strong>Keys.</strong> Never hard-code seeds or private keys. Examples read them from environment variables. In production, issuer and admin keys belong in HSMs or multisig custody, never on application servers.</p>
+</section>
+
+<section id="quickstart"><h2>Quickstart</h2>
+<p>The public API needs no authentication. Start by reading live pilot telemetry:</p>
+<pre><code>curl https://stablecoins.unykorn.ai/api/pilot</code></pre><pre><code>{
+  &quot;xrpl&quot;:    { &quot;issuer&quot;: &quot;rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr&quot;, &quot;currency&quot;: &quot;AET&quot;,
+               &quot;obligations&quot;: 50010, &quot;ledgerIndex&quot;: 107045078, &quot;flags&quot;: { &quot;defaultRipple&quot;: true, ... } },
+  &quot;polygon&quot;: { &quot;token&quot;: &quot;0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481&quot;,
+               &quot;totalSupply&quot;: 50010, &quot;decimals&quot;: 6, &quot;blockNumber&quot;: 76543210 },
+  &quot;status&quot;: &quot;PILOT_NOT_A_REGULATED_STABLECOIN&quot;,
+  &quot;fetchedAt&quot;: &quot;2026-09-17T12:00:00.000Z&quot;
+}</code></pre>
+<p>Install the SDKs used below:</p><pre><code>npm install xrpl ethers</code></pre>
+</section>
+
+<section id="xrpl-issue"><h2>Issue a token on XRPL</h2>
+<p>XRPL issuance takes four transactions: configure the issuer, have the holder open a trust line, authorize the line if required, and pay from the issuer. The issuer's outstanding balance is the circulating supply.</p>
+<h3>1 · Configure the issuer (before any trust lines exist)</h3>
+<pre><code>import xrpl from &quot;xrpl&quot;;
+
+const client = new xrpl.Client(&quot;wss://s.altnet.rippletest.net:51233&quot;);
+await client.connect();
+const issuer = xrpl.Wallet.fromSeed(process.env.ISSUER_SEED);
+const { AccountSetAsfFlags } = xrpl;
+
+// Clawback MUST be enabled while the issuer has no trust lines or other objects.
+for (const flag of [
+  AccountSetAsfFlags.asfAllowTrustLineClawback,
+  AccountSetAsfFlags.asfRequireAuth,        // permissioned distribution (optional)
+  AccountSetAsfFlags.asfDefaultRipple,      // lets holders pay each other
+]) {
+  await client.submitAndWait(
+    { TransactionType: &quot;AccountSet&quot;, Account: issuer.address, SetFlag: flag },
+    { wallet: issuer }
+  );
+}
+await client.submitAndWait({
+  TransactionType: &quot;AccountSet&quot;, Account: issuer.address,
+  Domain: xrpl.convertStringToHex(&quot;issuer.example.com&quot;),
+}, { wallet: issuer });</code></pre>
+<h3>2 · Holder opens a trust line</h3>
+<pre><code>const CURRENCY = &quot;USX&quot;;
+const holder = xrpl.Wallet.fromSeed(process.env.HOLDER_SEED);
+
+await client.submitAndWait({
+  TransactionType: &quot;TrustSet&quot;,
+  Account: holder.address,
+  LimitAmount: { currency: CURRENCY, issuer: issuer.address, value: &quot;10000000&quot; },
+}, { wallet: holder });</code></pre>
+<h3>3 · Issuer authorizes the line (RequireAuth only)</h3>
+<pre><code>await client.submitAndWait({
+  TransactionType: &quot;TrustSet&quot;,
+  Account: issuer.address,
+  LimitAmount: { currency: CURRENCY, issuer: holder.address, value: &quot;0&quot; },
+  Flags: xrpl.TrustSetFlags.tfSetfAuth,
+}, { wallet: issuer });</code></pre>
+<h3>4 · Mint by paying from the issuer</h3>
+<pre><code>// Only after the custodian confirms the matching fiat funding.
+const res = await client.submitAndWait({
+  TransactionType: &quot;Payment&quot;,
+  Account: issuer.address,
+  Destination: holder.address,
+  Amount: { currency: CURRENCY, issuer: issuer.address, value: &quot;250000&quot; },
+  Memos: [{ Memo: {
+    MemoType: xrpl.convertStringToHex(&quot;FUNDING_REF&quot;),
+    MemoData: xrpl.convertStringToHex(&quot;WIRE-2026-09-17-000123&quot;),
+  }}],
+}, { wallet: issuer });
+console.log(res.result.meta.TransactionResult); // tesSUCCESS</code></pre>
+<p>Redemption is the reverse: the holder pays tokens back to the issuer, which removes them from supply, and the issuer then sends the fiat wire.</p>
+</section>
+
+<section id="xrpl-controls"><h2>Freeze, authorization &amp; clawback</h2>
+<pre><code>// Freeze one holder&#x27;s trust line
+await client.submitAndWait({
+  TransactionType: &quot;TrustSet&quot;, Account: issuer.address,
+  LimitAmount: { currency: CURRENCY, issuer: holder.address, value: &quot;0&quot; },
+  Flags: xrpl.TrustSetFlags.tfSetFreeze,
+}, { wallet: issuer });
+
+// Claw back tokens (note: Amount.issuer is the HOLDER&#x27;s address)
+await client.submitAndWait({
+  TransactionType: &quot;Clawback&quot;, Account: issuer.address,
+  Amount: { currency: CURRENCY, issuer: holder.address, value: &quot;1000&quot; },
+}, { wallet: issuer });
+
+// Emergency: freeze every trust line
+await client.submitAndWait({
+  TransactionType: &quot;AccountSet&quot;, Account: issuer.address,
+  SetFlag: xrpl.AccountSetAsfFlags.asfGlobalFreeze,
+}, { wallet: issuer });</code></pre>
+<p class="notice"><strong>Irreversible flag.</strong> <code>asfNoFreeze</code> permanently gives up freeze powers. A regulated issuer should never set it.</p>
+</section>
+
+<section id="xrpl-monitor"><h2>Monitor circulating supply</h2>
+<pre><code>const { result } = await client.request({
+  command: &quot;gateway_balances&quot;,
+  account: issuer.address,
+  hotwallet: [process.env.HOT_WALLET],   // exclude operational float
+  ledger_index: &quot;validated&quot;,
+});
+console.log(result.obligations);   // { USX: &quot;250000&quot; }  -&gt; reconcile vs. reserves</code></pre>
+</section>
+
+<section id="evm-roles"><h2>Deploy &amp; assign roles (EVM)</h2>
+<p>The UnyKorn contracts use a transparent upgradeable proxy with separate owner, master minter, minter, compliance and pauser roles. See the <a href="/how-stablecoins-work#contracts">role matrix</a>. Sources are served at <code>/contracts/&lt;Name&gt;.sol</code>.</p>
+<pre><code>import { ethers } from &quot;ethers&quot;;
+
+const provider   = new ethers.JsonRpcProvider(process.env.RPC_URL);
+const owner      = new ethers.Wallet(process.env.OWNER_KEY, provider);   // multisig in prod
+const abi = [
+  &quot;function configureMinter(address minter, uint256 quota)&quot;,
+  &quot;function mint(address to, uint256 amount) returns (bool)&quot;,
+  &quot;function burn(uint256 amount)&quot;,
+  &quot;function freeze(address target, string reason)&quot;,
+  &quot;function wipeAccount(address target)&quot;,
+  &quot;function setPaused(bool paused)&quot;,
+  &quot;function totalSupply() view returns (uint256)&quot;,
+];
+const token = new ethers.Contract(process.env.TOKEN, abi, owner);
+const units = (n) =&gt; ethers.parseUnits(n, 6);
+
+// Master minter grants a bounded quota to a treasury minter
+await (await token.configureMinter(process.env.MINTER, units(&quot;1000000&quot;))).wait();
+
+// Minter issues against a confirmed funding event
+const minter = new ethers.Wallet(process.env.MINTER_KEY, provider);
+await (await token.connect(minter).mint(process.env.CUSTOMER, units(&quot;250000&quot;))).wait();
+
+// Compliance officer freezes a sanctioned address with a reason code
+const compliance = new ethers.Wallet(process.env.COMPLIANCE_KEY, provider);
+await (await token.connect(compliance).freeze(process.env.SUSPECT, &quot;OFAC-SDN-MATCH&quot;)).wait();</code></pre>
+</section>
+
+<section id="evm-por"><h2>Reserve-gated minting</h2>
+<p><code>ReserveAttestationOracle</code> publishes threshold-signed reserve attestations. The token refuses to mint when the attestation is stale or the new supply would exceed attested reserves minus a risk buffer.</p>
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+interface IReserveAttestationOracle {
+    function verifyMintFeasibility(uint256 currentSupply, uint256 mintAmount)
+        external view returns (bool feasible, uint256 headroom);
+    function isAttestationFresh() external view returns (bool);
+}
+
+abstract contract ReserveGatedMint {
+    IReserveAttestationOracle public oracle;
+    uint256 public totalSupply;
+
+    error StaleAttestation();
+    error InsufficientReserves(uint256 headroom);
+
+    modifier reserveBacked(uint256 amount) {
+        if (!oracle.isAttestationFresh()) revert StaleAttestation();
+        (bool ok, uint256 headroom) = oracle.verifyMintFeasibility(totalSupply, amount);
+        if (!ok) revert InsufficientReserves(headroom);
+        _;
+    }
+}</code></pre>
+<p>Upgrades to the oracle address go through a timelock (<code>initiateOracleUpgrade</code> then <code>executeOracleUpgrade</code>), so holders get notice before the trust source changes.</p>
+</section>
+
+<section id="x402"><h2>HTTP 402 payments</h2>
+<p>HTTP 402 lets a server price a request and a client (often an AI agent) pay in stablecoins without accounts or API keys. The flow:</p>
+<div class="steps">
+  <div><h3>Request</h3><p>The client calls a paid resource.</p></div>
+  <div><h3>402 challenge</h3><p>The server responds <code>402 Payment Required</code> with amount, asset, network, pay-to address, nonce and expiry.</p></div>
+  <div><h3>Pay &amp; retry</h3><p>The client settles on-chain, or signs an authorization for a facilitator, then retries with payment proof in a header.</p></div>
+  <div><h3>Verify &amp; serve</h3><p>The server verifies the receipt, checks for replay and expiry, and returns <code>200</code> with a settlement receipt.</p></div>
+</div>
+<p style="margin-top:18px">Try the sandbox endpoint. It issues a real challenge but does <strong>not</strong> verify payments on chain:</p>
+<pre><code># 1. Get a challenge
+curl -i https://stablecoins.unykorn.ai/api/x402/demo
+
+# 2. Retry with a (sandbox) proof
+curl -i https://stablecoins.unykorn.ai/api/x402/demo \
+  -H &quot;X-Invoice-Id: INV-...&quot; \
+  -H &quot;X-Payment-Proof: 0x&lt;64 hex chars&gt;&quot; </code></pre>
+<p>For interoperable agent payments, follow the <a href="https://www.x402.org">x402 specification</a>. Header names and payload formats are versioned by the x402 Foundation.</p>
+</section>
+
+<section id="iso"><h2>ISO 20022 mapping</h2>
+<p>Put the on-chain reference in the remittance information of the fiat leg, so bank reconciliation can match cash to token events.</p>
+<pre><code>&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10&quot;&gt;
+  &lt;FIToFICstmrCdtTrf&gt;
+    &lt;CdtTrfTxInf&gt;
+      &lt;PmtId&gt;&lt;EndToEndId&gt;MINT-2026-09-17-000123&lt;/EndToEndId&gt;&lt;/PmtId&gt;
+      &lt;IntrBkSttlmAmt Ccy=&quot;USD&quot;&gt;250000.00&lt;/IntrBkSttlmAmt&gt;
+      &lt;Dbtr&gt;&lt;Nm&gt;Client Corp&lt;/Nm&gt;&lt;Id&gt;&lt;OrgId&gt;&lt;LEI&gt;00000000000000000000&lt;/LEI&gt;&lt;/OrgId&gt;&lt;/Id&gt;&lt;/Dbtr&gt;
+      &lt;Cdtr&gt;&lt;Nm&gt;Issuer Reserve Trust&lt;/Nm&gt;&lt;/Cdtr&gt;
+      &lt;RmtInf&gt;&lt;Strd&gt;&lt;AddtlRmtInf&gt;DTI:XXXXXXXXX;CHAIN:XRPL;TX:8DEE18D1...&lt;/AddtlRmtInf&gt;&lt;/Strd&gt;&lt;/RmtInf&gt;
+    &lt;/CdtTrfTxInf&gt;
+  &lt;/FIToFICstmrCdtTrf&gt;
+&lt;/Document&gt;</code></pre>
+<p>The LEI and DTI values above are placeholders. The <a href="/lab/">Lab's ISO studio</a> generates full <code>pacs.008</code> and <code>camt.053</code> payloads.</p>
+</section>
+
+<section id="register-api"><h2>Register &amp; sandbox keys</h2>
+<p>Anyone can register at <a href="/register">/register</a>. Developers receive a sandbox key (<code>sbx_…</code>) on screen once. We store only its SHA-256 hash.</p>
+<pre><span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">"https://stablecoins.unykorn.ai/api/register"</span>, {
+  method: <span class="s">"POST"</span>, headers: { <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span> },
+  body: JSON.stringify({ type: <span class="s">"developer"</span>, name: <span class="s">"Ada Lovelace"</span>, email: <span class="s">"ada@example.com"</span>, org: <span class="s">"Example Labs"</span> })
+});
+<span class="c">// → { ok: true, id: "REG-20260918-…", type: "developer", apiKey: "sbx_…" }</span></pre>
+<p><code>type</code> is one of <code>partner</code>, <code>developer</code>, <code>municipality</code>, <code>resident</code>. Residents receive a sandbox MIA wallet ID. Requests are rate-limited per network.</p>
+</section>
+
+<section id="mia-api"><h2>MIA by VIA data</h2>
+<p><code>GET /api/mia</code> returns live sandbox counts from the MIA platform: G-codes, C-nodes, credentials and the receipt-chain head. The chain rule is <code>hash(n) = sha256(hash(n-1) || canonicalJson(event))</code>. Verify it yourself at <a href="https://mia.unykorn.ai/api/health">mia.unykorn.ai/api/health</a>.</p>
+<pre>curl -s https://stablecoins.unykorn.ai/api/mia</pre>
+</section>
+
+<section id="muni"><h2>Municipal bond settlement</h2>
+<p>Delivery versus payment on a ledger: the bond leg and the stablecoin leg lock in escrow and move in one transaction, or neither moves. On XRPL use an <code>OfferCreate</code> or escrow pair between authorized trust lines. On EVM, one settlement contract call pulls the stablecoin from the buyer and transfers the registrar-controlled bond token in the same transaction.</p>
+<pre><span class="k">function</span> settle(<span class="k">address</span> buyer, <span class="k">uint256</span> bonds, <span class="k">uint256</span> price) <span class="k">external</span> onlyAgent {
+  <span class="k">require</span>(registry.isEligible(buyer), <span class="s">"holder not approved"</span>);
+  stable.transferFrom(buyer, issuerTreasury, bonds * price);   <span class="c">// cash leg</span>
+  bond.forcedTransfer(escrow, buyer, bonds);                  <span class="c">// bond leg, same tx</span>
+  <span class="k">emit</span> Settled(buyer, bonds, price, block.timestamp);
+}</pre>
+<p class="notice"><strong>Rules still apply.</strong> Municipal securities are sold through registered dealers and remain subject to anti-fraud rules, Rule 15c2-12 disclosure and MSRB rules. Try the sandbox on <a href="/municipal-bonds#simulator">Municipal Bonds</a>.</p>
+</section>
+
+<section id="api"><h2>REST API reference</h2>
+<p>Base URL <code>https://stablecoins.unykorn.ai</code>. All responses are JSON, and CORS is open for GET requests. The only write is <code>POST /api/register</code>. Responses are cached for up to 60 seconds.</p>
+<div class="endpoint"><span class="method">GET</span>/api/health</div><p>Service status and version.</p>
+<div class="endpoint"><span class="method">GET</span>/api/pilot</div><p>Live pilot telemetry read directly from XRPL mainnet (<code>gateway_balances</code>, <code>account_info</code>) and Polygon (<code>totalSupply</code>).</p>
+<div class="endpoint"><span class="method">GET</span>/api/market</div><p>Dated market and regulatory snapshot used on this site, with source URLs.</p>
+<div class="endpoint"><span class="method">GET</span>/api/contracts</div><p>Solidity sources available at <code>/contracts/{name}.sol</code>.</p>
+<div class="endpoint"><span class="method">GET</span>/api/x402/demo</div><p>HTTP 402 sandbox. Without a proof it returns a <code>402</code> challenge; with <code>X-Payment-Proof</code> it returns a sandbox receipt. Try it on the <a href="/x402">x402 page</a>.</p>
+<div class="endpoint"><span class="method">GET</span>/api/proof</div><p>Every pilot transaction checked live on XRPL and Polygon, plus bytecode verification results.</p>
+<div class="endpoint"><span class="method">GET</span>/api/mia</div><p>Live MIA by VIA sandbox counts and receipt-chain status.</p>
+<div class="endpoint"><span class="method post">POST</span>/api/register</div><p>Register as a partner, developer, municipality or resident. The only write endpoint on this site.</p>
+<p class="notice"><strong>Read-only deployment.</strong> Endpoints that mint addresses, move internal balances or touch key material are disabled on this public site and return <code>403</code>.</p>
+</section>
+
+<section id="security"><h2>Security checklist</h2>
+<ul class="ticks">
+  <li>Issuer, owner and proxy-admin keys in HSM or multisig. XRPL issuer master key disabled after setting a regular key or signer list.</li>
+  <li>Minter quotas sized to confirmed funding. Mint and burn events reconciled against custodian statements daily.</li>
+  <li>Timelock on upgrades and oracle changes. Upgrade and freeze events published to a monitored channel.</li>
+  <li>Independent audit before mainnet, verified source on explorers, and a live bug bounty.</li>
+  <li>Freeze and clawback enabled before first issuance. Never set <code>NoFreeze</code>.</li>
+  <li>Sanctions screening on primary transfers, Travel Rule messaging between VASPs, and a documented legal basis for every freeze or wipe.</li>
+  <li>Monthly reserve attestations by an independent accountant, with mints halted automatically on stale attestations.</li>
+</ul>
+</section>
+
+</article></div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+</body></html>

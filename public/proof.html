@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Chain Proof | UnyKorn Stablecoins</title>
+<meta name="description" content="Independently verifiable proof of UnyKorn stablecoin infrastructure: live ledger lookups, source-to-bytecode match, source hashes and adversarial test results.">
+<meta property="og:title" content="On-Chain Proof | UnyKorn Stablecoins">
+<meta property="og:description" content="Independently verifiable proof of UnyKorn stablecoin infrastructure: live ledger lookups, source-to-bytecode match, source hashes and adversarial test results.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/proof">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/proof">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=QBoJK9SDlEULMQklOBNYjAkhq5jCCj549YGlm3phH48-1794282587.475024-1.2.1.1-N1sg2YVwF79XVaRywusfif10LalGIiRIwy_OM8mV4F51r.WcfL0agG6tEQ2BMSkt" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure Reference, Developer Hub &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow">Proof of work · independently verifiable</div>
+  <h1>Don't take our word for it.</h1>
+  <p>Every claim on this page can be checked by a third party without asking us: live ledger lookups, bytecode compiled from published source and compared byte-for-byte with mainnet, source file hashes, and adversarial test results. Where something does <em>not</em> verify, we say so.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>Scorecard</h4><h2>What is proven today</h2></div>
+  <div class="kpis">
+    <div class="stat"><div class="v"><span id="tx-ok">…</span>/<span id="tx-total">…</span></div><div class="l">Mainnet transactions confirmed successful right now</div></div>
+    <div class="stat"><div class="v">1 exact</div><div class="l">Deployed contract whose bytecode matches published source</div></div>
+    <div class="stat"><div class="v">14/14</div><div class="l">Adversarial EVM security tests passing</div></div>
+    <div class="stat"><div class="v">9</div><div class="l">Solidity sources published with SHA-256</div></div>
+  </div>
+  <p class="src" style="margin-top:10px">Transaction results are fetched live by <a href="/api/proof"><code>/api/proof</code></a> from public XRPL and Polygon nodes at page load, not stored by us.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><h4>1 · Live ledger verification</h4><h2>Every transaction, checked against the chain</h2>
+  <p>For each hash, this site's API asks a public node for the transaction and reports the result code, ledger or block, and timestamp exactly as the node returns them.</p></div>
+  <div class="table-wrap"><table id="proof-table">
+    <thead><tr><th>Claim</th><th>Network</th><th>Result from chain</th><th>Ledger / block</th><th>Time (UTC)</th><th>Explorer</th></tr></thead>
+    <tbody><tr><td colspan="6">Querying XRPL and Polygon…</td></tr></tbody>
+  </table></div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h3>Live account state</h3><div id="acct">Loading…</div></div>
+    <div class="card"><h3>Check it yourself</h3>
+<pre><code>curl -s https://xrplcluster.com -H 'content-type: application/json' \
+ -d '{"method":"tx","params":[{"transaction":
+ "FCF6DC44CB20FB28D20EF837D26422A67880C31E0FDDE87C14CC5BED345E833B"}]}'</code></pre>
+      <p class="src">Any rippled or Polygon RPC works. No UnyKorn infrastructure is involved.</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>2 · Source ↔ bytecode</h4><h2>Does the deployed code match the published code?</h2>
+  <p>We compiled the published Solidity with <code>solc 0.8.24</code> (optimizer on, 200 runs), the same settings as our deployment scripts, and compared the runtime bytecode with what <code>eth_getCode</code> returns on Polygon.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Contract</th><th>Address</th><th class="num">On-chain</th><th class="num">Compiled</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ProofOfFundsOracle</strong></td><td class="hash"><a href="https://polygonscan.com/address/0x39B7256212D045cE13aDCc3BdB3C3C5f5e8fAA24#code">0x39B7…fAA24</a></td><td class="num">2,143 B</td><td class="num">2,143 B</td><td><span class="tag ok">EXACT MATCH</span> including metadata hash</td></tr>
+      <tr><td><strong>AeternaSovereignDollar</strong></td><td class="hash"><a href="https://polygonscan.com/address/0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481#code">0xA0B7…80481</a></td><td class="num">8,535 B</td><td class="num">9,347 B</td><td><span class="tag warn">NO MATCH</span> source was revised after deployment; deployed revision not yet published</td></tr>
+      <tr><td><strong>RWA custodial vault</strong></td><td class="hash"><a href="https://polygonscan.com/address/0xC0f765AF24a655009a76C52aaCe2108cbc86AFdD#code">0xC0f7…86AFdD</a></td><td class="num">3,592 B</td><td class="num">—</td><td><span class="tag warn">NOT PUBLISHED</span> source not in this repository</td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin-top:10px">Reproduce: <code>solc --optimize --optimize-runs 200 --bin-runtime ProofOfFundsOracle.sol</code> and diff against <code>eth_getCode</code>. Checked 17 Sep 2026.</p>
+
+  <h3 style="margin-top:40px">Published source hashes</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>File</th><th class="num">Bytes</th><th>SHA-256</th></tr></thead>
+    <tbody><tr><td><a href="/contracts/AeternaSovereignDollar.sol">AeternaSovereignDollar.sol</a></td><td class="num">12,207</td><td class="hash">23cd33e25e816eabac90ee08093784698a17ab63f5c8e4a7b73137e9f3928659</td></tr><tr><td><a href="/contracts/GenesisMintCertificateNFT.sol">GenesisMintCertificateNFT.sol</a></td><td class="num">4,616</td><td class="hash">b9190c48c860e5388d3b36ccf45380e56c1367e75bc49d4adf4d4d5c1d6e198e</td></tr><tr><td><a href="/contracts/HolyGrailStablecoin.sol">HolyGrailStablecoin.sol</a></td><td class="num">9,683</td><td class="hash">4d104be49d49f684b5a4451b392d24337413c0267824e1dee843c324c65a79fb</td></tr><tr><td><a href="/contracts/InstitutionalSettlementDollar.sol">InstitutionalSettlementDollar.sol</a></td><td class="num">11,444</td><td class="hash">8608cd2e8c3063a281eeb758c040d5d2980ef73479da08a29e6e1a1a8cd8cc7b</td></tr><tr><td><a href="/contracts/ProofOfFundsOracle.sol">ProofOfFundsOracle.sol</a></td><td class="num">4,063</td><td class="hash">af86a15be1bb43b961ce3e963201749f491f36f37b9f7885c777bc3b4832fda0</td></tr><tr><td><a href="/contracts/ProxyAdmin.sol">ProxyAdmin.sol</a></td><td class="num">1,458</td><td class="hash">bb2f0d62dfe6687e043918eeaacd1d4bb311c4cb20cbcccc7c1c3c61a4f35f0e</td></tr><tr><td><a href="/contracts/QuantumShieldedDollar.sol">QuantumShieldedDollar.sol</a></td><td class="num">11,294</td><td class="hash">4a816dae76c7a195f101625eaf3745c3cec79b87cb44df80f80a0db7bb0382e2</td></tr><tr><td><a href="/contracts/ReserveAttestationOracle.sol">ReserveAttestationOracle.sol</a></td><td class="num">8,637</td><td class="hash">23b278a37e2cb68e40b65f57b8f0feec79f65135a745c9d57e9e63dd46acec9f</td></tr><tr><td><a href="/contracts/TransparentUpgradeableProxy.sol">TransparentUpgradeableProxy.sol</a></td><td class="num">3,317</td><td class="hash">9ab08822ce59213d91fab556209e51cea4994902ee9d7f27dbfd302c5d687338</td></tr></tbody></table></div>
+  <p class="src" style="margin-top:10px">Download any file and run <code>sha256sum</code>. The hash must match.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="grid g2" style="gap:40px">
+    <div><h4>3 · Adversarial testing</h4><h2>14 of 14 attacks rejected</h2>
+      <p><code>ReserveAttestationOracle</code> and <code>InstitutionalSettlementDollar</code> are compiled with solc 0.8.24, deployed to an in-memory Ganache EVM, and attacked through ethers v6. These are real bytecode executions, not mocks.</p>
+      <p class="src">Suite: <code>test/adversarial_institutional_test.js</code> · run 17 Sep 2026 · Node 24 · exit code 0</p>
+      <p class="notice" style="margin-top:14px"><strong>Also disclosed:</strong> a second runner (<code>evm_genuine_test_runner.js</code>) currently fails because it references a contract not in the repository. A third file performs static source-pattern checks only and is not presented as an audit. No independent third-party audit has been performed yet.</p></div>
+    <div class="card"><ul class="clean"><li><span class="tag ok">PASS</span>&nbsp; 01 · Mint rejected with no active attestation</li><li><span class="tag ok">PASS</span>&nbsp; 02 · Valid mint of $50 within reserve headroom</li><li><span class="tag ok">PASS</span>&nbsp; 03 · Mint rejected when it would breach the 5% risk buffer</li><li><span class="tag ok">PASS</span>&nbsp; 04 · Mint rejected to a frozen recipient</li><li><span class="tag ok">PASS</span>&nbsp; 05 · Mint rejected on stale attestation (+13h)</li><li><span class="tag ok">PASS</span>&nbsp; 06 · Emergency pause blocks minting</li><li><span class="tag ok">PASS</span>&nbsp; 07 · Two-step ownership: attacker rejected, handover succeeds</li><li><span class="tag ok">PASS</span>&nbsp; 08 · Revoked minter cannot mint</li><li><span class="tag ok">PASS</span>&nbsp; 09 · Compliance role reassigned and exercised</li><li><span class="tag ok">PASS</span>&nbsp; 10 · Duplicate attestor signature rejected</li><li><span class="tag ok">PASS</span>&nbsp; 11 · Forged / unauthorized attestor signature rejected</li><li><span class="tag ok">PASS</span>&nbsp; 12 · Single signature rejected under 2-of-2 threshold</li><li><span class="tag ok">PASS</span>&nbsp; 13 · Validity window over 24h hard limit rejected</li><li><span class="tag ok">PASS</span>&nbsp; 14 · Valid sorted 2-of-2 attestation committed</li></ul></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>4 · Plain-language status</h4><h2>What these proofs do and don't show</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Proven</h3><ul class="ticks">
+      <li>UnyKorn controls a configured XRPL mainnet issuer and has issued, delivered and recorded tokens on it.</li>
+      <li>UnyKorn deployed working contracts to Polygon mainnet, including an oracle whose code exactly matches published source.</li>
+      <li>The reserve-gated minting design rejects unbacked, stale, forged and frozen-recipient mints in real EVM execution.</li>
+      <li>End-to-end tooling exists across XRPL, EVM, attestation, ISO 20022 and HTTP 402.</li></ul></div>
+    <div class="card"><h3>Not claimed</h3><ul class="ticks">
+      <li>Pilot tokens (AET, AET-USD) are not a regulated stablecoin and have no redemption right. Only the first 10 units were cash-backed.</li>
+      <li>No external audit, accountant attestation, or regulatory licence yet.</li>
+      <li>Collateral valuations in internal test records are not independently verified and are not presented as assets.</li>
+      <li>The deployed AET-USD bytecode does not match current source (see above).</li></ul></div>
+  </div>
+</div></section>
+
+<script>
+(async function(){
+  const tb=document.querySelector('#proof-table tbody');
+  try{
+    const d=await (await fetch('/api/proof')).json();
+    document.getElementById('tx-total').textContent=d.transactions.length;
+    document.getElementById('tx-ok').textContent=d.transactions.filter(t=>t.success).length;
+    tb.innerHTML=d.transactions.map(t=>`<tr><td>${t.label}</td><td>${t.network}</td><td>${t.success?'<span class="tag ok">'+t.result+'</span>':'<span class="tag warn">'+(t.result||'NOT FOUND')+'</span>'}</td><td class="mono">${t.ledger??'—'}</td><td class="mono">${t.time??'—'}</td><td><a href="${t.explorer}" target="_blank" rel="noopener">view ↗</a></td></tr>`).join('');
+    const x=d.accounts.xrpl, p=d.accounts.polygon;
+    document.getElementById('acct').innerHTML=`<ul class="clean">
+      <li>XRPL issuer AET obligations: <strong class="mono">${x.obligations??'—'}</strong> (ledger ${x.ledgerIndex??'—'})</li>
+      <li>Issuer domain on-ledger: <strong class="mono">${x.domain??'—'}</strong></li>
+      <li>NFTs minted by issuer: <strong class="mono">${x.mintedNFTokens??'—'}</strong></li>
+      <li>Polygon AET-USD totalSupply: <strong class="mono">${p.totalSupply??'—'}</strong></li>
+      <li>Bytecode present — token ${p.code.token} B · oracle ${p.code.oracle} B · vault ${p.code.vault} B</li></ul>
+      <p class="src">Fetched ${d.fetchedAt}</p>`;
+  }catch(e){ tb.innerHTML='<tr><td colspan="6">Live lookup unavailable. Use the explorer links on the Platform page.</td></tr>'; }
+})();
+</script>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+</body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Stablecoins Work | XRPL Stables</title>
+<meta name="description" content="Mint and redemption lifecycle, reserve structure, contract control roles, compliance, attestation, Basel and ISO 20022.">
+<meta property="og:title" content="How Stablecoins Work | XRPL Stables">
+<meta property="og:description" content="Mint and redemption lifecycle, reserve structure, contract control roles, compliance, attestation, Basel and ISO 20022.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/how-stablecoins-work">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/how-stablecoins-work">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=s7ZtOSg7GLZ8hjycv7C2Va4ZorodXNYIb2m766DRISI-1794282587.3473551-1.2.1.1-f.f_riDh_czGE4RWG4_lj_546VaJOtCXmbAccFpv91fkQ_g9gSpF1aKkP6m1Th9." aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure Reference, Developer Hub &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow">Architecture</div>
+  <h1>How a stablecoin is actually built.</h1>
+  <p>A production stablecoin is four systems working together: a legal and reserve structure off-chain, a token contract or ledger configuration on-chain, a compliance control plane, and an attestation layer that proves the first matches the second.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>End-to-end flow</h4><h2>Mint and redemption lifecycle</h2></div>
+  <div class="diagram"><svg viewBox="0 0 1100 330" role="img" aria-label="Stablecoin mint and redeem lifecycle">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="box" x="20" y="40" width="170" height="80" rx="8"/><text x="105" y="74" text-anchor="middle" font-weight="600">Institutional client</text><text class="sub" x="105" y="94" text-anchor="middle">KYB · sanctions · credential</text>
+    <rect class="box" x="250" y="40" width="170" height="80" rx="8"/><text x="335" y="74" text-anchor="middle" font-weight="600">Issuer (licensed)</text><text class="sub" x="335" y="94" text-anchor="middle">order intake · policy engine</text>
+    <rect class="box acc" x="480" y="40" width="170" height="80" rx="8"/><text x="565" y="74" text-anchor="middle" font-weight="600">Reserve custody</text><text class="sub" x="565" y="94" text-anchor="middle">cash · T-bills · repo</text>
+    <rect class="box acc" x="710" y="40" width="170" height="80" rx="8"/><text x="795" y="74" text-anchor="middle" font-weight="600">Mint controller</text><text class="sub" x="795" y="94" text-anchor="middle">quota-limited minter role</text>
+    <rect class="box" x="920" y="40" width="160" height="80" rx="8"/><text x="1000" y="74" text-anchor="middle" font-weight="600">Ledger</text><text class="sub" x="1000" y="94" text-anchor="middle">XRPL · EVM · Solana</text>
+    <path class="arrow" d="M190,80 H248"/><path class="arrow" d="M420,80 H478"/><path class="arrow" d="M650,80 H708"/><path class="arrow" d="M880,80 H918"/>
+    <text class="sub" x="219" y="70" text-anchor="middle">order</text><text class="sub" x="449" y="70" text-anchor="middle">wire</text><text class="sub" x="679" y="70" text-anchor="middle">funded</text><text class="sub" x="899" y="70" text-anchor="middle">mint</text>
+    <rect class="box" x="920" y="210" width="160" height="80" rx="8"/><text x="1000" y="244" text-anchor="middle" font-weight="600">Circulation</text><text class="sub" x="1000" y="264" text-anchor="middle">payments · DEX · x402</text>
+    <path class="arrow" d="M1000,120 V208"/>
+    <rect class="box" x="710" y="210" width="170" height="80" rx="8"/><text x="795" y="244" text-anchor="middle" font-weight="600">Redeem &amp; burn</text><text class="sub" x="795" y="264" text-anchor="middle">tokens returned, destroyed</text>
+    <rect class="box acc" x="480" y="210" width="170" height="80" rx="8"/><text x="565" y="244" text-anchor="middle" font-weight="600">Attestation</text><text class="sub" x="565" y="264" text-anchor="middle">supply ↔ reserves reconciled</text>
+    <rect class="box" x="250" y="210" width="170" height="80" rx="8"/><text x="335" y="244" text-anchor="middle" font-weight="600">Fiat payout</text><text class="sub" x="335" y="264" text-anchor="middle">wire at par · ISO 20022</text>
+    <path class="arrow" d="M920,250 H882"/><path class="arrow" d="M710,250 H652"/><path class="arrow" d="M480,250 H422"/><path class="arrow" d="M250,250 C200,250 105,200 105,122"/>
+    <path class="arrow" d="M565,208 V122" stroke-dasharray="4 4"/><text class="sub" x="575" y="170">proof published</text>
+  </svg></div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><h4>Layer 1 · Legal &amp; reserves</h4><h2>The balance sheet comes first</h2>
+  <p>Regulators judge a stablecoin by its reserves and redemption rights before they look at the code.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>Issuing entity</h3><p>A licensed issuer, such as a GENIUS Act permitted issuer, a MiCA e-money institution, or an HKMA or MAS licensee, or a bank issuing deposit tokens. Many use a bankruptcy-remote trust or SPV to hold reserves.</p></div>
+    <div class="card"><h3>Eligible reserves</h3><p>Coins, insured deposits, Treasury bills of 93 days or less, overnight repo and government money-market funds, at least 1:1 and diversified. Reserves may not be rehypothecated.</p></div>
+    <div class="card"><h3>Redemption at par</h3><p>A clear legal right to redeem at face value within a set timeframe (for example T+1 to T+5, depending on the regime), with published fees and no yield paid to holders.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="contracts"><div class="wrap">
+  <div class="section-head"><h4>Layer 2 · Token contract</h4><h2>Control roles in an institutional EVM stablecoin</h2>
+  <p>Institutional ERC-20 stablecoins share one pattern: an upgradeable proxy in front of an implementation with separate privileged roles. Each role is a key-management and governance decision.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Role</th><th>Capability</th><th>Typical control</th><th>Risk if compromised</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Proxy admin</strong></td><td><code>upgradeTo</code> / <code>upgradeToAndCall</code> replaces all contract logic</td><td>Multisig plus timelock, held in cold custody</td><td>Total: arbitrary logic, including balances</td></tr>
+    <tr><td><strong>Owner</strong></td><td>Reassigns every other role, sets registries and oracles</td><td>Multisig, two-step ownership transfer</td><td>Takeover of all roles</td></tr>
+    <tr><td><strong>Master minter</strong></td><td><code>configureMinter(minter, quota)</code></td><td>Treasury operations under dual control</td><td>Unlimited minter creation</td></tr>
+    <tr><td><strong>Minter</strong></td><td><code>mint</code> up to allowance, <code>burn</code> on redemption</td><td>HSM hot key, quota sized to funded orders</td><td>Mint up to remaining quota</td></tr>
+    <tr><td><strong>Compliance</strong></td><td><code>freeze</code>, <code>unfreeze</code>, <code>wipeAccount</code> for sanctions and court orders</td><td>Compliance team, logged with a reason code</td><td>Wrongful freezes or seizure</td></tr>
+    <tr><td><strong>Pauser</strong></td><td>Global circuit breaker on transfers</td><td>Security on-call, fast response</td><td>Denial of service</td></tr>
+    <tr><td><strong>Oracle / attestor</strong></td><td>Publishes reserve attestations that can gate minting</td><td>Threshold signatures, rejects stale data</td><td>False solvency signal</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:18px">The same controls exist in the largest live coins. USDC and PYUSD have upgradeable proxies with blacklist and wipe functions. USDT's contract includes a fee parameter and a <code>destroyBlackFunds</code> function. The <a href="/lab/">Lab's contract analysis module</a> walks through each one.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="grid g2" style="gap:40px">
+    <div><h4>Layer 3 · Compliance plane</h4><h2>Identity, sanctions and the Travel Rule</h2>
+      <ul class="ticks">
+        <li>Onboard primary holders (mint and redeem counterparties) with KYB/KYC. Secondary-market holders are handled through screening and freezes.</li>
+        <li>Screen addresses against OFAC and UN lists on chain and in real time. Freeze on a match and document the legal basis.</li>
+        <li>Allowlist registries (ERC-3643-style) or XRPL Credentials and Permissioned Domains for restricted tokens.</li>
+        <li>Send Travel Rule (FATF R.16) originator and beneficiary data between VASPs for transfers above thresholds.</li>
+        <li>Monitor for AML typologies such as peel chains, mixers and bridge hops, and report suspicious activity (SARs).</li>
+      </ul></div>
+    <div><h4>Layer 4 · Attestation</h4><h2>Proving reserves to outsiders</h2>
+      <ul class="ticks">
+        <li>Monthly independent accountant attestations (reserve composition and amount), plus audited annual financial statements.</li>
+        <li>On-chain proof-of-reserve feeds that publish reserve totals and can block mints that would exceed them.</li>
+        <li>Merkle commitments over holder liabilities, so anyone can check they were included without exposing the full ledger.</li>
+        <li>Bank statements reconciled daily against on-chain supply using ISO 20022 <code>camt.053</code>.</li>
+        <li>Reject stale data: minting halts if the latest attestation is older than its policy window, for example 24 hours.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><h4>Bank-grade integration</h4><h2>Capital and messaging standards</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Basel Group 1b</h3><p>For a bank's exposure to get favorable capital treatment, the stablecoin must pass a redemption-risk test (reserves of short-dated, high-quality assets at least equal to outstanding tokens) and have a supervised, regulated issuer. Coins that fail fall to Group 2, where unhedged exposure carries a 1250% risk weight.</p></div>
+    <div class="card"><h3>ISO 20022</h3><p>Fiat legs travel as <code>pacs.008</code> credit transfers and are reconciled with <code>camt.053</code> statements. On-chain transaction hashes go in remittance fields, so bank back offices can match token events to cash movements.</p></div>
+    <div class="card"><h3>Identifiers</h3><p>ISO 24165 Digital Token Identifiers (DTI) name the token unambiguously across chains. ISO 17442 Legal Entity Identifiers (LEI) identify the issuer and counterparties in reporting.</p></div>
+  </div>
+  <p style="margin-top:24px"><a class="btn btn-ghost" href="/docs/">See implementation code in the developer docs →</a></p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+</body></html>

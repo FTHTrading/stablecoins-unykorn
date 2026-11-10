@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | UnyKorn Stablecoins</title>
+<meta name="description" content="Register as a partner, developer, municipality or resident to access UnyKorn&#x27;s stablecoin, municipal settlement and MIA sandbox.">
+<meta property="og:title" content="Register | UnyKorn Stablecoins">
+<meta property="og:description" content="Register as a partner, developer, municipality or resident to access UnyKorn&#x27;s stablecoin, municipal settlement and MIA sandbox.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/register">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/register">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=y3lKo1ktooIu0UNirpUK.BCrdZa0LOVnL.gdaWEFGqM-1794282587.7915626-1.2.1.1-r2pnLYXTQLOUWtgZJQ11M4MJrgIhu4OTAPCxyAupRUe6xjAyPZqoOpvLEg3cBAXp" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure, Municipal Settlement, x402 &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow">Register · one form for everyone</div>
+  <h1>Get access to the system.</h1>
+  <p>Pick who you are. Partners and agencies get a follow-up from our team. Developers get a sandbox API key right away. Residents get a sandbox MIA wallet ID.</p>
+</div></section>
+
+<section class="block" style="padding-top:8px"><div class="wrap">
+  <div class="grid reggrid" style="align-items:start">
+    <form class="card form" id="reg" novalidate>
+      <div><label>I am registering as</label>
+        <div class="picks p4" id="type">
+          <button type="button" class="pick" aria-pressed="true" data-v="partner"><b>Partner / business</b><span>Issuer, bank, merchant, investor</span></button>
+          <button type="button" class="pick" aria-pressed="false" data-v="developer"><b>Developer</b><span>API and x402 access</span></button>
+          <button type="button" class="pick" aria-pressed="false" data-v="municipality"><b>Municipality</b><span>City, county, agency</span></button>
+          <button type="button" class="pick" aria-pressed="false" data-v="resident"><b>Resident</b><span>MIA sandbox wallet</span></button>
+        </div></div>
+      <div class="row2">
+        <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      </div>
+      <div class="row2" data-for="partner developer municipality">
+        <div><label for="org" id="orgL">Company</label><input id="org" name="org" autocomplete="organization" maxlength="140"></div>
+        <div><label for="role">Title / role</label><input id="role" name="role" maxlength="100"></div>
+      </div>
+      <div class="row2" data-for="partner developer municipality">
+        <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div><label for="interest">Main interest</label>
+          <select id="interest" name="interest">
+            <option>Design sprint (architecture package)</option><option>White-label rails for a licensed issuer</option><option>RWA-backed tokens</option><option>Stablecoin issuance</option><option>Instant settlement / payments</option><option>Municipal bonds</option><option>x402 / AI agent payments</option><option>MIA by VIA pilot</option><option>RWA tokenization</option><option>Other</option>
+          </select></div>
+      </div>
+      <div data-for="resident"><label for="zip">ZIP code</label><input id="zip" name="zip" inputmode="numeric" maxlength="10" placeholder="33142"></div>
+      <div data-for="partner developer municipality"><label for="msg">What do you want to do? (optional)</label><textarea id="msg" name="msg" maxlength="1500"></textarea></div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="consent" required> I agree that UnyKorn LLC may store these details to contact me about this system. We never ask for SSNs, bank logins or card numbers.</label>
+      <p class="errmsg" id="err" hidden></p>
+      <button class="btn btn-primary" id="sub" type="submit">Register</button>
+    </form>
+
+    <div class="card" id="done" hidden>
+      <span class="pillx ok">Registered</span>
+      <h3 style="margin-top:10px" id="doneT">You're in.</h3>
+      <p id="doneP"></p>
+      <div class="receipt" id="doneR"></div>
+      <div class="btnrow" style="margin-top:14px"><a class="btn btn-primary" id="doneA" href="/app">Open the App</a></div>
+    </div>
+
+    <div class="card" id="side">
+      <h3>What happens next</h3>
+      <ul class="ticks">
+        <li><b>Partners:</b> we reply within two business days.</li>
+        <li><b>Developers:</b> your sandbox key shows on screen. Use it with the <a href="/docs/#api">API</a>.</li>
+        <li><b>Municipalities:</b> we set up a MIA sandbox with your services.</li>
+        <li><b>Residents:</b> you get a sandbox wallet ID to try MIA. No real money.</li>
+      </ul>
+      <p class="mini">UnyKorn LLC, Wyoming. Your details are used only to follow up and are never sold.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const typeEl = $("type");
+  const setType = (v) => {
+    typeEl.querySelectorAll(".pick").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v)));
+    document.querySelectorAll("[data-for]").forEach(el => el.hidden = !el.dataset.for.split(" ").includes(v));
+    $("orgL").textContent = v === "municipality" ? "City, county or agency" : v === "developer" ? "Company or project" : "Company";
+  };
+  const cur = () => typeEl.querySelector('[aria-pressed="true"]').dataset.v;
+  typeEl.addEventListener("click", e => { const c = e.target.closest(".pick"); if (c) setType(c.dataset.v); });
+  const q = new URLSearchParams(location.search).get("type");
+  setType(["partner","developer","municipality","resident"].includes(q) ? q : "partner");
+
+  $("reg").addEventListener("submit", async (e) => {
+    e.preventDefault(); const err = $("err"); err.hidden = true;
+    const t = cur(), name = $("name").value.trim(), email = $("email").value.trim();
+    if (!name) { err.textContent = "Enter your name."; err.hidden = false; $("name").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Enter a valid email address."; err.hidden = false; $("email").focus(); return; }
+    if (t !== "resident" && t !== "developer" && !$("org").value.trim()) { err.textContent = "Enter your organization."; err.hidden = false; $("org").focus(); return; }
+    if (!$("consent").checked) { err.textContent = "Tick the consent box to continue."; err.hidden = false; return; }
+    const body = { type: t, name, email, org: $("org").value.trim(), role: $("role").value.trim(), phone: $("phone").value.trim(),
+      interest: $("interest").value, zip: $("zip").value.trim(), msg: $("msg").value.trim(), website: $("website").value, source: document.referrer ? new URL(document.referrer).hostname : "direct" };
+    if (t === "resident") { body.org = ""; body.role = ""; body.phone = ""; body.msg = ""; body.interest = "MIA sandbox wallet"; }
+    const b = $("sub"); b.disabled = true; b.textContent = "Registering…";
+    try {
+      const r = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "Registration failed");
+      $("reg").hidden = true; $("side").hidden = true; $("done").hidden = false;
+      const rows = [["Reference", d.id]];
+      if (d.apiKey) rows.push(["Sandbox API key", d.apiKey]);
+      if (d.cnode) rows.push(["Sandbox wallet ID", d.cnode]);
+      const R = $("doneR"); R.textContent = "";
+      rows.forEach(([k, v]) => { const x = document.createElement("div"), s = document.createElement("b"); s.textContent = k + ": "; x.append(s, document.createTextNode(v)); R.append(x); });
+      const msgs = { partner: ["Thanks, " + name.split(" ")[0] + ".", "Our team will reach out within two business days.", "/app", "Open the App"],
+        developer: ["Your sandbox key is ready.", "Save this key now. It won't be shown again. It works with the sandbox and x402 endpoints.", "/docs/#api", "Read the API docs"],
+        municipality: ["Thanks, we'll set up your sandbox.", "We'll contact you to pick the first services for your MIA pilot.", "/miami", "See the Miami system"],
+        resident: ["Your sandbox wallet is ready.", "Use this ID to try MIA. It holds no real money.", "https://mia.unykorn.ai/app", "Open MIA"] };
+      const m = msgs[t]; $("doneT").textContent = m[0]; $("doneP").textContent = m[1]; $("doneA").href = m[2]; $("doneA").textContent = m[3];
+    } catch (x) { err.textContent = x.message + ". Please try again."; err.hidden = false; b.disabled = false; b.textContent = "Register"; }
+  });
+})();
+
+</script>
+</body></html>

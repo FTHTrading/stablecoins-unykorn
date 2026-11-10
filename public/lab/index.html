@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settlement Lab | XRPL Stables</title>
+  <link rel="stylesheet" href="css/styles.css?v=20260917c">
+  <link rel="stylesheet" href="/assets/glass.css?v=20260917c">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=ang2FjuGsj2Ey8lqTRY5JRqEz5.FB2dnBzL2qs3G1vU-1794282587.527098-1.2.1.1-drVO_rFjAEOtHCjvW4nTHO5jda06U9XprEzZbCwY0nbbkyQ85tfMj4G9tuBCrDl2" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <img src="assets/logo-color.png" alt="UnyKorn Logo" style="height: 36px; width: auto; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.4));">
+          <div>
+            <div class="brand-title">
+              <span>UNYKORN</span>
+              <span class="brand-badge">SETTLEMENT OS // LAB</span>
+            </div>
+            <div style="font-size: 10px; font-family: var(--font-mono); color: var(--accent-emerald);">WY-2026-002019968</div>
+          </div>
+        </div>
+        <div class="brand-subtitle">Multi-Rail Settlement Rails & Treasury Laboratory</div>
+      </div>
+
+      <ul class="nav-links">
+        
+        <li class="nav-item">
+          <button class="nav-btn active" data-view="jurisdictions">
+            <span class="nav-icon">🌐</span>
+            <span>Global Jurisdictions</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="contracts">
+            <span class="nav-icon">🔍</span>
+            <span>Decompiled Contracts & Secrets</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="sandbox">
+            <span class="nav-icon">⚡</span>
+            <span>Interactive Sandbox & Console</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="basel">
+            <span class="nav-icon">🏦</span>
+            <span>Basel III / BCBS Stress-Tester</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="iso">
+            <span class="nav-icon">📨</span>
+            <span>ISO 20022 / 24165 Rails</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="forge">
+            <span class="nav-icon">🛠️</span>
+            <span>The Stablecoin Forge</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="codex">
+            <span class="nav-icon">📚</span>
+            <span>Regulatory & Statutes Codex</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="quantum">
+            <span class="nav-icon">👑</span>
+            <span>Our Stablecoins & Live Proof</span>
+          </button>
+        </li>
+        
+        
+        
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <div class="status-dot"></div>
+          <span>EVM & Telemetry Engine Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="page-headline">
+          <span id="current-view-title">UnyKorn Settlement OS // Multi-Rail Rails & Treasury Lab</span>
+          <span class="tag-pill">v2.4 Prototype Release</span>
+        </div>
+        <div class="topbar-actions">
+          <!-- Voice Audio Player -->
+          <div class="audio-narration-bar" style="display: flex; align-items: center; gap: 8px; background: var(--bg-surface-alt); padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border-subtle);">
+            <button id="btn-audio-play" class="btn btn-primary" style="padding: 4px 12px; font-size: 11px; border-radius: 14px;">
+              🎙️ Play Voice Briefing
+            </button>
+            <select id="audio-track-select" class="form-select" style="padding: 2px 6px; font-size: 11px; width: 140px; background: transparent; border: none; color: var(--text-main); outline: none;">
+              <option value="intro">Executive Overview</option>
+            </select>
+            <span id="audio-wave-anim" style="font-size: 11px; color: var(--brand-cobalt); display: none;">🔊 Playing...</span>
+          </div>
+          <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); font-weight: 600;">GENIUS / MiCA / BASEL RESEARCH LAB</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Body -->
+      <div class="content-body">
+
+        <!-- VIEW 1: GLOBAL JURISDICTIONS -->
+        <section id="view-jurisdictions" class="view-panel active">
+          <div class="card" style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(0, 242, 254, 0.05) 0%, rgba(255, 255, 255, 0.95) 100%);">
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+              Global Regulatory Perimeter & Jurisdictional Safeguards
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; max-width: 900px;">
+              Comparative intelligence across all major sovereign jurisdictions governing payment stablecoins, asset-referenced tokens (ARTs), electronic money tokens (EMTs), and institutional tokenized cash. Covers statutory backing rules, bankruptcy segregation, travel rule mandates, and insider supervisory rules.
+            </p>
+            <div style="margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <input type="text" id="jurisdictions-search" class="form-input" placeholder="Search jurisdiction, regulator, or statute..." style="max-width: 320px;">
+              <select id="jurisdictions-region-filter" class="form-select" style="max-width: 200px;">
+                <option value="all">All Regions</option>
+                <option value="Americas">Americas</option>
+                <option value="Europe">Europe</option>
+                <option value="Asia-Pacific">Asia-Pacific</option>
+                <option value="Middle East">Middle East</option>
+                <option value="Offshore Hubs">Offshore Hubs</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="jurisdictions-cards-container">
+            <!-- Dynamically populated by app.js -->
+          </div>
+        </section>
+
+        <!-- VIEW 2: DECOMPILED CONTRACTS & SECRETS -->
+        <section id="view-contracts" class="view-panel">
+          <div class="card" style="margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+              Decompiled Anatomy & Hidden "God-Mode" Secrets
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              Deep-dive source code dissections of the world's leading stablecoins. Discover how proxy upgradeability, hidden basis-point transfer fees, blacklisting hooks, and statutory asset confiscation functions (`wipeAccount`) are implemented in production bytecode.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 20px; align-items: flex-start;">
+            <div style="width: 260px; min-width: 260px;">
+              <div class="card" style="padding: 12px;">
+                <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; padding: 4px 6px;">
+                  Select Asset
+                </div>
+                <div id="contract-selector-list">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1;" id="contract-details-view">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: INTERACTIVE SANDBOX & COMPLIANCE CONSOLE -->
+        <section id="view-sandbox" class="view-panel">
+          <div class="grid-3" style="margin-bottom: 20px;">
+            <div class="stat-widget">
+              <div class="stat-label">Circulating Token Supply</div>
+              <div class="stat-val" id="sb-total-supply" style="color: var(--accent-cyan);">100,000,000 HGUSD</div>
+              <div class="stat-sub">100% Backed by T-Bills & Fed Cash</div>
+            </div>
+            <div class="stat-widget">
+              <div class="stat-label">Smart Contract Status</div>
+              <div class="stat-val" style="font-size: 18px; margin-top: 8px;">
+                <span id="sb-pause-status" class="badge badge-emerald">ACTIVE (Normal)</span>
+              </div>
+              <div class="stat-sub">Circuit Breaker Disarmed</div>
+            </div>
+            <div class="stat-widget">
+              <div class="stat-label">Emergency Control</div>
+              <div style="margin-top: 6px;">
+                <button id="sb-btn-pause-toggle" class="btn btn-danger" style="width: 100%;">
+                  ⏸️ Trigger Circuit Breaker
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <!-- Interactive Action Box -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚡ Execute On-Chain Actions</div>
+                <button id="sb-btn-reset" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">Reset State</button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Source Account (From)</label>
+                <select id="sb-transfer-from" class="form-select"></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Destination Account (To)</label>
+                <select id="sb-transfer-to" class="form-select"></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Transfer Amount (HGUSD)</label>
+                <input type="number" id="sb-transfer-amount" class="form-input" value="1000000" step="500000">
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 14px;">
+                <button id="sb-btn-transfer" class="btn btn-primary" style="flex: 1;">
+                  Send Transfer
+                </button>
+                <button id="sb-btn-permit-sim" class="btn btn-secondary" style="flex: 1;">
+                  ✍️ Simulate EIP-2612 Permit
+                </button>
+              </div>
+
+              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; gap: 10px; align-items: center;">
+                <input type="number" id="sb-mint-amount" class="form-input" value="2000000" style="max-width: 140px;">
+                <button id="sb-btn-mint" class="btn btn-secondary" style="flex: 1;">
+                  🏛️ Mint to Source (MasterMinter)
+                </button>
+              </div>
+            </div>
+
+            <!-- Real-Time Event Log -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div class="card-header">
+                <div class="card-title">📡 On-Chain Transaction & Compliance Stream</div>
+              </div>
+              <div id="sb-event-stream" style="flex: 1; max-height: 310px; overflow-y: auto; background: var(--bg-surface-alt); border-radius: 6px; border: 1px solid var(--border-subtle);">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Ledger Table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 State Ledger: Tracked Institutional & User Balances</div>
+              <span style="font-size: 11px; color: var(--text-dim);">Double-click actions to simulate law enforcement interventions</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Account & Label</th>
+                    <th>Balance</th>
+                    <th>Compliance Status</th>
+                    <th>Law Enforcement Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sb-ledger-body">
+                  <!-- Populated by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: BASEL III & BCBS STRESS-TESTER -->
+        <section id="view-basel" class="view-panel">
+          <div class="card" style="margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+              Basel Committee on Banking Supervision (BCBS) Prudential Standard Calculator
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              Test whether a stablecoin qualifies for regulated bank custody under <strong>Group 1b</strong> or faces the catastrophic <strong>1250% Group 2b Risk Weight</strong> (dollar-for-dollar Tier 1 capital deduction). Evaluate statistical peg stability and 30-day Liquidity Coverage Ratio (LCR).
+            </p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <!-- Inputs -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚙️ Risk & Parameter Configuration</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Bank Balance Sheet Stablecoin Holdings ($ USD)</label>
+                <input type="number" id="basel-holding-input" class="form-input" value="100000000" step="10000000">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Historical Maximum Peg Variance (Basis Points: 10 bps = 0.10%)</label>
+                <input type="number" id="basel-variance-input" class="form-input" value="8" step="1" max="100">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Instances Breaking 20 bps Threshold (12-Month Period)</label>
+                <input type="number" id="basel-breaches-input" class="form-input" value="2" step="1">
+              </div>
+
+              <div style="margin-top: 16px; background: var(--bg-surface-alt); padding: 12px; border-radius: 6px;">
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">Statutory Conditions Check</div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-opt-bk" checked> Reserves held in bankruptcy-remote statutory trust or segregated bank escrow
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; cursor: pointer;">
+                  <input type="checkbox" id="basel-opt-audit" checked> 100% High-Quality Liquid Assets (Cash, T-Bills &lt;= 93d, Repos) with monthly audits
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer;">
+                  <input type="checkbox" id="basel-opt-algo"> Uses algorithmic or synthetic multi-asset rebalancing (Disqualifier)
+                </label>
+              </div>
+            </div>
+
+            <!-- Outputs -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📊 BCBS Prudential Verdict & Capital Charges</div>
+              </div>
+
+              <div style="margin-bottom: 16px;">
+                <div class="stat-label">Prudential Classification</div>
+                <div style="margin-top: 6px;">
+                  <span id="basel-class-badge" class="badge badge-emerald" style="font-size: 14px; padding: 6px 12px;">Group 1b (Eligible Stablecoin)</span>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom: 16px;">
+                <div class="stat-widget">
+                  <div class="stat-label">Assigned Risk Weight</div>
+                  <div id="basel-rw-val" style="font-size: 15px; font-weight: 800; color: var(--accent-cyan); margin-top: 4px;">20% (HQLA Backing)</div>
+                </div>
+                <div class="stat-widget">
+                  <div class="stat-label">Required Tier 1 Capital</div>
+                  <div id="basel-cap-req" style="font-size: 15px; font-weight: 800; color: var(--accent-emerald); margin-top: 4px;">$1,600,000 USD</div>
+                </div>
+              </div>
+
+              <div id="basel-explanation" style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; background: var(--bg-surface-alt); padding: 10px; border-radius: 6px;">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="stat-widget" style="margin-bottom: 14px;">
+                <div class="stat-label">30-Day Liquidity Coverage Ratio (LCR)</div>
+                <div id="basel-lcr-val" style="font-size: 20px; font-weight: 800; color: var(--accent-emerald); margin-top: 2px;">271.4%</div>
+                <div id="basel-lcr-desc" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px;">Compliance Analysis</div>
+                <ul id="basel-failures-list" style="padding-left: 18px; font-size: 12px;">
+                  <!-- Populated by app.js -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ISO FINANCIAL MESSAGING STUDIO -->
+        <section id="view-iso" class="view-panel">
+          <div class="card" style="margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+              ISO 20022 Financial Messaging & Token Registry Studio
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              Interoperability bridge for FedNow, Fedwire, CHIPS, and SWIFT RTGS systems. Generates compliant ISO 20022 XML payloads with embedded <strong>ISO 24165 Digital Token Identifiers (DTI)</strong> and <strong>ISO 17442 Legal Entity Identifiers (LEI)</strong>.
+            </p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <!-- Message Options -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📨 Message Parameters</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">ISO 20022 Message Schema</label>
+                <select id="iso-msg-select" class="form-select">
+                  <option value="pacs008">pacs.008.001.10 (Customer Credit Transfer)</option>
+                  <option value="camt053">camt.053.001.10 (Bank Statement / PoR Reconciliation)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Stablecoin Asset & Registered DTI</label>
+                <select id="iso-token-select" class="form-select">
+                  <option value="HGUSD">HolyGrail USD (sample DTI: 8X9ZZ1012)</option>
+                  <option value="USDC">USD Coin (sample DTI: 9B2KL5M10)</option>
+                  <option value="USDT">Tether USD (sample DTI: 4H9XQ2L78)</option>
+                  <option value="PYUSD">PayPal USD (sample DTI: 7P4WC8N92)</option>
+                  <option value="USDS">Sky Dollar (sample DTI: 2J7VF1K44)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Settlement Amount ($ USD)</label>
+                <input type="number" id="iso-amount-input" class="form-input" value="5000000" step="500000">
+              </div>
+
+              <div style="background: var(--bg-surface-alt); padding: 12px; border-radius: 6px; margin-top: 14px; font-size: 12px; color: var(--text-muted);">
+                <div style="color: var(--text-main); font-weight: 700; margin-bottom: 4px;">Embedded Identifier Standards:</div>
+                <div style="margin-bottom: 6px;"><em>DTI codes in this studio are illustrative samples, not registry-issued identifiers.</em></div>
+                <div>• <strong>ISO 24165 (DTI):</strong> 9-character fungible token registry ID.</div>
+                <div>• <strong>ISO 17442 (LEI):</strong> 20-character Legal Entity Identifier for FATF Travel Rule.</div>
+                <div>• <strong>ISO 4217:</strong> Currency settlement denomination (USD).</div>
+              </div>
+            </div>
+
+            <!-- XML Preview -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div class="card-header">
+                <div class="card-title">📄 Validated XML Message Output</div>
+                <button id="btn-copy-iso" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;">Copy XML</button>
+              </div>
+              <pre class="code-block" style="flex: 1; max-height: 380px; font-size: 11px; overflow: auto;"><code id="iso-xml-preview"></code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: THE STABLECOIN FORGE -->
+        <section id="view-forge" class="view-panel">
+          <div class="card" style="margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+              The Stablecoin Forge: Production Smart Contract Generator
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              Synthesizes production-ready, bank-grade Solidity contracts with custom compliance roles, gasless permits (EIP-2612), proxy upgradeability, and deployment scripts. Fully exportable for deployment to Ethereum, Polygon, Arbitrum, or private institutional subnets.
+            </p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <!-- Configuration Box -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚙️ Token & Governance Architecture</div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Token Name</label>
+                  <input type="text" id="forge-name" class="form-input" value="Apex Institutional USD">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Token Symbol</label>
+                  <input type="text" id="forge-symbol" class="form-input" value="AUSD">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Decimals (6 = Standard Fiat, 18 = DeFi native)</label>
+                <select id="forge-decimals" class="form-select">
+                  <option value="6">6 Decimals (USDC / USDT Standard)</option>
+                  <option value="18">18 Decimals (DAI / EVM Native)</option>
+                </select>
+              </div>
+
+              <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 6px; margin-top: 14px;">
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 10px;">Institutional Feature Toggles</div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; cursor: pointer;">
+                  <input type="checkbox" id="forge-permit" checked> <strong>EIP-2612 Permit:</strong> Gasless off-chain typed approvals
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; cursor: pointer;">
+                  <input type="checkbox" id="forge-blacklist" checked> <strong>Compliance Blacklist:</strong> OFAC / Sanctions intercept on transfers
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; cursor: pointer;">
+                  <input type="checkbox" id="forge-wipe" checked> <strong>Asset Seizure / Wipe:</strong> Confiscates frozen balances pursuant to court warrant
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; cursor: pointer;">
+                  <input type="checkbox" id="forge-pause" checked> <strong>Circuit Breaker:</strong> Pauser role capable of halting global transfers
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer;">
+                  <input type="checkbox" id="forge-rescuer" checked> <strong>Rescuer Role:</strong> Recovers accidentally sent third-party ERC-20s
+                </label>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 18px;">
+                <button id="btn-export-forge" class="btn btn-primary" style="flex: 1;">💾 Export Contract Suite</button>
+                <button id="btn-copy-forge" class="btn btn-secondary" style="flex: 1;">📋 Copy Solidity Code</button>
+              </div>
+            </div>
+
+            <!-- Preview Box -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <div class="card-header">
+                <div class="card-title">💻 Generated Solidity Contract (Solidity ^0.8.24)</div>
+              </div>
+              <pre class="code-block" style="flex: 1; max-height: 480px; font-size: 11px; overflow: auto;"><code id="forge-solidity-preview"></code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📜 Hardhat Deployment Script</div>
+            </div>
+            <pre class="code-block" style="max-height: 220px; font-size: 11px; overflow: auto;"><code id="forge-deploy-preview"></code></pre>
+          </div>
+        </section>
+
+        <!-- VIEW 7: REGULATORY CODEX & VAULT -->
+        <section id="view-codex" class="view-panel">
+          <div class="card" style="margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+              Regulatory Codex, Statutes & Institutional Architecture Vault
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              Master cross-reference of global legal doctrines, banking capital adequacy rules, and statutory mechanics governing institutional stablecoins.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-cyan);">🏛️ US Statutory Frameworks (GENIUS / McHenry-Waters)</div>
+              <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
+                <li><strong>100% Liquid Backing Rule:</strong> Non-bank issuers are barred from fractional-reserve operations. Permitted reserves are restricted to coins, notes, deposits in insured depository institutions, and Treasuries with maturities <= 90 days.</li>
+                <li><strong>Prohibition on Rehypothecation:</strong> Section 4 explicitly criminalizes the hypothecation, lending, or encumbrance of customer reserve assets.</li>
+                <li><strong>Bankruptcy Remoteness:</strong> Mandates the Delaware / Wyoming Statutory Trust or NY Banking Law segregation mechanism, legally establishing that token holders possess senior property claims over issuer insolvency estates.</li>
+                <li><strong>Statutory Par Redemption:</strong> Token holders have an affirmative federal cause of action to redeem at par within 1–2 business days.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-emerald);">🇪🇺 EU MiCA Regulation (Titles III & IV)</div>
+              <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
+                <li><strong>Asset-Referenced Tokens (ARTs) vs EMTs:</strong> EMTs reference a single official currency (e.g., EUR, USD) and must be issued by an authorized Credit Institution or Electronic Money Institution (EMI).</li>
+                <li><strong>Prohibition on Yield / Interest:</strong> MiCA Article 40/50 bans issuers from distributing interest to token holders to preserve bank deposit flight protections.</li>
+                <li><strong>The 200M EUR Non-Euro Cap:</strong> Foreign fiat stablecoins used for domestic transactions face a 200M EUR daily volume ceiling, causing major European exchanges to delist unregulated foreign stablecoins.</li>
+                <li><strong>Mandatory 30%/60% Bank Deposits:</strong> Significant EMTs must place at least 60% of reserve assets as direct cash deposits across multiple EU banks.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-amber);">🏦 Basel Committee (BCBS) Prudential Standard</div>
+              <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
+                <li><strong>Statistical Peg Test:</strong> Daily peg variance must not exceed 10 bps (0.10%) in ordinary trading and 20 bps in stress scenarios. More than 10 breaches of 20 bps in 12 months triggers automatic demotion.</li>
+                <li><strong>The Punitive 1250% Penalty:</strong> Group 2b assets receive a 1250% risk weight, requiring a dollar-for-dollar Tier 1 equity deduction (a bank holding $100M of an unapproved coin must hold $100M in cash capital).</li>
+                <li><strong>Redemption Risk & HQLA:</strong> Issuers must prove High-Quality Liquid Asset depth sufficient to liquidate 35%+ of circulating supply in 30 days without price dislocation.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom: 12px; color: var(--accent-purple);">📨 ISO 20022 / 24165 Interbank Standard</div>
+              <ul style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.8;">
+                <li><strong>`pacs.008` (Credit Transfer):</strong> The backbone of FedNow and SWIFT, embedding on-chain transaction hashes, smart contract addresses, and DTI references directly into the structured remittance segment.</li>
+                <li><strong>ISO 24165 DTI:</strong> Assigns unique 9-character alphanumeric codes to eliminate digital asset confusion across disparate blockchains.</li>
+                <li><strong>ISO 17442 LEI:</strong> Standardizes institutional identity in FATF Travel Rule messaging, binding corporate entities to on-chain wallet addresses.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: OUR STABLECOINS & LIVE ON-CHAIN PROOF -->
+        <section id="view-quantum" class="view-panel">
+          <div class="card" style="margin-bottom: 20px; border-left: 4px solid var(--brand-cobalt);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;">
+              <div style="max-width: 760px;">
+                <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">👑 The stablecoins we built — live on two mainnets</h2>
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
+                  Five token designs from one issuance stack. Two are live on public mainnets today. Every number on this page is read from the chain when you open it — click any address or hash and check it yourself.
+                </p>
+              </div>
+              <a class="btn btn-primary" href="/proof.html" style="padding: 10px 18px; font-size: 13px; text-decoration: none;">🔎 Full proof page</a>
+            </div>
+            <div class="grid-4" id="uk-stats" style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;">
+              <div class="uk-stat"><div class="uk-stat-v" id="uk-poly-supply">…</div><div class="uk-stat-l">AET-USD supply · Polygon (live)</div></div>
+              <div class="uk-stat"><div class="uk-stat-v" id="uk-xrpl-supply">…</div><div class="uk-stat-l">AET outstanding · XRPL (live)</div></div>
+              <div class="uk-stat"><div class="uk-stat-v" id="uk-tx-ok">…</div><div class="uk-stat-l">Mainnet transactions confirmed</div></div>
+              <div class="uk-stat"><div class="uk-stat-v" id="uk-tests">…</div><div class="uk-stat-l">Adversarial EVM tests passing</div></div>
+            </div>
+            <div id="uk-fetched" style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">Reading XRPL and Polygon…</div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <!-- AET-USD -->
+            <div class="card" style="border-top: 3px solid var(--accent-emerald);">
+              <div class="card-header">
+                <div><span class="badge badge-cyan" style="font-size: 12px; padding: 3px 8px;">AET-USD</span>
+                  <span style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-left: 8px;">Aeterna Sovereign Dollar</span></div>
+                <span class="badge badge-emerald">LIVE · Polygon mainnet</span>
+              </div>
+              <p class="uk-p">Asset-backed settlement dollar for institutions. 6-decimal ERC-20 with gasless EIP-2612 permits, quota-limited minters, compliance freeze and wipe, emergency pause, optional identity-registry gating (ERC-3643 style) and two-step ownership handover.</p>
+              <dl class="uk-dl">
+                <dt>Token contract</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/token/0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481">0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481</a></dd>
+                <dt>Owner / treasury</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/address/0x633665c619B70477c34d8970515AEBEdc1c82df9">0x633665c619B70477c34d8970515AEBEdc1c82df9</a></dd>
+                <dt>Proof-of-funds oracle</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/address/0x39B7256212D045cE13aDCc3BdB3C3C5f5e8fAA24">0x39B7256212D045cE13aDCc3BdB3C3C5f5e8fAA24</a> <span class="badge badge-emerald">bytecode = published source</span></dd>
+                <dt>Genesis mint · 10 units</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/tx/0xc0039e49711af9444e2258b93857be2f5fd913f99cad9480f6f01c4ae7fe4040">0xc0039e49…7fe4040</a></dd>
+                <dt>Workflow test mint · 50,000</dt><dd><a target="_blank" rel="noopener" href="https://polygonscan.com/tx/0xc2cc45aec0078f81b99ede6644738f7d5fa01a2b5776163e7b0d42d0cfdd6daa">0xc2cc45ae…fdd6daa</a></dd>
+              </dl>
+            </div>
+
+            <!-- AET on XRPL -->
+            <div class="card" style="border-top: 3px solid var(--accent-emerald);">
+              <div class="card-header">
+                <div><span class="badge badge-cyan" style="font-size: 12px; padding: 3px 8px;">AET</span>
+                  <span style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-left: 8px;">XRPL issued currency</span></div>
+                <span class="badge badge-emerald">LIVE · XRPL mainnet</span>
+              </div>
+              <p class="uk-p">The same dollar on the XRP Ledger's native token rail: a configured issuer account with its domain set, holder trust lines, issuance by payment, and an XLS-20 NFT used as an on-ledger asset record. 3–5 second settlement, no smart contract needed.</p>
+              <dl class="uk-dl">
+                <dt>Issuer account</dt><dd><a target="_blank" rel="noopener" href="https://livenet.xrpl.org/accounts/rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr">rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr</a> · domain unykorn.org</dd>
+                <dt>Issuer setup</dt><dd><a target="_blank" rel="noopener" href="https://livenet.xrpl.org/transactions/D9BFB0AAA27E6BCB0E8AFB432611E35B52783824D618E3010FB54A657CA8A62C">D9BFB0AA…CA8A62C</a></dd>
+                <dt>First issuance · 10 AET</dt><dd><a target="_blank" rel="noopener" href="https://livenet.xrpl.org/transactions/FCF6DC44CB20FB28D20EF837D26422A67880C31E0FDDE87C14CC5BED345E833B">FCF6DC44…45E833B</a></dd>
+                <dt>Workflow test · 50,000 AET</dt><dd><a target="_blank" rel="noopener" href="https://livenet.xrpl.org/transactions/8DEE18D18843B968CC6F80B5DD5CC112E1D482F69D6ADF7A8554AA141626DF5B">8DEE18D1…626DF5B</a></dd>
+                <dt>NFT asset record</dt><dd><a target="_blank" rel="noopener" href="https://livenet.xrpl.org/transactions/6EFB235CF0CB7EA1F2DFE8B09AF0417305702FC1432A41E2AD8FD1DA478CF89C">6EFB235C…78CF89C</a></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 20px; gap: 16px;">
+            <div class="card" style="border-top: 3px solid var(--brand-cobalt);">
+              <div class="card-header"><div class="card-title">ISD · Institutional Settlement Dollar</div><span class="badge badge-cyan">Tested · 14/14</span></div>
+              <p class="uk-p">The production design. Minting is hard-gated on-chain by a reserve attestation oracle: no fresh 2-of-2 signed attestation, no mint. Rejects stale data (24h), forged or duplicate signatures, and any mint that would breach a 5% risk buffer.</p>
+              <a href="/contracts/InstitutionalSettlementDollar.sol" target="_blank">Read the source →</a>
+            </div>
+            <div class="card" style="border-top: 3px solid var(--accent-purple);">
+              <div class="card-header"><div class="card-title">Q-USD · Quantum Shielded Dollar</div><span class="badge badge-purple">Source published</span></div>
+              <p class="uk-p">Adds a hash-based second factor on top of normal signatures: each transfer reveals a one-time pre-image and rotates to the next commitment (Lamport-style), plus an owner-recovery path that works even if ECDSA is broken. NIST ML-DSA signatures are on the roadmap. Not yet deployed.</p>
+              <a href="/contracts/QuantumShieldedDollar.sol" target="_blank">Read the source →</a>
+            </div>
+            <div class="card" style="border-top: 3px solid var(--accent-amber);">
+              <div class="card-header"><div class="card-title">HGUSD · Payment stablecoin template</div><span class="badge badge-amber">Reference build</span></div>
+              <p class="uk-p">The fiat-backed payment coin pattern used by the largest issuers — master minter with allowances, blacklist, pause, permits, upgradeable proxy — mapped to GENIUS, MiCA EMT and Basel Group 1b requirements. The starting point for a white-label issuer.</p>
+              <a href="/contracts/HolyGrailStablecoin.sol" target="_blank">Read the source →</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div class="card-title">🔗 Live ledger check — asked of public nodes just now</div>
+              <span id="uk-tx-badge" class="badge badge-amber">Querying…</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="uk-table"><thead><tr><th>Claim</th><th>Network</th><th>Result from chain</th><th>Ledger / block</th><th>Time (UTC)</th><th></th></tr></thead>
+              <tbody id="uk-tx-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 24px; background: var(--accent-amber-light); border-color: #fcd34d;">
+            <div class="card-title" style="margin-bottom: 6px;">Straight talk</div>
+            <p class="uk-p" style="margin: 0;">AET and AET-USD are pilot tokens that prove the tooling works on mainnet. They are not a regulated stablecoin, are not offered or sold, and carry no redemption right. Only the first 10 units were cash-backed; the 50,000 was a workflow test. The live AET-USD bytecode is an earlier revision than the published source, and no third-party audit has been done yet. <a href="/platform.html">What changes before a regulated launch →</a></p>
+          </div>
+
+          <!-- Machine to Mainstream Roadmap -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🚀 Institutional Playbook: From Laboratory Prototype to Licensed Global Clearing</div>
+            </div>
+            <div class="grid-3" style="font-size: 12px; gap: 16px;">
+              <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                <div style="font-weight: 700; color: var(--accent-cyan); font-size: 13px; margin-bottom: 6px;">1. Legal & Custody Formation</div>
+                <p style="color: var(--text-muted); line-height: 1.5;">
+                  Form a statutory trust (Wyoming / Delaware) to segregate token reserves into a bankruptcy-remote estate. Partner with an institutional qualified custodian to hold 100% US T-Bills (&lt;=93d under GENIUS Act) and cash deposits in segregated accounts.
+                </p>
+              </div>
+              <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                <div style="font-weight: 700; color: var(--accent-emerald); font-size: 13px; margin-bottom: 6px;">2. On-Chain Deployment & PoR</div>
+                <p style="color: var(--text-muted); line-height: 1.5;">
+                  Deploy the UUPS upgradeable contract with multi-sig governance. Wire institutional multi-attestor Proof-of-Reserve (PoR) oracles directly into the minter contract to revert mints on any reserve deficit or data staleness (&gt;24h).
+                </p>
+              </div>
+              <div style="background: var(--bg-surface-alt); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                <div style="font-weight: 700; color: var(--accent-amber); font-size: 13px; margin-bottom: 6px;">3. ISO & Interbank Clearing</div>
+                <p style="color: var(--text-muted); line-height: 1.5;">
+                  Register ISO 24165 Digital Token Identifier (DTI) and link ISO 17442 Legal Entity Identifier (LEI). Transmit automated ISO 20022 `pacs.008` messages for direct settlement across FedNow and SWIFT correspondent banking rails.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 9: REAL $5 VAULT & MULTI-ASSET MERKLE REGISTRY -->
+        
+
+        <!-- VIEW 10: INSTITUTIONAL ASSET INGESTION WAR ROOM & DEAL LAUNCHPAD -->
+        
+ 
+        <!-- VIEW 11: SOVEREIGN LENDING POOL & PROOF OF FUNDS (PoF) ORACLE -->
+        
+
+        <!-- VIEW 12: INSTITUTIONAL BANK PORTAL & RESERVE VAULT (PRIMARY FLAGSHIP) -->
+        <!-- VIEW 12: INSTITUTIONAL SETTLEMENT OS & ULTIMATE STABLECOIN MACHINE (PRIMARY FLAGSHIP) -->
+        
+
+      </div>
+      <div class="lab-fth"><div class="fth-band" style="margin:0">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div></div>
+    </main>
+  </div>
+
+  
+  
+
+<style>
+.lab-fth{--sans:'IBM Plex Sans',system-ui,sans-serif;--serif:'Sora','IBM Plex Sans',system-ui,sans-serif;--ink:var(--text-main,#0f172a);--ink-2:var(--text-secondary,#1e293b);--muted:var(--text-dim,#475569);--accent:#1553B8;--line:rgba(15,23,42,.12);padding:24px 0 8px;width:100%}
+.lab-fth .fth-band{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.55);font:13.5px/1.45 var(--sans);color:var(--ink-2)}
+.lab-fth .fth-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 12px/1 var(--serif);letter-spacing:.06em;color:#fff;text-decoration:none;background:linear-gradient(160deg,#27466f,#0f2a4f)}
+.lab-fth .fth-k{font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lab-fth b{color:var(--ink)} .lab-fth a{color:var(--accent);font-weight:600;text-decoration:none}
+.lab-fth .fth-addr{display:block;color:var(--muted);font-size:12.5px}
+.lab-fth .fth-go{white-space:nowrap;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+@media(max-width:640px){.lab-fth .fth-band{grid-template-columns:auto 1fr}.lab-fth .fth-go{grid-column:1/-1;justify-self:start}}
+</style>
+<!-- Scripts -->
+  <script src="js/jurisdictions.js"></script>
+  <script src="js/contracts-database.js"></script>
+  <script src="js/sandbox-engine.js"></script>
+  <script src="js/basel-calculator.js"></script>
+  <script src="js/iso-generator.js"></script>
+  <script src="js/forge-generator.js"></script>
+  <script src="js/app.js?v=20260917c"></script>
+  <script src="js/our-stablecoins.js"></script>
+  <script src="/lab-guard.js?v=20260917c"></script>
+  <script src="/assets/glass.js?v=20260917c" defer></script>
+</body>
+</html>

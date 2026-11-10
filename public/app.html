@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The App | UnyKorn Stablecoins</title>
+<meta name="description" content="Take in funds, run compliance, attest reserves, mint and redeem stablecoins 1:1, settle instantly, and watch UnyKorn&#x27;s live pilot stablecoins on XRPL and Polygon.">
+<meta property="og:title" content="The App | UnyKorn Stablecoins">
+<meta property="og:description" content="Take in funds, run compliance, attest reserves, mint and redeem stablecoins 1:1, settle instantly, and watch UnyKorn&#x27;s live pilot stablecoins on XRPL and Polygon.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stablecoins.unykorn.ai/app">
+<meta property="og:url" content="https://stablecoins.unykorn.ai/app">
+<link rel="icon" href="/assets/logo-color.png">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><link rel="stylesheet" href="/assets/site.css?v=20260917c"><link rel="stylesheet" href="/assets/app.css?v=20260918d">
+</head>
+<body><a href="https://stablecoins.unykorn.ai/cdn-cgi/content?id=_S1y4x2GCShSoz0_lSiy2pNd1uc5t6FHPywVNCKbQcA-1794282587.5551162-1.2.1.1-T7jNpqqXElmLdUaJeKoolg7Zx07nJC6f8WvKdwg8cNJTlAYa5OWFtB0QLpBLCHKi" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="topbar"><div class="wrap"><span>UnyKorn Stablecoins — Infrastructure, Municipal Settlement, x402 &amp; On-Chain Proof</span><span><span class="live-dot"></span><a href="/proof">Live on-chain proof</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small>XRPL STABLES</small></span></a>
+  <button class="menu-toggle" aria-label="Menu">Menu</button>
+  <nav class="main">
+    <a data-nav href="/how-stablecoins-work">How It Works</a>
+    <a data-nav href="/miami">Miami</a>
+    <a data-nav href="/insights/">Insights</a>
+    <a data-nav href="/municipal-bonds">Municipal Bonds</a>
+    <a data-nav href="/x402">x402</a>
+    <a data-nav href="/proof">Proof</a>
+    <a data-nav href="/docs/">Developers</a>
+    <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-ghost" href="/register">Register</a>
+    <a class="btn btn-primary" href="/app">Open the App</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow">The App · sandbox + live ledgers</div>
+  <h1>Money in. Stablecoins out. Settled in seconds.</h1>
+  <p>Run the full issuance flow, settle a payment instantly, and check UnyKorn's real pilot stablecoins on public ledgers. Sandbox steps move no real money.</p>
+  <div class="btnrow"><span class="pillx">Sandbox: no real funds</span><span class="pillx ok">Live: XRPL + Polygon reads</span></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="kpis">
+    <div class="stat"><div class="v" id="k-res">$0</div><div class="l">Cash in reserve (sandbox)</div></div>
+    <div class="stat"><div class="v" id="k-sup">0</div><div class="l">Stablecoins issued (sandbox)</div></div>
+    <div class="stat"><div class="v" id="k-ratio">100%</div><div class="l">Backing ratio</div></div>
+    <div class="stat"><div class="v" data-live="polygon.totalSupply">…</div><div class="l">AET-USD live pilot supply on Polygon</div></div>
+  </div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+  <div class="seg" role="tablist">
+    <button role="tab" aria-selected="true" data-t="mint">Mint &amp; redeem</button>
+    <button role="tab" aria-selected="false" data-t="settle">Instant settlement</button>
+    <button role="tab" aria-selected="false" data-t="live">Real stablecoins (live)</button>
+  </div>
+
+  <!-- MINT -->
+  <div id="t-mint" class="grid g2" style="align-items:start">
+    <div class="card">
+      <div class="flowbar"><div class="on" id="f1">1 · Money in</div><div id="f2">2 · Checks</div><div id="f3">3 · Reserve</div><div id="f4">4 · Mint</div></div>
+
+      <div id="s1" class="form">
+        <div class="row2">
+          <div><label for="client">Client</label><input id="client" value="Brickell Café LLC" autocomplete="off"></div>
+          <div><label for="amt">Amount (USD)</label><input id="amt" type="number" inputmode="decimal" min="1" step="1" value="25000"></div>
+        </div>
+        <div><label>Paid by</label>
+          <div class="picks" id="src">
+            <button class="pick" aria-pressed="true" data-v="Wire / ACH"><b>Wire / ACH</b><span>Bank transfer</span></button>
+            <button class="pick" aria-pressed="false" data-v="Card"><b>Card</b><span>Debit or credit</span></button>
+            <button class="pick" aria-pressed="false" data-v="USDC"><b>USDC</b><span>Existing stablecoin</span></button>
+          </div></div>
+        <div><label>Issue as</label>
+          <div class="picks" id="tok">
+            <button class="pick" aria-pressed="true" data-v="AET-USD" data-c="Polygon"><b>AET-USD</b><span>Polygon PoS</span></button>
+            <button class="pick" aria-pressed="false" data-v="AET" data-c="XRPL"><b>AET</b><span>XRP Ledger</span></button>
+            <button class="pick" aria-pressed="false" data-v="USDF" data-c="Base"><b>USDF</b><span>Reserve-guarded design</span></button>
+          </div></div>
+        <button class="btn btn-primary" id="go">Receive funds and run checks</button>
+      </div>
+
+      <div id="s2" hidden>
+        <h3>Compliance checks</h3>
+        <ul class="checks" id="checks">
+          <li><span class="dot"></span>Identity verified (KYC / KYB)</li>
+          <li><span class="dot"></span>Sanctions screen (OFAC)</li>
+          <li><span class="dot"></span>Source of funds and AML rules</li>
+          <li><span class="dot"></span>Funds settled at the reserve bank</li>
+        </ul>
+      </div>
+
+      <div id="s3" hidden>
+        <h3>Reserve attested</h3>
+        <div class="bignum" id="attAmt">$0</div>
+        <div class="receipt" id="attRec"></div>
+        <p class="mini" style="margin-top:10px">Only cash and short Treasuries count. The mint reads the custodian's signed balance, never an appraisal.</p>
+        <button class="btn btn-primary" id="mintBtn">Mint 1:1</button>
+      </div>
+
+      <div id="s4" hidden>
+        <h3>Stablecoins issued</h3>
+        <div class="bignum" id="mintAmt">0</div>
+        <p id="mintSub"></p>
+        <div class="receipt" id="mintRec"></div>
+        <div class="btnrow" style="margin-top:14px">
+          <button class="btn btn-ghost" id="redeemBtn">Redeem to dollars</button>
+          <button class="btn btn-primary" id="againBtn">New deposit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ledger</h3>
+      <p class="mini">Every entry is chained to the last with SHA-256. Change one and the chain breaks.</p>
+      <div class="table-wrap ledgerx"><table><thead><tr><th>Entry</th><th>Amount</th></tr></thead><tbody id="lg"><tr><td colspan="2" class="mini">No entries yet.</td></tr></tbody></table></div>
+      <div class="btnrow" style="margin-top:12px"><button class="btn btn-ghost" id="verify">Verify chain</button><button class="btn btn-ghost" id="reset">Reset</button></div>
+      <p class="mini" id="vmsg" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <!-- SETTLE -->
+  <div id="t-settle" hidden>
+    <div class="grid g2" style="align-items:start">
+      <div class="card form">
+        <h3>Pay a vendor instantly</h3>
+        <div class="row2">
+          <div><label for="payer">From</label><input id="payer" value="City Water &amp; Sewer (sandbox)"></div>
+          <div><label for="payee">To</label><input id="payee" value="Coral Pipe Supply Inc."></div>
+        </div>
+        <div><label for="pamt">Amount (USD)</label><input id="pamt" type="number" min="1" value="148500"></div>
+        <button class="btn btn-primary" id="settleBtn">Settle now</button>
+        <div class="receipt" id="setRec" hidden></div>
+      </div>
+      <div class="card">
+        <h3>Same payment, three rails</h3>
+        <div class="race">
+          <div class="lane"><span><b>Stablecoin</b><br><span class="mini">24/7, final on ledger</span></span><div class="track"><div class="fill" id="r1"></div></div><span class="t" id="t1">—</span></div>
+          <div class="lane"><span><b>Wire</b><br><span class="mini">Business hours only</span></span><div class="track"><div class="fill slow" id="r2"></div></div><span class="t" id="t2">—</span></div>
+          <div class="lane"><span><b>ACH</b><br><span class="mini">Batch processing</span></span><div class="track"><div class="fill slow" id="r3"></div></div><span class="t" id="t3">—</span></div>
+        </div>
+        <p class="mini" style="margin-top:14px">Stablecoin time is the ledger's own finality: about 3–5 seconds on XRPL and a few seconds on Polygon. Wire and ACH times are typical same-day and next-day ranges. The race bars are scaled for display.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE -->
+  <div id="t-live" hidden>
+    <div class="grid g2">
+      <div class="card"><span class="pillx">Pilot · mainnet</span><h3 style="margin-top:10px">AET-USD · Polygon PoS</h3>
+        <div class="bignum" data-live="polygon.totalSupply">…</div><p class="mini">Total supply (10 backed + 50,000 test), read live · block <span data-live="polygon.blockNumber">…</span></p>
+        <p class="hash">0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481</p>
+        <a class="btn btn-ghost" href="https://polygonscan.com/token/0xA0B7C74C4025ef06056DF0127DB5F6AA26b80481" target="_blank" rel="noopener">Open on Polygonscan</a></div>
+      <div class="card"><span class="pillx">Pilot · mainnet</span><h3 style="margin-top:10px">AET · XRP Ledger</h3>
+        <div class="bignum" data-live="xrpl.obligations">…</div><p class="mini">Obligations (10 backed + 50,000 test), read live · ledger <span data-live="xrpl.ledgerIndex">…</span></p>
+        <p class="hash">rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr</p>
+        <a class="btn btn-ghost" href="https://livenet.xrpl.org/accounts/rfoXVXYvBjwS2bTVvEZdZmg6G1d78fBdzr" target="_blank" rel="noopener">Open on XRPL explorer</a></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Every pilot transaction, checked live</h3>
+      <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Network</th><th>Result</th></tr></thead><tbody id="txs"><tr><td colspan="3" class="mini">Reading ledgers…</td></tr></tbody></table></div>
+      <p class="notice" style="margin-top:14px"><strong>What the supply means.</strong> On each chain, 10 units are backed (the genesis mint against 10 aUSDC). The other 50,000 are an unbacked workflow test. This proves the machinery runs end to end on mainnet. It is not a stablecoin anyone can hold or redeem, and Aave deposits would not count as permitted reserves in production.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card embed-card">
+  <div><h3>Want this for your business, city or app?</h3><p class="mini" style="margin:0">Register once. We route you to the right sandbox and follow up.</p></div>
+  <a class="btn btn-primary" href="/register">Register</a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="brand" style="color:#fff"><img src="/assets/logo-color.png" alt=""><span>UNYKORN<small style="color:#8FA3BF">XRPL STABLES</small></span></div>
+      <p style="margin-top:14px;max-width:360px">Reference architecture, developer documentation and working pilot infrastructure for fiat-referenced tokens, municipal settlement and machine payments. Built by UnyKorn LLC.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="/industry">Industry landscape</a></li><li><a href="/how-stablecoins-work">How stablecoins work</a></li><li><a href="/xrpl">XRPL issuance</a></li><li><a href="/municipal-bonds">Municipal bonds</a></li></ul></div>
+    <div><h4>Build</h4><ul><li><a href="/app">The App</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/x402">x402 payments</a></li><li><a href="/lab/">Settlement Lab</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/miami">Miami · MIA by VIA</a></li><li><a href="/insights/">Insights</a></li><li><a href="/platform">Platform</a></li><li><a href="/proof">On-chain proof</a></li><li><a href="/register">Register</a></li></ul></div>
+  </div>
+  <div class="fth-band">
+    <a class="fth-mark" href="https://fthco.com" target="_blank" rel="noopener" aria-label="FTH Trading">FTH</a>
+    <div><span class="fth-k">Brought to you by</span> <b>FTH Trading</b>, a product of <a href="https://fthco.com" target="_blank" rel="noopener">FutureTech Holding Company</a><span class="fth-addr">5655 Peachtree Pkwy, Norcross, GA 30092 · Technology by UnyKorn LLC</span></div>
+    <a class="fth-go" href="https://fthco.com" target="_blank" rel="noopener">fthco.com ↗</a>
+  </div>
+  <div class="legal">© 2026 UnyKorn LLC. Educational and technical reference material only; not legal, tax, or investment advice, and not an offer or solicitation to buy or sell any security, municipal bond, token, or financial product. Pilot deployments are proof-of-concept infrastructure and are not a regulated payment stablecoin, deposit, or redeemable claim. Demo flows marked Sandbox move no real money. Miami-Dade County has not adopted, procured or endorsed the MIA platform. Third-party market and regulatory figures are cited with sources and dates and may change.</div>
+</div></footer>
+<script src="/assets/site.js?v=20260917c"></script><script src="/assets/glass.js?v=20260917c" defer></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => "$" + Number(n).toLocaleString("en-US", {maximumFractionDigits: 2});
+  const num = (n) => Number(n).toLocaleString("en-US", {maximumFractionDigits: 2});
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const G = "0".repeat(64), KEY = "unykorn-app-ledger-v1";
+  let entries = []; try { entries = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch (e) {} };
+  let pending = null;
+
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    ["mint","settle","live"].forEach(t => $("t-" + t).hidden = t !== b.dataset.t);
+    if (b.dataset.t === "live") loadTx();
+  }));
+  const group = (id) => { const el = $(id); el.addEventListener("click", e => { const c = e.target.closest(".pick"); if (!c) return; e.preventDefault(); el.querySelectorAll(".pick").forEach(x => x.setAttribute("aria-pressed", String(x === c))); }); return () => el.querySelector('[aria-pressed="true"]'); };
+  const src = group("src"), tok = group("tok");
+
+  const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const canon = (e) => JSON.stringify({k:e.kind,a:e.amount,t:e.token,c:e.chain,s:e.source,n:e.client,at:e.at});
+  const rec = (el, rows) => { el.textContent = ""; rows.forEach(([k, v]) => { const d = document.createElement("div"), b = document.createElement("b"); b.textContent = k + ": "; d.append(b, document.createTextNode(v)); el.append(d); }); };
+
+  function render() {
+    let res = 0, sup = 0; entries.forEach(e => { const s = e.kind === "mint" ? 1 : -1; res += s * e.amount; sup += s * e.amount; });
+    $("k-res").textContent = fmt(res); $("k-sup").textContent = num(sup); $("k-ratio").textContent = sup > 0 ? Math.round(res / sup * 100) + "%" : "100%";
+    const tb = $("lg"); tb.textContent = "";
+    if (!entries.length) { tb.innerHTML = '<tr><td colspan="2" class="mini">No entries yet.</td></tr>'; return; }
+    [...entries].reverse().forEach(e => {
+      const tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td");
+      const tg = document.createElement("span"); tg.className = "tag " + (e.kind === "mint" ? "ok" : "warn"); tg.textContent = e.kind === "mint" ? "MINT" : "REDEEM";
+      const n = document.createElement("div"); n.textContent = e.client + " · " + e.token + " on " + e.chain;
+      const h = document.createElement("div"); h.className = "hash mini"; h.textContent = e.hash.slice(0, 20) + "…";
+      a.append(tg, n, h); b.className = "num"; b.textContent = (e.kind === "mint" ? "+" : "−") + num(e.amount);
+      tr.append(a, b); tb.append(tr);
+    });
+  }
+  async function add(e) { e.prev = entries.length ? entries[entries.length - 1].hash : G; e.hash = await sha(e.prev + canon(e)); entries.push(e); save(); render(); return e; }
+  function step(n) { [1,2,3,4].forEach(i => { $("s" + i).hidden = i !== n; $("f" + i).className = i < n ? "done" : i === n ? "on" : ""; }); }
+
+  $("go").addEventListener("click", async () => {
+    const amount = Math.round(Number($("amt").value) * 100) / 100;
+    if (!(amount > 0)) { $("amt").focus(); return; }
+    const t = tok(); pending = { amount, source: src().dataset.v, token: t.dataset.v, chain: t.dataset.c, client: ($("client").value || "Client").trim().slice(0, 60) };
+    step(2); const lis = [...$("checks").children]; lis.forEach(l => l.className = "");
+    for (const l of lis) { l.className = "run"; await sleep(600); l.className = "pass"; }
+    const at = new Date().toISOString();
+    $("attAmt").textContent = fmt(amount);
+    rec($("attRec"), [["Attested", fmt(amount) + " cash via " + pending.source], ["Signed", at], ["Signature", await sha("attest|" + amount + "|" + at)]]);
+    step(3);
+  });
+  $("mintBtn").addEventListener("click", async () => {
+    if (!pending) return; const e = await add({ kind: "mint", ...pending, at: Date.now() });
+    $("mintAmt").textContent = num(e.amount) + " " + e.token;
+    $("mintSub").textContent = "Minted to " + e.client + " on " + e.chain + ", backed 1:1.";
+    rec($("mintRec"), [["Receipt", e.hash], ["Chained to", e.prev]]); step(4);
+  });
+  $("redeemBtn").addEventListener("click", async () => { if (!pending) return; await add({ kind: "burn", ...pending, source: "Payout to bank", at: Date.now() }); pending = null; step(1); });
+  $("againBtn").addEventListener("click", () => { pending = null; step(1); });
+  $("verify").addEventListener("click", async () => {
+    let p = G; for (const e of entries) { if (e.prev !== p || await sha(p + canon(e)) !== e.hash) { $("vmsg").textContent = "Chain broken: an entry was changed."; return; } p = e.hash; }
+    $("vmsg").textContent = "Verified: " + entries.length + " entries, none altered.";
+  });
+  $("reset").addEventListener("click", () => { entries = []; save(); render(); $("vmsg").textContent = "Ledger cleared."; });
+
+  // settlement race
+  $("settleBtn").addEventListener("click", async () => {
+    const amt = Number($("pamt").value) || 0; if (amt <= 0) return;
+    const lanes = [["r1","t1",4,"4 seconds"],["r2","t2",100,"2–6 hours"],["r3","t3",100,"1–2 days"]];
+    lanes.forEach(([r, t]) => { $(r).style.width = "0"; $(t).textContent = "…"; });
+    const start = performance.now();
+    await new Promise(res => { const tick = () => { const s = (performance.now() - start) / 1000;
+      $("r1").style.width = Math.min(100, s / 4 * 100) + "%"; $("r2").style.width = Math.min(18, s * 2) + "%"; $("r3").style.width = Math.min(8, s) + "%";
+      if (s < 4) requestAnimationFrame(tick); else res(); }; tick(); });
+    $("t1").textContent = "Settled · 4s"; $("t2").textContent = "2–6 hrs"; $("t3").textContent = "1–2 days";
+    const at = new Date().toISOString(), h = await sha("settle|" + $("payer").value + "|" + $("payee").value + "|" + amt + "|" + at);
+    const r = $("setRec"); r.hidden = false; rec(r, [["Settled", fmt(amt) + " stablecoin"], ["From", $("payer").value], ["To", $("payee").value], ["Final at", at], ["Receipt", h]]);
+  });
+
+  // live tx table
+  let loaded = false;
+  async function loadTx() {
+    if (loaded) return; loaded = true;
+    try { const d = await (await fetch("/api/proof")).json(); const tb = $("txs"); tb.textContent = "";
+      d.transactions.forEach(t => { const tr = document.createElement("tr");
+        const a = document.createElement("td"), l = document.createElement("a"); l.href = t.explorer; l.target = "_blank"; l.rel = "noopener"; l.textContent = t.label; a.append(l);
+        const b = document.createElement("td"); b.textContent = t.network;
+        const c = document.createElement("td"); const s = document.createElement("span"); s.className = "tag " + (t.success ? "ok" : "warn"); s.textContent = t.success ? "Confirmed" : t.result; c.append(s);
+        tr.append(a, b, c); tb.append(tr); });
+    } catch (e) { $("txs").innerHTML = '<tr><td colspan="3" class="mini">Ledger lookup unavailable right now. Use the explorer links above.</td></tr>'; loaded = false; }
+  }
+  render();
+})();
+
+</script>
+</body></html>
