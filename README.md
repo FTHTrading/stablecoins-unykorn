@@ -137,7 +137,7 @@ sequenceDiagram
   participant C as QuantumShieldedDollar
   participant R as Any relayer
   A->>C: commitQuantumTransfer(hash(from,to,amount,preimage,next))
-  Note over C: stored per committer; reveals nothing
+  Note over C: stored per committer, reveals nothing
   Note over A,R: wait ≥ 20 blocks
   R->>C: executeQuantumTransfer(from,to,amount,preimage,next)
   C->>C: check aged commit by `from` + preimage
