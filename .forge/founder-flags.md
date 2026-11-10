@@ -29,4 +29,6 @@ The homepage headline changes from $302.1B (Stablecoinbeat, 16 Sep) to $293.7B (
 `test/adversarial_institutional_test.js` is cited on /proof but was not found on disk or on the site. /proof now labels the 14 results "self-reported until published" and leads with the 28 published Foundry tests. Publish the original file if you have it.
 
 ## RESOLVED
-_(none yet)_
+
+### F-1 — Approve the site-wide sweep
+Resolution 2026-11-10 (Kevan, in chat): "i approve proceed". Applied `node scripts/sitewide-sweep.mjs --apply`: 124 replacements, identical to the dry run (`docs/sweep-dry-run.md`).
