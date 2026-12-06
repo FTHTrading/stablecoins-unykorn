@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"test/**/*.test.mjs\"", "smoke": "node scripts/smoke-live.mjs"
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "smoke": "node scripts/smoke-live.mjs",
+    "verify": "node scripts/verify.mjs"
   }
 }

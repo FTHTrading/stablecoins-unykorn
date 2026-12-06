@@ -1,4 +1,4 @@
-name: ci
+﻿name: ci
 on:
   push:
     branches: [main]
@@ -16,14 +16,5 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
-      - name: Require forge (generator compile test must not skip)
-        run: forge --version
-      - name: Contracts (current)
-        run: forge test
-      - name: Exploit reproductions (archived originals)
-        run: FOUNDRY_PROFILE=v1 forge test
-      - name: Node tests (live layer, market, worker, content, compliance, generator)
-        run: npm test
-      - name: Forbidden strings
-        run: |
-          ! git grep -nIiE "UNYKORN 7777|BitGo|2549008J7LUHSQ73SI26|\bUBEC\b|TROPTIONS" -- public src
+      - name: One-click verification (Foundry, Node tests, forbidden strings, README zero-emoji check)
+        run: npm run verify
