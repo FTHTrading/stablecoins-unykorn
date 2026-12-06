@@ -36,24 +36,24 @@ Source for **stablecoins.unykorn.ai**: a multi-chain stablecoin reference hub, l
 
 | Area | Status | Notes |
 |---|---|---|
-| Live proof layer (`/api/proof`, `/api/pilot`) | 🟢 **REAL** | Live since 2026-11-10: 8/8 confirmed, 50,010 AET, read on the edge from Ripple s1/s2, drpc and QuickNode. |
-| Market data (`/api/market`) | 🟢 **TESTED** | Live DefiLlama read, last-good fallback, dated snapshot. |
-| Regulatory dataset (`/api/regulation`) | 🟡 **TESTED, counsel review pending** | 8 regimes; 13 items UNVERIFIED (founder flag F-7). |
-| Settlement Lab | 🟢 **TESTED** | Verified contract surfaces, SCO60 Basel, ISO 20022, jurisdiction-aware Forge. |
-| Reference contracts (QSD, HolyGrail, ISD) | 🟡 **TESTED, NOT AUDITED, NOT DEPLOYED** | Three independent review rounds; 58 Foundry tests. |
-| Pilot tokens AET / AET-USD | 🔵 **REAL (pilot)** | Mainnet; not a regulated stablecoin; deployed AET-USD bytecode ≠ published source. |
-| Production deploy | 🟢 **REAL** | Version 4449efc2 (2026-11-10); rollback target dbaab501. See `.forge/ship-receipt.md`. |
+| Live proof layer (`/api/proof`, `/api/pilot`) | [GREEN] **REAL** | Live since 2026-11-10: 8/8 confirmed, 50,010 AET, read on the edge from Ripple s1/s2, drpc and QuickNode. |
+| Market data (`/api/market`) | [GREEN] **TESTED** | Live DefiLlama read, last-good fallback, dated snapshot. |
+| Regulatory dataset (`/api/regulation`) | [YELLOW] **TESTED, counsel review pending** | 8 regimes; 13 items UNVERIFIED (founder flag F-7). |
+| Settlement Lab | [GREEN] **TESTED** | Verified contract surfaces, SCO60 Basel, ISO 20022, jurisdiction-aware Forge. |
+| Reference contracts (QSD, HolyGrail, ISD) | [YELLOW] **TESTED, NOT AUDITED, NOT DEPLOYED** | Three independent review rounds; 58 Foundry tests. |
+| Pilot tokens AET / AET-USD | [BLUE] **REAL (pilot)** | Mainnet; not a regulated stablecoin; deployed AET-USD bytecode ≠ published source. |
+| Production deploy | [GREEN] **REAL** | Version 4449efc2 (2026-11-10); rollback target dbaab501. See `.forge/ship-receipt.md`. |
 
 ## 2. Colour legend
 
 | Colour | Meaning (honesty labels) |
 |---|---|
-| 🟢 | REAL or TESTED: running and verified by a test or a served check |
-| 🟡 | TESTED with an open caveat (review, counsel, audit) |
-| 🔵 | REAL pilot on mainnet, explicitly not a product |
-| 🟠 | Important gap |
-| 🔴 | Blocker / NOT DEPLOYED |
-| ⚪ | SIMULATED or ILLUSTRATIVE (Lab sandbox, ISO messages, DTIs) |
+| [GREEN] | REAL or TESTED: running and verified by a test or a served check |
+| [YELLOW] | TESTED with an open caveat (review, counsel, audit) |
+| [BLUE] | REAL pilot on mainnet, explicitly not a product |
+| [ORANGE] | Important gap |
+| [RED] | Blocker / NOT DEPLOYED |
+| [GREY] | SIMULATED or ILLUSTRATIVE (Lab sandbox, ISO messages, DTIs) |
 
 Flowchart colours: **blue** = our code · **green** = external public data · **amber** = storage · **red** = a gate that needs Kevan.
 
@@ -119,14 +119,14 @@ flowchart LR
 
 | Regime | On-chain controls required | Source type |
 |---|---|---|
-| 🇺🇸 US GENIUS Act | freeze (blacklist) + seize/burn (wipe) | primary |
-| 🇪🇺 EU MiCA (EMT) | none mandated (blacklist, pause recommended) | primary |
-| 🇬🇧 UK FCA | none mandated | primary (details UNVERIFIED) |
-| 🇸🇬 Singapore MAS | none mandated | secondary |
-| 🇭🇰 Hong Kong | none mandated | secondary |
-| 🇦🇪 UAE CBUAE | none mandated | secondary |
-| 🇯🇵 Japan FSA | none mandated | secondary |
-| 🇨🇭 Switzerland FINMA | none mandated | UNVERIFIED |
+| US — US GENIUS Act | freeze (blacklist) + seize/burn (wipe) | primary |
+| EU — EU MiCA (EMT) | none mandated (blacklist, pause recommended) | primary |
+| UK — UK FCA | none mandated | primary (details UNVERIFIED) |
+| SG — Singapore MAS | none mandated | secondary |
+| HK — Hong Kong | none mandated | secondary |
+| AE — UAE CBUAE | none mandated | secondary |
+| JP — Japan FSA | none mandated | secondary |
+| CH — Switzerland FINMA | none mandated | UNVERIFIED |
 
 ## 6. Reference contracts and the post-quantum commit-reveal flow
 
@@ -155,25 +155,26 @@ Both factors are required: the account's signature (commit) and the one-time pre
 
 | Path | Colour | What it is |
 |---|---|---|
-| `src/` | 🔵 | Worker: `worker.js` (routing), `live.js` (chain reads), `market.js` (market data) |
-| `public/` | 🔵 | Site and Lab served as static assets |
-| `public/data/regulation.json` | 🟡 | Sourced regulatory dataset (served at `/api/regulation`) |
-| `public/contracts/` | 🟡 | Reference contracts; `archive/` = originals with first-published hashes; `tests/` = published tests |
-| `test/` | 🟢 | Node tests (live layer, market, worker, content, compliance, reviewer suites) |
-| `test-sol/` | 🟢 | Foundry tests for the current contracts and Forge output |
-| `test-sol-v1/` | 🟢 | Exploit reproductions against the archived originals (`FOUNDRY_PROFILE=v1`) |
-| `test-sol-review2/`, `test-sol-review3/`, `review-archive/` | ⚪ | Independent reviewer tests kept as evidence |
-| `scripts/` | 🔵 | Selector checks, sweep, hash table, publish-tests, pre-deploy gate, smoke |
-| `docs/` | 📄 | Evidence, sweep dry run, third-party review |
-| `.forge/` | 📄 | FORGE brief, report, reviews, founder flags, ship receipt |
-| `archive/` | ⚪ | Removed assets kept for rollback |
+| `src/` | [BLUE] | Worker: `worker.js` (routing), `live.js` (chain reads), `market.js` (market data) |
+| `public/` | [BLUE] | Site and Lab served as static assets |
+| `public/data/regulation.json` | [YELLOW] | Sourced regulatory dataset (served at `/api/regulation`) |
+| `public/contracts/` | [YELLOW] | Reference contracts; `archive/` = originals with first-published hashes; `tests/` = published tests |
+| `test/` | [GREEN] | Node tests (live layer, market, worker, content, compliance, reviewer suites) |
+| `test-sol/` | [GREEN] | Foundry tests for the current contracts and Forge output |
+| `test-sol-v1/` | [GREEN] | Exploit reproductions against the archived originals (`FOUNDRY_PROFILE=v1`) |
+| `test-sol-review2/`, `test-sol-review3/`, `review-archive/` | [GREY] | Independent reviewer tests kept as evidence |
+| `scripts/` | [BLUE] | Selector checks, sweep, hash table, publish-tests, pre-deploy gate, smoke |
+| `docs/` | [DOC] | Evidence, sweep dry run, third-party review |
+| `.forge/` | [DOC] | FORGE brief, report, reviews, founder flags, ship receipt |
+| `archive/` | [GREY] | Removed assets kept for rollback |
 
 ## 8. Quick start
 
 Requires Node 24+, Foundry (solc 0.8.24 is fetched automatically).
 
 ```bash
-npm test                         # live layer, market, worker, content, compliance (68 tests)
+npm run verify                   # one-click: Foundry (current + v1), Node tests, forbidden strings, README check
+npm test                         # live layer, market, worker, content, compliance (87 tests)
 forge test                       # contracts + Forge output (58 tests)
 FOUNDRY_PROFILE=v1 forge test    # exploit reproductions on the original sources (4)
 npm run smoke                    # real-node read of the proof layer
