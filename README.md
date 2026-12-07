@@ -1,6 +1,6 @@
 # UnyKorn Stablecoins
 
-![visibility](https://img.shields.io/badge/visibility-PRIVATE-critical)
+![license](https://img.shields.io/badge/license-MIT-blue)
 ![status](https://img.shields.io/badge/production-LIVE%20(4449efc2)-brightgreen)
 ![node tests](https://img.shields.io/badge/node%20tests-68%2F68-brightgreen)
 ![foundry tests](https://img.shields.io/badge/foundry%20tests-58%2F58-brightgreen)
@@ -9,7 +9,7 @@
 
 Source for **stablecoins.unykorn.ai**: a multi-chain stablecoin reference hub, live on-chain proof layer, Settlement Lab (jurisdiction-aware contract generator, Basel SCO60 explorer, ISO 20022 builder) and the published reference contracts. Served by the Cloudflare Worker `xrplstables`.
 
-> **Private repository.** Do not share, fork, mirror or paste content outside it without written permission from Kevan Burns. See [ACCESS.md](ACCESS.md).
+> **Open-source MIT reference repository** under UnyKorn LLC ([LICENSE](LICENSE)). Forks and pull requests follow [CONTRIBUTING.md](CONTRIBUTING.md); live deployments to `stablecoins.unykorn.ai` remain owner-gated (see [ACCESS.md](ACCESS.md)).
 > Regulatory content is a research summary, **not legal advice**.
 
 ---
@@ -224,7 +224,7 @@ flowchart LR
 
 ## 11. Access and sharing
 
-Private by default. Nobody gets access, a fork, a mirror or an export without Kevan's written permission; grants are read-only, time-boxed and logged. Full policy and the request flow: [ACCESS.md](ACCESS.md).
+Source code, the Settlement Lab, and the published reference contracts are publicly licensed under the [MIT License](LICENSE) (UnyKorn LLC). Forks and external pull requests follow [CONTRIBUTING.md](CONTRIBUTING.md) with SSH-signed commits and passing CI. Secrets never enter git ([SECURITY.md](SECURITY.md)), and live deployments to `stablecoins.unykorn.ai` remain owner-gated. See [ACCESS.md](ACCESS.md).
 
 ## 12. Known gaps
 
@@ -234,7 +234,7 @@ The full outside-in assessment is in [docs/THIRD-PARTY-REVIEW.md](docs/THIRD-PAR
 
 | Document | Purpose |
 |---|---|
-| [ACCESS.md](ACCESS.md) | Who may see this repository and how access is granted |
+| [ACCESS.md](ACCESS.md) | Public MIT licensing, contribution rules, and deployment gating |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to add jurisdictions, chains, contracts, endpoints, copy |
 | [SECURITY.md](SECURITY.md) | Reporting vulnerabilities; secrets rules |
 | [docs/THIRD-PARTY-REVIEW.md](docs/THIRD-PARTY-REVIEW.md) | What an outside team finds missing |

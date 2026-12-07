@@ -1,6 +1,6 @@
 # Adding to the system
 
-Every change follows the same rules: **failing test first**, **every fact sourced or labelled UNVERIFIED**, **nothing deployed without Kevan's go**. Read [ACCESS.md](ACCESS.md) before sharing anything.
+Every change follows the same rules: **failing test first**, **every fact sourced or labelled UNVERIFIED**, **nothing deployed without Kevan's go**. See [ACCESS.md](ACCESS.md) for MIT licensing and live-deployment gating.
 
 ## Contents
 1. [Add or update a jurisdiction](#1-add-or-update-a-jurisdiction)
@@ -58,9 +58,11 @@ File: `public/lab/js/contracts-database.js`.
 3. Add the address to `VERIFIED` in `test/content.test.mjs`.
 
 ## 7. Pull request checklist
-- [ ] Failing test written first; `npm test` and `forge test` green
+- [ ] Feature branch used (never commit directly to `main`); commits are SSH-signed (`git commit -S`)
+- [ ] Non-custodial architecture (rails, not vaults) and integer-only financial math (`uint256` / `bigint`, zero floats) preserved
+- [ ] Failing test written first; `npm test` and `forge test` green (`npm run verify`)
 - [ ] Facts sourced or labelled UNVERIFIED; no forbidden strings
-- [ ] No secrets, keys, seeds or personal data committed
+- [ ] No secrets, keys, seeds or personal data committed ([SECURITY.md](SECURITY.md))
 - [ ] Docs updated (README charts, docs page, CONTRIBUTING if a new pattern)
 - [ ] Founder flags added for anything Kevan must decide
 - [ ] No deploy in the PR; deploys follow `.forge/ship-receipt.md`
