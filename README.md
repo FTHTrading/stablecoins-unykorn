@@ -242,4 +242,4 @@ The full outside-in assessment is in [docs/THIRD-PARTY-REVIEW.md](docs/THIRD-PAR
 | [public/contracts/tests/README.txt](public/contracts/tests/README.txt) | How to run the published contract tests |
 
 ---
-© 2026 UnyKorn LLC (Wyoming). All rights reserved. Proprietary and confidential; see [LICENSE](LICENSE).
+© 2026 UnyKorn LLC (Wyoming). Licensed under the [MIT License](LICENSE).
